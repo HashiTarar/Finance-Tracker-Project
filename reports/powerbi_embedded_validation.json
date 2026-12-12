@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "source": "Actual native .pbix VertiPaq imported DataModel, extracted via PBIXRay",
+  "method": "Read the compressed Power BI model without opening Desktop",
+  "transactions": 1000,
+  "budgets": 132,
+  "gross_expenses": 437139.49,
+  "refunds": 25891.15,
+  "net_expenses": 411248.34,
+  "monthly_rows": 12,
+  "monthly_reconciliation_passed": 12,
+  "live_dax_executed": false,
+  "note": "This verifies the PBIX's independently imported rows; it does not execute DAX measures."
+}
