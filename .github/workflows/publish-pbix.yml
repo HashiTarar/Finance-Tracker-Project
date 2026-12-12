@@ -106,4 +106,5 @@ jobs:
           # published binary rather than trusting the export success alone.
           gh workflow run pbix-embedded-validation.yml --ref main
           gh workflow run powerbi-dax-reconcile.yml --ref main
-          echo "Triggered embedded-model and live-DAX verification for published PBIX."
+          gh workflow run python-tests.yml --ref main
+          echo "Triggered embedded-model, live-DAX and fresh submission-ZIP verification for published PBIX."
