@@ -166,6 +166,17 @@ try:
         b.click_input();log("Pressed Save");break
   time.sleep(25)
   snap("07_after_save_attempt")
+  if not PBIX.exists():
+    # Power BI's Windows Save As dialog may ignore the absolute filename's folder
+    # and write into the current PBIP directory. Find the genuine output.
+    import shutil
+    candidates=list(ROOT.rglob("*.pbix"))
+    log("PBIX candidates in repo after Save As",[(str(p),p.stat().st_size) for p in candidates])
+    for candidate in sorted(candidates,key=lambda p:p.stat().st_mtime,reverse=True):
+      if candidate.resolve()!=PBIX.resolve() and candidate.stat().st_size>10000:
+        shutil.copy2(candidate,PBIX)
+        log("Copied native Power BI output to expected path",candidate,"->",PBIX)
+        break
   if PBIX.exists():
     import zipfile
     log("PBIX created",PBIX.stat().st_size,"zip?",zipfile.is_zipfile(PBIX))
