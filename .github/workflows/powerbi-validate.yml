@@ -22,6 +22,11 @@ jobs:
         run: |
           powerbi-report-author --version
           powerbi-report-author validate powerbi/PBIP/Personal_Expense_Tracker.pbip --format text
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Parse native TMDL model with Microsoft TOM
+        run: dotnet run --project tools/FinanceTmdlValidator/FinanceTmdlValidator.csproj -- powerbi/PBIP/Personal_Expense_Tracker.SemanticModel/definition
       - name: Audit source files and required report pages
         run: |
           python - <<'PY'
