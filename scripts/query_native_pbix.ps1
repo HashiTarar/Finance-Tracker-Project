@@ -45,8 +45,26 @@ for($attempt=0; $attempt -lt 100; $attempt++){
   if(($attempt % 10) -eq 0) { Write-Host "Waiting for Power BI model / port: attempt $attempt" }
 }
 if(-not $port) {
+  Write-Host 'Port file not found. Inspecting the actual Power BI Analysis Services listening sockets.'
+  $servers = @(Get-CimInstance Win32_Process -Filter "Name = 'msmdsrv.exe'" -ErrorAction SilentlyContinue)
+  $servers | Select-Object ProcessId,ParentProcessId,CommandLine | Format-List | Out-File (Join-Path $evidence 'ssas_commandlines.txt')
+  foreach($server in $servers) {
+    $listeners = @(Get-NetTCPConnection -OwningProcess $server.ProcessId -State Listen -ErrorAction SilentlyContinue)
+    $listeners | Select-Object LocalAddress,LocalPort,OwningProcess,State | Export-Csv -Path (Join-Path $evidence "listeners_$($server.ProcessId).csv") -NoTypeInformation
+    foreach($listener in $listeners) {
+      if($listener.LocalPort -ge 1024) {
+        $candidate=[int]$listener.LocalPort
+        Write-Host "Detected Analysis Services listening TCP port $candidate (PID $($server.ProcessId))"
+        $port=$candidate
+        break
+      }
+    }
+    if($port) { break }
+  }
+}
+if(-not $port) {
   Get-Process PBIDesktop,msmdsrv -ErrorAction SilentlyContinue | Select-Object ProcessName,Id,MainWindowTitle | Out-File (Join-Path $evidence 'processes.txt')
-  throw 'Power BI Analysis Services port was not created. Desktop may need an interactive GUI session to load its model.'
+  throw 'Power BI embedded Analysis Services TCP port was not found. See process diagnostics.'
 }
 
 # Resolve ADOMD.NET directly from the NuGet package; never install dependencies in the repository.
