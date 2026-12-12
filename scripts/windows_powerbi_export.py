@@ -115,18 +115,41 @@ try:
   if dlg is not None:
     log("Found native Save As dialog",dlg.window_text())
     combos=[c for c in dlg.descendants() if c.element_info.control_type=="ComboBox"]
-    # Prefer the exact Windows FileTypeControlHost and FileNameControlHost controls.
-    combos.sort(key=lambda x: 0 if x.element_info.automation_id=="FileTypeControlHost" else 1)
-    for c in combos:
-      try:
-        log("Combo",c.window_text(),c.element_info.automation_id,c.item_texts())
-        opts=c.item_texts()
-        want=next((x for x in opts if ".pbix" in x.lower() or "power bi file" in x.lower()),None)
-        if want:
-          c.select(want)
-          log("Selected native file type",want)
+    type_combo=next((c for c in combos if c.element_info.automation_id=="FileTypeControlHost"),None)
+    picked=False
+    if type_combo is not None:
+      # UIA ComboBoxWrapper in pywinauto has select(), not item_texts().
+      for label in ("Power BI file (*.pbix)","Power BI files (*.pbix)","Power BI file (*.PBIX)"):
+        try:
+          type_combo.select(label)
+          log("Selected PBIX file type using UIA",label)
+          picked=True
           break
-      except Exception as ex:log("Combo issue",str(ex))
+        except Exception as exc:
+          log("Type label not matched",label,str(exc)[:100])
+      if not picked:
+        type_combo.click_input()
+        time.sleep(1)
+        snap("06_filetypes_expanded")
+        for w in Desktop(backend="uia").windows():
+          for item in [w]+w.descendants():
+            try:
+              n=item.window_text()
+              if ".pbix" in n.lower() and item.is_visible():
+                log("Click PBIX item",n,item.element_info.control_type)
+                item.click_input()
+                picked=True
+                break
+            except Exception:
+              pass
+          if picked:break
+      if not picked:
+        log("Falling back to the first file-type option in dropdown")
+        type_combo.click_input()
+        pg.press("home")
+        pg.press("enter")
+    time.sleep(1)
+    snap("06_filetype_selected")
     fields=[c for c in dlg.descendants() if c.element_info.control_type=="Edit"]
     fields.sort(key=lambda x: 0 if x.element_info.automation_id=="1001" else 1)
     for field in fields:
