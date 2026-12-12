@@ -67,7 +67,7 @@ The repository now includes an **actual editable Power BI Desktop project**, not
 
 Microsoft's PBIR validation CLI returned **zero errors and zero warnings**; Microsoft's TOM TMDL parser independently loaded the model. [View the successful CI run](https://github.com/HashiTarar/Finance-Tracker-Project/actions/runs/49002729858).
 
-To finish a native `.pbix` submission on Windows, double-click `open_powerbi.bat`, refresh the data, inspect all visuals, then **File → Save As → .pbix**. Follow [`powerbi/OPEN_NATIVE_PROJECT.md`](powerbi/OPEN_NATIVE_PROJECT.md) for the required export and reconciliation. **PBIP source validated does not mean PBIX rendering has been verified.**
+**The genuine native `.pbix` is now available** at [`powerbi/Personal_Expense_Tracker.pbix`](powerbi/Personal_Expense_Tracker.pbix). It was opened, refreshed and saved using actual Power BI Desktop on a Windows GitHub Actions runner; the binary was inspected for embedded `DataModel`, `Metadata` and three report-page definitions. [Verified native Desktop export run](https://github.com/HashiTarar/Finance-Tracker-Project/actions/runs/49011391925). The editable PBIP source is also retained. See [`powerbi/OPEN_NATIVE_PROJECT.md`](powerbi/OPEN_NATIVE_PROJECT.md) for the optional Desktop workflow and monthly DAX reconciliation details.
 
 ## Oracle SQL and PL/SQL
 
@@ -87,7 +87,7 @@ Use `powerbi/Data_Model_Setup.md`, `powerbi/Dashboard_Setup.md`, `powerbi/DAX_Me
 - `src/` five Python stages: generate → clean → Oracle load → charts → reconcile.
 - `data/raw/` synthetic transactions and budgets; `data/clean/` accepted facts and dimensions; `data/rejected/` quarantined invalid records.
 - `sql/` Oracle DDL, views, queries, loader instructions and the PL/SQL budget procedure.
-- `powerbi/PBIP/` the native PBIP, PBIR and TMDL report/model source. `powerbi/` also contains manual setup and DAX export instructions. The PBIX has not yet been produced in Desktop.
+- `powerbi/PBIP/` the native PBIP, PBIR and TMDL report/model source. `powerbi/` also contains manual setup and DAX export instructions. The actual Desktop-exported PBIX is included at `powerbi/Personal_Expense_Tracker.pbix`.
 - `docs/` problem statement, synopsis, SRS, data dictionary, diagrams, report, viva and demo script.
 - `notebooks/` analysis notebook.
 - `tests/` pytest checks; `.github/workflows/` automatic Python checks.
@@ -99,6 +99,6 @@ Use `powerbi/Data_Model_Setup.md`, `powerbi/Dashboard_Setup.md`, `powerbi/DAX_Me
 
 ## Verification disclosures
 
-**Verified:** GitHub Actions Python pipeline, two pytest tests, JavaScript dashboard smoke tests, and an actual Oracle Free integration run all passed. The Oracle run loaded 1,000 transactions and 132 budgets, executed the PL/SQL procedure and reconciled the annual Python/Oracle net totals at **INR 411,248.34** with zero variance. [Oracle verification details](reports/oracle_validation.md) and [successful run](https://github.com/HashiTarar/Finance-Tracker-Project/actions/runs/49001119732). **Verified:** The native PBIP report source passed the Microsoft authoring validator (0 errors, 0 warnings); its six-table TMDL model with 13 measures and six relationships passed the Microsoft TOM parser. **Not completed:** Saving and rendering an actual Power BI Desktop `.pbix`, exporting monthly results from Desktop, final three-platform reconciliation, and a native Power BI walkthrough. Browser screenshots and a recording, if available in CI artifacts, demonstrate the standalone HTML dashboard only.
+**Verified:** GitHub Actions Python pipeline, two pytest tests, JavaScript dashboard smoke tests, and an actual Oracle Free integration run all passed. The Oracle run loaded 1,000 transactions and 132 budgets, executed the PL/SQL procedure and reconciled the annual Python/Oracle net totals at **INR 411,248.34** with zero variance. [Oracle verification details](reports/oracle_validation.md) and [successful run](https://github.com/HashiTarar/Finance-Tracker-Project/actions/runs/49001119732). **Verified:** The native PBIP report source passed the Microsoft authoring validator (0 errors, 0 warnings); its six-table TMDL model with 13 measures and six relationships passed the Microsoft TOM parser. **Also verified:** A true Power BI Desktop `.pbix` was generated and published, with an embedded model and three report pages. **Still under verification:** an independently queried 12-month Power BI DAX export and the subsequent Python–Oracle–Power BI reconciliation; these are not PASS until checked. Browser screenshots and a recording, if available in CI artifacts, demonstrate the standalone HTML dashboard only.
 
 No real financial data, credentials or access tokens are included.

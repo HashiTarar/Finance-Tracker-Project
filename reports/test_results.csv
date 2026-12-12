@@ -5,3 +5,4 @@ Oracle Free database integration,GitHub Actions,PASS,https://github.com/HashiTar
 Oracle Python monthly reconciliation,GitHub Actions,PASS,https://github.com/HashiTarar/Finance-Tracker-Project/actions/runs/49001119732
 Native Power BI PBIX integration,Power BI Desktop,NOT RUN,Requires local Power BI Desktop
 Three-platform monthly reconciliation,Python Oracle Power BI,NOT RUN,Power BI export missing
+Native Power BI Desktop PBIX,Windows GitHub Actions,PASS,https://github.com/HashiTarar/Finance-Tracker-Project/actions/runs/49011391925

@@ -18,10 +18,11 @@
 - [x] Submission-ZIP creation with credential exclusions, available as a CI artifact.
 
 ## Still requiring external desktop execution
-- [ ] Open/edit/refresh PBIP on Windows in actual Power BI Desktop, inspect rendered visuals, save as native .pbix.
+- [x] Opened and refreshed PBIP in actual Power BI Desktop on a Windows runner and saved genuine `.pbix`.
+- [x] `.pbix` ZIP structure verified: DataModel, Metadata, three report pages; binary published to GitHub.
 - [ ] Export Power BI monthly totals and pass three-platform reconciliation.
 - [ ] Actual Power BI screenshots.
 - [ ] Final recorded walkthrough including native Power BI.
 - [ ] Enter student identification details on project report cover.
 
-**Do not claim the above unchecked items are finished.** The HTML dashboard is a functional alternative preview; the separate native PBIP is an editable project but **not** a PBIX.
+**Do not claim the above unchecked items are finished.** The HTML dashboard remains a supplementary interactive preview. The separate **authentic Power BI `.pbix`** now exists and was produced by Power BI Desktop.
