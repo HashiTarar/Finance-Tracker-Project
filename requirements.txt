@@ -1,0 +1,8 @@
+pandas
+matplotlib
+seaborn
+oracledb
+python-dotenv
+pytest
+jupyter
+openpyxl
