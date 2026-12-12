@@ -53,7 +53,26 @@ try:
   snap("02_distractions_dismissed")
   # Trigger Power BI Desktop's refresh button on top warning strip.
   pg.click(579,177);log("Clicked refresh first warning strip");time.sleep(35)
-  pg.click(579,177);log("Clicked remaining incomplete-data refresh strip");time.sleep(45)
+  pg.click(579,177);log("Clicked remaining incomplete-data refresh strip");time.sleep(12)
+  snap("03_credentials_pending")
+  # All inputs are intentionally public synthetic GitHub CSV files.
+  # Accept the Anonymous authentication dialog in Power Query.
+  connected=False
+  for attempt in range(12):
+    if find_and_click([r"^Connect$"],role=("Button",)):
+      log("Anonymous public-web source permission granted through Power BI dialog")
+      connected=True
+      break
+    time.sleep(4)
+  if not connected:
+    log("No UIA Connect button found; attempting known modal button coordinates")
+    pg.click(729,463)
+  time.sleep(35)
+  snap("03_after_web_connect")
+  # Additional privacy-level dialog, if present, should use the current public source.
+  if find_and_click([r"^Continue$",r"^OK$"],role=("Button",)):
+    log("Acknowledged public-data privacy prompt")
+    time.sleep(20)
   snap("03_after_refresh")
   # Native Save as is under File backstage.
   pg.click(35,50);time.sleep(4)
