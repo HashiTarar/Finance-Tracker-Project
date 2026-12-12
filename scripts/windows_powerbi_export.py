@@ -1,0 +1,112 @@
+"""Use the real Power BI Desktop UI to refresh PBIP and export PBIX. Screenshots are genuine."""
+import os,pathlib,time,re,sys,json,traceback,subprocess
+from PIL import ImageGrab
+import pyautogui as pg
+from pywinauto import Desktop
+ROOT=pathlib.Path(__file__).resolve().parents[1]
+OUT=ROOT/"reports"/"powerbi_desktop_ci"
+OUT.mkdir(parents=True,exist_ok=True)
+PG=ROOT/"powerbi"/"PBIP"/"Personal_Expense_Tracker.pbip"
+PBIX=ROOT/"powerbi"/"Personal_Expense_Tracker.pbix"
+pg.FAILSAFE=False
+pg.PAUSE=.35
+LOG=[]
+def log(*args):
+  s=" ".join(map(str,args));LOG.append(s);print(s,flush=True)
+  (OUT/"actions.log").write_text("\n".join(LOG)+"\n",encoding="utf-8")
+def snap(label):
+  try:ImageGrab.grab().save(OUT/(label+".png"))
+  except Exception as e:log("Snapshot error",e)
+  try:
+    wins=Desktop(backend="uia").windows()
+    (OUT/(label+"_wins.json")).write_text(json.dumps([{"title":w.window_text(),"handle":w.handle,"class":w.class_name()} for w in wins],indent=2),encoding="utf-8")
+    main=next((w for w in wins if "Personal_Expense_Tracker" in w.window_text()),None)
+    if main is not None:
+      arr=[]
+      for c in main.descendants():
+        try:
+          arr.append({"name":c.window_text()[:130],"type":c.element_info.control_type,"aid":c.element_info.automation_id,"rect":str(c.rectangle())})
+        except Exception:pass
+      (OUT/(label+"_tree.json")).write_text(json.dumps(arr,indent=2),encoding="utf-8")
+      log("Tree controls",len(arr))
+  except Exception as e:log("Tree error",repr(e))
+def find_and_click(words,role=None):
+  for w in Desktop(backend="uia").windows():
+    if "Personal_Expense_Tracker" not in w.window_text() and "Save As" not in w.window_text() and "Save as" not in w.window_text():continue
+    for c in w.descendants():
+      try:
+        text=c.window_text().strip()
+        typ=c.element_info.control_type
+        if any(re.search(word,text,re.I) for word in words) and (role is None or typ in role) and c.is_visible():
+          log("Trying click",repr(text),typ)
+          c.click_input();return True
+      except Exception:pass
+  return False
+log("Power BI executable",os.environ["POWERBI_EXE"])
+proc=subprocess.Popen([os.environ["POWERBI_EXE"],str(PG)],cwd=str(ROOT))
+log("Launched PID",proc.pid)
+time.sleep(40)
+snap("01_open")
+try:
+  # Dismiss "Collaborate and share" tooltip and mobile report coachmark.
+  pg.click(994,77);time.sleep(1);pg.click(376,527);time.sleep(1)
+  snap("02_distractions_dismissed")
+  # Trigger Power BI Desktop's refresh button on top warning strip.
+  pg.click(579,177);log("Clicked refresh warning strip");time.sleep(35)
+  snap("03_after_refresh")
+  # Native Save as is under File backstage.
+  pg.click(35,50);time.sleep(4)
+  snap("04_file_backstage")
+  clicked=find_and_click([r"^Save as$",r"Save As"],role=("Button","MenuItem","Text","ListItem","Hyperlink"))
+  if not clicked:
+    log("Save As not identified via UIA; attempting keyboard accelerators")
+    pg.press("esc")
+    pg.hotkey("alt","f")
+    time.sleep(1)
+    pg.press("a")
+  time.sleep(5)
+  snap("05_save_as")
+  # Save As page may expose a Browse button.
+  find_and_click([r"^Browse$",r"^This PC$",r"Browse this computer"])
+  time.sleep(4)
+  snap("06_after_browse")
+  # Detect Windows Save As common dialog and populate its File name and file type.
+  for w in Desktop(backend="uia").windows():
+    if "save" not in w.window_text().lower():continue
+    log("Save window:",w.window_text(),w.class_name())
+    arr=[(c.window_text(),c.element_info.control_type,c.element_info.automation_id) for c in w.descendants()]
+    log("Save window controls",arr[:55])
+  dlg=next((w for w in Desktop(backend="uia").windows() if "save as" in w.window_text().lower()),None)
+  if dlg is not None:
+    combos=[c for c in dlg.descendants() if c.element_info.control_type=="ComboBox"]
+    for c in combos:
+      try:
+        log("Combo",c.window_text(),c.element_info.automation_id,c.item_texts())
+        opts=c.item_texts()
+        want=next((x for x in opts if ".pbix" in x.lower() or "power bi file" in x.lower()),None)
+        if want:c.select(want);log("Selected",want);break
+      except Exception as ex:log("Combo issue",str(ex))
+    fields=[c for c in dlg.descendants() if c.element_info.control_type=="Edit"]
+    for field in fields:
+      try:
+        log("Edit field",field.window_text(),field.element_info.automation_id)
+        if "file name" in field.element_info.automation_id.lower() or len(fields)==1:
+          field.set_edit_text(str(PBIX));log("Set save path",PBIX);break
+      except Exception as e:log("Edit failed",e)
+    buttons=[c for c in dlg.descendants() if c.element_info.control_type=="Button"]
+    for b in buttons:
+      if b.window_text().strip().lower()=="save":
+        b.click_input();log("Pressed Save");break
+  time.sleep(25)
+  snap("07_after_save_attempt")
+  if PBIX.exists():
+    import zipfile
+    log("PBIX created",PBIX.stat().st_size,"zip?",zipfile.is_zipfile(PBIX))
+    if zipfile.is_zipfile(PBIX):
+      with zipfile.ZipFile(PBIX) as z:log("PBIX archive entries",z.namelist()[:25])
+  else:log("No PBIX created")
+except BaseException as e:
+  log("Automation exception",repr(e));(OUT/"error.txt").write_text(traceback.format_exc(),encoding="utf-8")
+  snap("automation_failure")
+finally:
+  log("FINAL_PBIX",str(PBIX.exists()),"size",PBIX.stat().st_size if PBIX.exists() else None)
