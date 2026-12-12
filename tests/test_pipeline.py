@@ -1,7 +1,49 @@
 from pathlib import Path
 import pandas as pd
-R=Path(__file__).resolve().parents[1]
-def test_pipeline():
- a=pd.read_csv(R/'data/clean/expenses_clean.csv'); b=pd.read_csv(R/'data/clean/monthly_budgets_clean.csv'); assert a.transaction_id.is_unique; assert not a.isna().any().any(); assert a.amount.gt(0).all(); assert set(a.category)<=set(b.category); assert (a.net_amount==a.amount.where(a.transaction_type.eq('Expense'),-a.amount)).all(); assert {'2026-01-31','2026-02-28','2026-12-31'}<=set(a.transaction_date); assert 'Uncategorised' in set(a.category); assert not b.duplicated(['month_start','category']).any()
-def test_boundary_refund():
- d=pd.DataFrame({'date':pd.to_datetime(['2026-01-31','2026-01-31','2026-02-01']),'net':[120,-10,50]}); assert d.loc[(d.date>= '2026-01-01')&(d.date<'2026-02-01'),'net'].sum()==110; assert 110>100
+
+ROOT=Path(__file__).resolve().parents[1]
+
+def test_expense_dataset_integrity():
+    a=pd.read_csv(ROOT/'data/clean/expenses_clean.csv')
+    b=pd.read_csv(ROOT/'data/clean/monthly_budgets_clean.csv')
+    assert len(a)==1000
+    assert a.transaction_id.is_unique
+    assert a.amount.gt(0).all()
+    assert a.notna().all().all()
+    assert set(a.transaction_type)=={'Expense','Refund'}
+    assert set(a.category).issubset(set(b.category))
+    assert (a.net_amount.round(2)==a.amount.where(a.transaction_type.eq('Expense'),-a.amount).round(2)).all()
+
+def test_month_end_and_year_end_transactions():
+    a=pd.read_csv(ROOT/'data/clean/expenses_clean.csv')
+    dates=set(a.transaction_date)
+    assert {'2026-01-01','2026-01-31','2026-02-28','2026-12-31'}.issubset(dates)
+
+def test_budgets_unique_month_category_and_nonnegative():
+    b=pd.read_csv(ROOT/'data/clean/monthly_budgets_clean.csv')
+    assert not b.duplicated(['month_start','category']).any()
+    assert b.budget_amount.ge(0).all()
+    assert len(b)==132
+
+def test_refunds_and_uncategorised_transactions():
+    a=pd.read_csv(ROOT/'data/clean/expenses_clean.csv')
+    assert (a.transaction_type=='Refund').any()
+    assert (a.category=='Uncategorised').any()
+    gross=a.loc[a.transaction_type=='Expense','amount'].sum()
+    refunds=a.loc[a.transaction_type=='Refund','amount'].sum()
+    assert abs(gross-refunds-a.net_amount.sum())<0.01
+
+def test_rejected_data_and_quality_log():
+    a=pd.read_csv(ROOT/'data/rejected/rejected_records.csv')
+    q=pd.read_csv(ROOT/'reports/data_quality_log.csv')
+    assert len(a)>=1
+    assert set(['issue','rule_applied','rows_affected']).issubset(q.columns)
+    assert q.rows_affected.ge(0).all()
+
+def test_budget_boundary_fixture():
+    sample=pd.DataFrame({
+        'date':pd.to_datetime(['2026-01-31','2026-01-31','2026-02-01']),
+        'net':[120,-10,50]})
+    jan=sample.loc[(sample.date>='2026-01-01')&(sample.date<'2026-02-01'),'net'].sum()
+    assert jan==110
+    assert jan>100
