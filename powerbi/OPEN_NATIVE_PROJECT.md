@@ -2,7 +2,7 @@
 
 This repository now contains an **editable Power BI project (PBIP)** with a TMDL semantic model and PBIR report. Unlike the standalone HTML dashboard, these are actual Power BI project source files.
 
-**Verified:** Microsoft authoring validation returned 0 errors / 0 warnings, the Microsoft TOM parser loaded the model, and actual Power BI Desktop on a Windows CI runner refreshed and saved `powerbi/Personal_Expense_Tracker.pbix`. The native PBIX is already present. Remaining independent check: export the monthly DAX results for a 12-month three-platform reconciliation.
+**Verified:** Microsoft authoring validation returned 0 errors / 0 warnings, the Microsoft TOM parser loaded the model, and actual Power BI Desktop on a Windows CI runner refreshed and saved `powerbi/Personal_Expense_Tracker.pbix`. The native PBIX is already present. **The independent live DAX check is already COMPLETE:** All 12 monthly net values from the running Power BI Desktop engine matched actual Python and Oracle totals to INR 0.00. See `reports/Live_DAX_Three_Platform_Verification.md` and GitHub Actions run 49016833916. The remaining steps below are optional instructions for locally re-running or editing the finished report.
 
 ## Files
 
