@@ -1,0 +1,1003 @@
+<PARSED TEXT FOR SHEET: 1 / 1 TABS
+TAB NAME: expenses.csv>
+index,transaction_id,transaction_date,description,category,amount,payment_method,transaction_type,merchant
+0,1,2026-01-31,Groceries purchase,,33.78,Debit Card,Refund,Groceries merchant
+1,2,2026-02-28,Shopping purchase,Shopping,183.89,UPI,Expense,Shopping merchant
+2,3,2026-03-31,Rent purchase,Rent,114.95,Net Banking,Expense,Rent merchant
+3,4,2026-12-31,Food purchase,Food,40.05,UPI,Expense,Food merchant
+4,5,2026-01-01,Shopping purchase,Shopping,663.37,Net Banking,Expense,Shopping merchant
+5,6,2026-01-14,Rent purchase,Rent,261.62,Net Banking,Expense,Rent merchant
+6,7,2026-08-03,Shopping purchase,Shopping,589.78,Net Banking,Expense,Shopping merchant
+7,8,2026-05-23,Food purchase,Food,210.26,Credit Card,Expense,Food merchant
+8,9,2026-06-24,Education purchase,Education,204.79,Cash,Expense,Education merchant
+9,10,2026-06-22,Groceries purchase,Groceries,122.56,Credit Card,Expense,Groceries merchant
+10,11,2026-02-19,Healthcare purchase,Healthcare,451.82,Net Banking,Expense,Healthcare merchant
+11,12,2026-05-16,Food purchase,Food,603.17,Net Banking,Expense,Food merchant
+12,13,2026-03-05,Entertainment purchase,Entertainment,104.28,Net Banking,Expense,Entertainment merchant
+13,14,2026-05-31,Unknown vendor,,811.7,Debit Card,Expense,Uncategorised merchant
+14,15,2026-10-23,Shopping purchase,Shopping,92.16,UPI,Expense,Shopping merchant
+15,16,2026-12-05,Shopping purchase,Shopping,380.3,UPI,Expense,Shopping merchant
+16,17,2026-04-30,Groceries purchase,Groceries,499.23,Debit Card,Expense,Groceries merchant
+17,18,2026-08-21,Unknown vendor,Uncategorised,479.19,Cash,Refund,Uncategorised merchant
+18,19,2026-07-09,Healthcare purchase,Healthcare,275.6,Debit Card,Expense,Healthcare merchant
+19,20,2026-12-26,Unknown vendor,Uncategorised,850.39,UPI,Expense,Uncategorised merchant
+20,21,2026-11-08,Unknown vendor,Uncategorised,225.31,Net Banking,Expense,Uncategorised merchant
+21,22,2026-05-06,Transportation purchase,Transportation,606.89,Credit Card,Expense,Transportation merchant
+22,23,2026-05-19,Unknown vendor,Uncategorised,731.0,Cash,Expense,Uncategorised merchant
+23,24,2026-12-17,Healthcare purchase,Healthcare,74.31,Cash,Expense,Healthcare merchant
+24,25,2026-01-17,Healthcare purchase,Healthcare,526.81,Debit Card,Expense,Healthcare merchant
+25,26,2026-02-03,Shopping purchase,Shopping,744.41,Debit Card,Expense,Shopping merchant
+26,27,2026-04-19,Unknown vendor,,655.35,Credit Card,Expense,Uncategorised merchant
+27,28,2026-11-26,Utilities purchase,Utilities,188.26,Debit Card,Expense,Utilities merchant
+28,29,2026-03-13,Shopping purchase,Shopping,736.79,Net Banking,Expense,Shopping merchant
+29,30,2026-05-15,Miscellaneous purchase,Miscellaneous,562.55,Net Banking,Expense,Miscellaneous merchant
+30,31,2026-07-24,Healthcare purchase,Healthcare,288.46,Cash,Expense,Healthcare merchant
+31,32,2026-09-18,Utilities purchase,Utilities,120.15,UPI,Expense,Utilities merchant
+32,33,2026-02-26,Transportation purchase,Transportation,823.4,Cash,Expense,Transportation merchant
+33,34,2026-12-15,Entertainment purchase,Entertainment,782.72,UPI,Expense,Entertainment merchant
+34,35,2026-07-17,Entertainment purchase,Entertainment,782.04,Credit Card,Refund,Entertainment merchant
+35,36,2026-09-28,Education purchase,Education,726.12,UPI,Expense,Education merchant
+36,37,2026-12-15,Groceries purchase,Groceries,894.53,Net Banking,Expense,Groceries merchant
+37,38,2026-05-17,Unknown vendor,Uncategorised,446.87,UPI,Expense,Uncategorised merchant
+38,39,2026-05-31,Entertainment purchase,Entertainment,208.3,Credit Card,Expense,Entertainment merchant
+39,40,2026-01-02,Education purchase,,657.12,Cash,Expense,Education merchant
+40,41,2026-09-17,Groceries purchase,Groceries,820.59,Debit Card,Expense,Groceries merchant
+41,42,2026-11-24,Rent purchase,Rent,799.18,Cash,Expense,Rent merchant
+42,43,2026-03-20,Healthcare purchase,Healthcare,212.74,Net Banking,Expense,Healthcare merchant
+43,44,2026-09-29,Food purchase,Food,786.04,Debit Card,Expense,Food merchant
+44,45,2026-09-08,Food purchase,Food,147.62,Debit Card,Expense,Food merchant
+45,46,2026-06-07,Shopping purchase,Shopping,76.92,Cash,Expense,Shopping merchant
+46,47,2026-10-18,Groceries purchase,Groceries,113.26,Credit Card,Expense,Groceries merchant
+47,48,2026-02-05,Rent purchase,Rent,165.83,Cash,Expense,Rent merchant
+48,49,2026-12-04,Utilities purchase,Utilities,721.63,Cash,Expense,Utilities merchant
+49,50,2026-05-16,Rent purchase,Rent,796.07,Credit Card,Expense,Rent merchant
+50,51,2026-04-19,Rent purchase,Rent,264.65,Debit Card,Expense,Rent merchant
+51,52,2026-07-24,Unknown vendor,Uncategorised,852.8,Debit Card,Refund,Uncategorised merchant
+52,53,2026-08-13,Rent purchase,,592.77,UPI,Expense,Rent merchant
+53,54,2026-05-07,Shopping purchase,Shopping,84.92,Debit Card,Expense,Shopping merchant
+54,55,2026-01-11,Miscellaneous purchase,Miscellaneous,727.03,Cash,Expense,Miscellaneous merchant
+55,56,2026-10-29,Shopping purchase,Shopping,10.42,UPI,Expense,Shopping merchant
+56,57,2026-12-29,Unknown vendor,Uncategorised,78.16,Cash,Expense,Uncategorised merchant
+57,58,2026-02-04,Food purchase,Food,434.09,UPI,Expense,Food merchant
+58,59,2026-09-21,Shopping purchase,Shopping,366.0,Credit Card,Expense,Shopping merchant
+59,60,2026-04-20,Rent purchase,Rent,174.42,Net Banking,Expense,Rent merchant
+60,61,2026-10-23,Utilities purchase,Utilities,319.5,Credit Card,Expense,Utilities merchant
+61,62,2026-07-28,Shopping purchase,Shopping,124.63,UPI,Expense,Shopping merchant
+62,63,2026-12-04,Entertainment purchase,Entertainment,465.38,Credit Card,Expense,Entertainment merchant
+63,64,2026-07-30,Utilities purchase,Utilities,72.0,UPI,Expense,Utilities merchant
+64,65,2026-02-01,Entertainment purchase,Entertainment,445.73,UPI,Expense,Entertainment merchant
+65,66,2026-05-08,Shopping purchase,,250.31,Net Banking,Expense,Shopping merchant
+66,67,2026-08-18,Transportation purchase,Transportation,553.96,Cash,Expense,Transportation merchant
+67,68,2026-05-23,Utilities purchase,Utilities,328.42,UPI,Expense,Utilities merchant
+68,69,2026-08-15,Rent purchase,Rent,129.33,UPI,Refund,Rent merchant
+69,70,2026-11-30,Rent purchase,Rent,20.34,UPI,Expense,Rent merchant
+70,71,2026-05-02,Transportation purchase,Transportation,533.69,Credit Card,Expense,Transportation merchant
+71,72,2026-09-04,Shopping purchase,Shopping,526.65,UPI,Expense,Shopping merchant
+72,73,2026-03-26,Entertainment purchase,Entertainment,3.82,Credit Card,Expense,Entertainment merchant
+73,74,2026-05-16,Utilities purchase,Utilities,374.88,Credit Card,Expense,Utilities merchant
+74,75,2026-12-23,Rent purchase,Rent,868.52,Credit Card,Expense,Rent merchant
+75,76,2026-03-21,Shopping purchase,Shopping,389.9,Cash,Expense,Shopping merchant
+76,77,2026-01-30,Miscellaneous purchase,Miscellaneous,711.66,UPI,Expense,Miscellaneous merchant
+77,78,2026-06-10,Food purchase,Food,66.72,Net Banking,Expense,Food merchant
+78,79,2026-09-02,Rent purchase,,697.15,Cash,Expense,Rent merchant
+79,80,2026-01-30,Rent purchase,Rent,106.0,Cash,Expense,Rent merchant
+80,81,2026-02-05,Miscellaneous purchase,Miscellaneous,90.07,Cash,Expense,Miscellaneous merchant
+81,82,2026-07-26,Groceries purchase,Groceries,747.68,Cash,Expense,Groceries merchant
+82,83,2026-10-24,Miscellaneous purchase,Miscellaneous,53.09,Net Banking,Expense,Miscellaneous merchant
+83,84,2026-02-11,Entertainment purchase,Entertainment,862.63,Net Banking,Expense,Entertainment merchant
+84,85,2026-10-17,Rent purchase,Rent,415.67,Debit Card,Expense,Rent merchant
+85,86,2026-04-15,Unknown vendor,Uncategorised,412.8,Cash,Refund,Uncategorised merchant
+86,87,2026-05-16,Entertainment purchase,Entertainment,172.54,Debit Card,Expense,Entertainment merchant
+87,88,2026-08-23,Healthcare purchase,Healthcare,96.08,UPI,Expense,Healthcare merchant
+88,89,2026-08-23,Miscellaneous purchase,Miscellaneous,738.92,UPI,Expense,Miscellaneous merchant
+89,90,2026-02-07,Rent purchase,Rent,280.38,Net Banking,Expense,Rent merchant
+90,91,2026-05-16,Transportation purchase,Transportation,458.45,UPI,Expense,Transportation merchant
+91,92,2026-05-06,Healthcare purchase,,374.53,Cash,Expense,Healthcare merchant
+92,93,2026-08-13,Rent purchase,Rent,397.51,Net Banking,Expense,Rent merchant
+93,94,2026-12-01,Rent purchase,Rent,11.25,Net Banking,Expense,Rent merchant
+94,95,2026-06-03,Unknown vendor,Uncategorised,136.77,Cash,Expense,Uncategorised merchant
+95,96,2026-05-16,Groceries purchase,Groceries,141.29,Net Banking,Expense,Groceries merchant
+96,97,2026-03-21,Education purchase,Education,370.3,Net Banking,Expense,Education merchant
+97,98,2026-04-18,Healthcare purchase,Healthcare,267.85,Debit Card,Expense,Healthcare merchant
+98,99,2026-09-16,Utilities purchase,Utilities,330.14,UPI,Expense,Utilities merchant
+99,100,2026-02-17,Unknown vendor,Uncategorised,556.18,Debit Card,Expense,Uncategorised merchant
+100,101,2026-01-23,Food purchase,Food,438.19,Cash,Expense,Food merchant
+101,102,2026-11-23,Education purchase,Education,212.78,Credit Card,Expense,Education merchant
+102,103,2026-10-10,Entertainment purchase,Entertainment,736.19,UPI,Refund,Entertainment merchant
+103,104,2026-02-27,Groceries purchase,Groceries,196.36,Net Banking,Expense,Groceries merchant
+104,105,2026-01-19,Healthcare purchase,,764.5,Net Banking,Expense,Healthcare merchant
+105,106,2026-03-17,Entertainment purchase,Entertainment,168.04,UPI,Expense,Entertainment merchant
+106,107,2026-06-07,Healthcare purchase,Healthcare,53.29,Debit Card,Expense,Healthcare merchant
+107,108,2026-04-18,Unknown vendor,Uncategorised,328.06,UPI,Expense,Uncategorised merchant
+108,109,2026-07-01,Rent purchase,Rent,533.64,Net Banking,Expense,Rent merchant
+109,110,2026-03-21,Shopping purchase,Shopping,213.99,Cash,Expense,Shopping merchant
+110,111,2026-07-31,Food purchase,Food,236.09,Debit Card,Expense,Food merchant
+111,112,2026-07-30,Unknown vendor,Uncategorised,326.27,Debit Card,Expense,Uncategorised merchant
+112,113,2026-03-23,Groceries purchase,Groceries,502.4,UPI,Expense,Groceries merchant
+113,114,2026-08-29,Shopping purchase,Shopping,262.58,Credit Card,Expense,Shopping merchant
+114,115,2026-06-29,Education purchase,Education,299.31,Cash,Expense,Education merchant
+115,116,2026-01-13,Unknown vendor,Uncategorised,254.13,Credit Card,Expense,Uncategorised merchant
+116,117,2026-06-18,Education purchase,Education,91.99,Debit Card,Expense,Education merchant
+117,118,2026-06-29,Unknown vendor,,668.68,Credit Card,Expense,Uncategorised merchant
+118,119,2026-12-14,Rent purchase,Rent,435.04,UPI,Expense,Rent merchant
+119,120,2026-03-01,Education purchase,Education,235.05,Net Banking,Refund,Education merchant
+120,121,2026-05-16,Food purchase,Food,143.08,Net Banking,Expense,Food merchant
+121,122,2026-08-11,Healthcare purchase,Healthcare,412.14,Credit Card,Expense,Healthcare merchant
+122,123,2026-11-07,Rent purchase,Rent,152.57,Credit Card,Expense,Rent merchant
+123,124,2026-10-23,Shopping purchase,Shopping,334.86,UPI,Expense,Shopping merchant
+124,125,2026-12-29,Entertainment purchase,Entertainment,3.21,Net Banking,Expense,Entertainment merchant
+125,126,2026-10-03,Unknown vendor,Uncategorised,880.0,Cash,Expense,Uncategorised merchant
+126,127,2026-07-06,Entertainment purchase,Entertainment,92.71,Debit Card,Expense,Entertainment merchant
+127,128,2026-11-16,Healthcare purchase,Healthcare,870.51,UPI,Expense,Healthcare merchant
+128,129,2026-06-03,Rent purchase,Rent,406.38,Credit Card,Expense,Rent merchant
+129,130,2026-06-17,Entertainment purchase,Entertainment,388.52,Net Banking,Expense,Entertainment merchant
+130,131,2026-03-07,Shopping purchase,,552.08,Credit Card,Expense,Shopping merchant
+131,132,2026-12-13,Transportation purchase,Transportation,807.76,Net Banking,Expense,Transportation merchant
+132,133,2026-06-04,Entertainment purchase,Entertainment,719.19,UPI,Expense,Entertainment merchant
+133,134,2026-06-05,Education purchase,Education,276.49,Credit Card,Expense,Education merchant
+134,135,2026-10-24,Miscellaneous purchase,Miscellaneous,859.13,Debit Card,Expense,Miscellaneous merchant
+135,136,2026-08-27,Utilities purchase,Utilities,580.54,Cash,Expense,Utilities merchant
+136,137,2026-09-19,Utilities purchase,Utilities,223.41,UPI,Refund,Utilities merchant
+137,138,2026-05-26,Rent purchase,Rent,871.12,Net Banking,Expense,Rent merchant
+138,139,2026-06-21,Groceries purchase,Groceries,308.84,Debit Card,Expense,Groceries merchant
+139,140,2026-04-26,Shopping purchase,Shopping,194.13,UPI,Expense,Shopping merchant
+140,141,2026-01-24,Shopping purchase,Shopping,623.77,Net Banking,Expense,Shopping merchant
+141,142,2026-02-07,Utilities purchase,Utilities,544.21,Net Banking,Expense,Utilities merchant
+142,143,2026-04-10,Entertainment purchase,Entertainment,648.99,Credit Card,Expense,Entertainment merchant
+143,144,2026-05-05,Transportation purchase,,860.9,UPI,Expense,Transportation merchant
+144,145,2026-02-24,Entertainment purchase,Entertainment,287.83,Cash,Expense,Entertainment merchant
+145,146,2026-12-23,Rent purchase,Rent,609.89,UPI,Expense,Rent merchant
+146,147,2026-10-13,Shopping purchase,Shopping,160.06,Credit Card,Expense,Shopping merchant
+147,148,2026-03-10,Utilities purchase,Utilities,876.0,Net Banking,Expense,Utilities merchant
+148,149,2026-10-14,Miscellaneous purchase,Miscellaneous,416.88,Credit Card,Expense,Miscellaneous merchant
+149,150,2026-11-10,Rent purchase,Rent,560.33,Net Banking,Expense,Rent merchant
+150,151,2026-08-17,Transportation purchase,Transportation,623.16,Credit Card,Expense,Transportation merchant
+151,152,2026-05-13,Shopping purchase,Shopping,836.79,Debit Card,Expense,Shopping merchant
+152,153,2026-09-24,Utilities purchase,Utilities,822.49,Cash,Expense,Utilities merchant
+153,154,2026-05-21,Utilities purchase,Utilities,102.55,Debit Card,Refund,Utilities merchant
+154,155,2026-05-01,Education purchase,Education,441.2,Debit Card,Expense,Education merchant
+155,156,2026-10-04,Groceries purchase,Groceries,182.36,Cash,Expense,Groceries merchant
+156,157,2026-04-29,Entertainment purchase,,201.28,Cash,Expense,Entertainment merchant
+157,158,2026-02-02,Entertainment purchase,Entertainment,535.24,Debit Card,Expense,Entertainment merchant
+158,159,2026-10-05,Utilities purchase,Utilities,545.96,UPI,Expense,Utilities merchant
+159,160,2026-04-16,Entertainment purchase,Entertainment,511.49,Net Banking,Expense,Entertainment merchant
+160,161,2026-12-23,Food purchase,Food,755.56,Credit Card,Expense,Food merchant
+161,162,2026-09-02,Food purchase,Food,462.05,Debit Card,Expense,Food merchant
+162,163,2026-07-19,Entertainment purchase,Entertainment,706.45,Net Banking,Expense,Entertainment merchant
+163,164,2026-11-05,Shopping purchase,Shopping,640.93,Cash,Expense,Shopping merchant
+164,165,2026-05-20,Entertainment purchase,Entertainment,637.54,UPI,Expense,Entertainment merchant
+165,166,2026-07-19,Healthcare purchase,Healthcare,877.7,Credit Card,Expense,Healthcare merchant
+166,167,2026-03-26,Utilities purchase,Utilities,168.28,Net Banking,Expense,Utilities merchant
+167,168,2026-10-01,Food purchase,Food,517.45,Net Banking,Expense,Food merchant
+168,169,2026-10-16,Unknown vendor,Uncategorised,36.52,UPI,Expense,Uncategorised merchant
+169,170,2026-11-26,Entertainment purchase,,178.86,Credit Card,Expense,Entertainment merchant
+170,171,2026-04-04,Food purchase,Food,341.99,Credit Card,Refund,Food merchant
+171,172,2026-06-17,Shopping purchase,Shopping,596.98,Debit Card,Expense,Shopping merchant
+172,173,2026-06-22,Entertainment purchase,Entertainment,365.71,Credit Card,Expense,Entertainment merchant
+173,174,2026-05-10,Groceries purchase,Groceries,617.44,UPI,Expense,Groceries merchant
+174,175,2026-10-04,Food purchase,Food,459.7,Cash,Expense,Food merchant
+175,176,2026-11-29,Groceries purchase,Groceries,855.26,UPI,Expense,Groceries merchant
+176,177,2026-01-16,Shopping purchase,Shopping,262.3,UPI,Expense,Shopping merchant
+177,178,2026-11-15,Transportation purchase,Transportation,313.66,Cash,Expense,Transportation merchant
+178,179,2026-08-31,Unknown vendor,Uncategorised,150.93,Net Banking,Expense,Uncategorised merchant
+179,180,2026-04-22,Utilities purchase,Utilities,336.86,Debit Card,Expense,Utilities merchant
+180,181,2026-03-27,Miscellaneous purchase,Miscellaneous,796.93,UPI,Expense,Miscellaneous merchant
+181,182,2026-03-25,Education purchase,Education,142.68,Net Banking,Expense,Education merchant
+182,183,2026-01-14,Education purchase,,755.7,Credit Card,Expense,Education merchant
+183,184,2026-07-23,Shopping purchase,Shopping,100.61,Net Banking,Expense,Shopping merchant
+184,185,2026-12-20,Unknown vendor,Uncategorised,319.3,UPI,Expense,Uncategorised merchant
+185,186,2026-12-23,Education purchase,Education,897.87,Net Banking,Expense,Education merchant
+186,187,2026-03-03,Miscellaneous purchase,Miscellaneous,54.83,Debit Card,Expense,Miscellaneous merchant
+187,188,2026-09-30,Entertainment purchase,Entertainment,868.06,Debit Card,Refund,Entertainment merchant
+188,189,2026-02-05,Rent purchase,Rent,849.74,Debit Card,Expense,Rent merchant
+189,190,2026-01-07,Entertainment purchase,Entertainment,643.51,UPI,Expense,Entertainment merchant
+190,191,2026-08-10,Healthcare purchase,Healthcare,834.07,Credit Card,Expense,Healthcare merchant
+191,192,2026-12-29,Transportation purchase,Transportation,571.8,Cash,Expense,Transportation merchant
+192,193,2026-09-25,Unknown vendor,Uncategorised,355.0,Net Banking,Expense,Uncategorised merchant
+193,194,2026-10-03,Utilities purchase,Utilities,610.31,Credit Card,Expense,Utilities merchant
+194,195,2026-10-31,Education purchase,Education,423.45,Cash,Expense,Education merchant
+195,196,2026-02-14,Education purchase,,591.87,Cash,Expense,Education merchant
+196,197,2026-08-26,Miscellaneous purchase,Miscellaneous,800.97,Credit Card,Expense,Miscellaneous merchant
+197,198,2026-06-22,Food purchase,Food,648.89,Debit Card,Expense,Food merchant
+198,199,2026-04-04,Utilities purchase,Utilities,279.02,Debit Card,Expense,Utilities merchant
+199,200,2026-05-13,Healthcare purchase,Healthcare,367.55,Net Banking,Expense,Healthcare merchant
+200,201,2026-12-26,Education purchase,Education,729.48,UPI,Expense,Education merchant
+201,202,2026-09-22,Shopping purchase,Shopping,113.21,Cash,Expense,Shopping merchant
+202,203,2026-07-28,Utilities purchase,Utilities,728.68,Cash,Expense,Utilities merchant
+203,204,2026-12-20,Utilities purchase,Utilities,847.59,Credit Card,Expense,Utilities merchant
+204,205,2026-08-18,Food purchase,Food,122.96,Debit Card,Refund,Food merchant
+205,206,2026-04-24,Entertainment purchase,Entertainment,319.9,Debit Card,Expense,Entertainment merchant
+206,207,2026-12-06,Miscellaneous purchase,Miscellaneous,484.68,Credit Card,Expense,Miscellaneous merchant
+207,208,2026-10-11,Rent purchase,Rent,451.56,Credit Card,Expense,Rent merchant
+208,209,2026-10-09,Healthcare purchase,,462.12,Credit Card,Expense,Healthcare merchant
+209,210,2026-05-19,Education purchase,Education,330.51,Cash,Expense,Education merchant
+210,211,2026-03-03,Shopping purchase,Shopping,414.59,UPI,Expense,Shopping merchant
+211,212,2026-10-02,Transportation purchase,Transportation,252.05,Cash,Expense,Transportation merchant
+212,213,2026-09-05,Education purchase,Education,773.78,Net Banking,Expense,Education merchant
+213,214,2026-11-02,Education purchase,Education,132.76,Cash,Expense,Education merchant
+214,215,2026-06-01,Shopping purchase,Shopping,474.01,Cash,Expense,Shopping merchant
+215,216,2026-06-04,Food purchase,Food,701.1,Cash,Expense,Food merchant
+216,217,2026-05-21,Food purchase,Food,72.46,Net Banking,Expense,Food merchant
+217,218,2026-05-30,Transportation purchase,Transportation,837.06,Credit Card,Expense,Transportation merchant
+218,219,2026-02-22,Food purchase,Food,753.43,Debit Card,Expense,Food merchant
+219,220,2026-08-29,Utilities purchase,Utilities,578.33,Debit Card,Expense,Utilities merchant
+220,221,2026-04-05,Food purchase,Food,331.92,Credit Card,Expense,Food merchant
+221,222,2026-02-28,Groceries purchase,,526.21,Credit Card,Refund,Groceries merchant
+222,223,2026-02-07,Miscellaneous purchase,Miscellaneous,826.02,UPI,Expense,Miscellaneous merchant
+223,224,2026-03-19,Transportation purchase,Transportation,738.72,Debit Card,Expense,Transportation merchant
+224,225,2026-02-13,Shopping purchase,Shopping,156.25,Net Banking,Expense,Shopping merchant
+225,226,2026-08-02,Miscellaneous purchase,Miscellaneous,782.35,Net Banking,Expense,Miscellaneous merchant
+226,227,2026-04-26,Rent purchase,Rent,499.56,Credit Card,Expense,Rent merchant
+227,228,2026-08-15,Education purchase,Education,772.39,Credit Card,Expense,Education merchant
+228,229,2026-06-06,Miscellaneous purchase,Miscellaneous,814.99,UPI,Expense,Miscellaneous merchant
+229,230,2026-11-09,Groceries purchase,Groceries,273.35,Cash,Expense,Groceries merchant
+230,231,2026-05-16,Unknown vendor,Uncategorised,107.41,Cash,Expense,Uncategorised merchant
+231,232,2026-05-03,Transportation purchase,Transportation,724.5,UPI,Expense,Transportation merchant
+232,233,2026-03-22,Food purchase,Food,536.45,Credit Card,Expense,Food merchant
+233,234,2026-12-19,Miscellaneous purchase,Miscellaneous,616.92,Debit Card,Expense,Miscellaneous merchant
+234,235,2026-01-17,Shopping purchase,,378.62,Debit Card,Expense,Shopping merchant
+235,236,2026-12-26,Utilities purchase,Utilities,94.29,Cash,Expense,Utilities merchant
+236,237,2026-05-16,Unknown vendor,Uncategorised,774.04,Cash,Expense,Uncategorised merchant
+237,238,2026-08-06,Groceries purchase,Groceries,714.76,Cash,Expense,Groceries merchant
+238,239,2026-11-28,Transportation purchase,Transportation,349.16,Cash,Refund,Transportation merchant
+239,240,2026-02-06,Food purchase,Food,218.47,Debit Card,Expense,Food merchant
+240,241,2026-11-01,Miscellaneous purchase,Miscellaneous,379.28,Credit Card,Expense,Miscellaneous merchant
+241,242,2026-03-05,Utilities purchase,Utilities,399.57,Credit Card,Expense,Utilities merchant
+242,243,2026-05-20,Rent purchase,Rent,708.76,Credit Card,Expense,Rent merchant
+243,244,2026-08-13,Groceries purchase,Groceries,784.85,UPI,Expense,Groceries merchant
+244,245,2026-08-10,Healthcare purchase,Healthcare,792.29,Debit Card,Expense,Healthcare merchant
+245,246,2026-01-14,Groceries purchase,Groceries,301.05,Net Banking,Expense,Groceries merchant
+246,247,2026-10-28,Food purchase,Food,882.17,Debit Card,Expense,Food merchant
+247,248,2026-10-23,Food purchase,,230.62,Credit Card,Expense,Food merchant
+248,249,2026-09-23,Unknown vendor,Uncategorised,580.63,Debit Card,Expense,Uncategorised merchant
+249,250,2026-04-03,Miscellaneous purchase,Miscellaneous,572.32,Credit Card,Expense,Miscellaneous merchant
+250,251,2026-02-16,Utilities purchase,Utilities,457.07,Credit Card,Expense,Utilities merchant
+251,252,2026-06-20,Healthcare purchase,Healthcare,879.35,UPI,Expense,Healthcare merchant
+252,253,2026-03-24,Healthcare purchase,Healthcare,540.55,Credit Card,Expense,Healthcare merchant
+253,254,2026-05-28,Unknown vendor,Uncategorised,525.88,Net Banking,Expense,Uncategorised merchant
+254,255,2026-01-19,Utilities purchase,Utilities,116.42,Debit Card,Expense,Utilities merchant
+255,256,2026-05-10,Healthcare purchase,Healthcare,152.94,Credit Card,Refund,Healthcare merchant
+256,257,2026-09-21,Food purchase,Food,863.0,Net Banking,Expense,Food merchant
+257,258,2026-08-25,Entertainment purchase,Entertainment,72.04,Cash,Expense,Entertainment merchant
+258,259,2026-09-23,Healthcare purchase,Healthcare,817.09,Credit Card,Expense,Healthcare merchant
+259,260,2026-11-17,Utilities purchase,Utilities,68.64,Cash,Expense,Utilities merchant
+260,261,2026-05-17,Rent purchase,,172.72,Debit Card,Expense,Rent merchant
+261,262,2026-08-13,Utilities purchase,Utilities,160.15,UPI,Expense,Utilities merchant
+262,263,2026-11-19,Miscellaneous purchase,Miscellaneous,314.65,Cash,Expense,Miscellaneous merchant
+263,264,2026-06-09,Rent purchase,Rent,18.92,Net Banking,Expense,Rent merchant
+264,265,2026-07-28,Groceries purchase,Groceries,295.51,UPI,Expense,Groceries merchant
+265,266,2026-08-25,Groceries purchase,Groceries,849.96,Cash,Expense,Groceries merchant
+266,267,2026-09-13,Education purchase,Education,667.98,Debit Card,Expense,Education merchant
+267,268,2026-08-01,Utilities purchase,Utilities,619.94,Cash,Expense,Utilities merchant
+268,269,2026-08-22,Rent purchase,Rent,190.58,Credit Card,Expense,Rent merchant
+269,270,2026-04-08,Miscellaneous purchase,Miscellaneous,667.16,Cash,Expense,Miscellaneous merchant
+270,271,2026-02-05,Education purchase,Education,544.87,Debit Card,Expense,Education merchant
+271,272,2026-09-17,Education purchase,Education,4.36,Debit Card,Expense,Education merchant
+272,273,2026-06-02,Miscellaneous purchase,Miscellaneous,761.11,Credit Card,Refund,Miscellaneous merchant
+273,274,2026-03-18,Utilities purchase,,706.92,Credit Card,Expense,Utilities merchant
+274,275,2026-06-26,Healthcare purchase,Healthcare,724.4,Net Banking,Expense,Healthcare merchant
+275,276,2026-07-13,Utilities purchase,Utilities,422.76,Cash,Expense,Utilities merchant
+276,277,2026-12-24,Shopping purchase,Shopping,750.46,Credit Card,Expense,Shopping merchant
+277,278,2026-04-30,Entertainment purchase,Entertainment,58.2,Debit Card,Expense,Entertainment merchant
+278,279,2026-08-31,Entertainment purchase,Entertainment,507.04,Cash,Expense,Entertainment merchant
+279,280,2026-09-11,Food purchase,Food,166.47,Net Banking,Expense,Food merchant
+280,281,2026-10-30,Healthcare purchase,Healthcare,132.54,Credit Card,Expense,Healthcare merchant
+281,282,2026-02-21,Rent purchase,Rent,599.9,UPI,Expense,Rent merchant
+282,283,2026-03-15,Entertainment purchase,Entertainment,859.23,Cash,Expense,Entertainment merchant
+283,284,2026-02-08,Utilities purchase,Utilities,348.37,Debit Card,Expense,Utilities merchant
+284,285,2026-11-16,Entertainment purchase,Entertainment,852.75,UPI,Expense,Entertainment merchant
+285,286,2026-06-18,Unknown vendor,Uncategorised,700.42,Credit Card,Expense,Uncategorised merchant
+286,287,2026-06-12,Unknown vendor,,640.56,Net Banking,Expense,Uncategorised merchant
+287,288,2026-01-19,Miscellaneous purchase,Miscellaneous,90.68,Cash,Expense,Miscellaneous merchant
+288,289,2026-11-20,Unknown vendor,Uncategorised,377.67,Cash,Expense,Uncategorised merchant
+289,290,2026-02-16,Entertainment purchase,Entertainment,130.03,UPI,Refund,Entertainment merchant
+290,291,2026-08-16,Transportation purchase,Transportation,393.51,UPI,Expense,Transportation merchant
+291,292,2026-01-24,Healthcare purchase,Healthcare,74.55,Debit Card,Expense,Healthcare merchant
+292,293,2026-07-03,Healthcare purchase,Healthcare,565.5,Cash,Expense,Healthcare merchant
+293,294,2026-05-06,Rent purchase,Rent,541.08,Net Banking,Expense,Rent merchant
+294,295,2026-12-16,Transportation purchase,Transportation,223.8,Cash,Expense,Transportation merchant
+295,296,2026-02-10,Miscellaneous purchase,Miscellaneous,502.4,Net Banking,Expense,Miscellaneous merchant
+296,297,2026-12-16,Shopping purchase,Shopping,653.3,Net Banking,Expense,Shopping merchant
+297,298,2026-03-15,Shopping purchase,Shopping,605.43,Debit Card,Expense,Shopping merchant
+298,299,2026-08-24,Education purchase,Education,875.04,UPI,Expense,Education merchant
+299,300,2026-08-27,Education purchase,,889.15,Net Banking,Expense,Education merchant
+300,301,2026-03-22,Groceries purchase,Groceries,579.98,Debit Card,Expense,Groceries merchant
+301,302,2026-10-28,Education purchase,Education,838.46,Credit Card,Expense,Education merchant
+302,303,2026-12-20,Education purchase,Education,599.78,Debit Card,Expense,Education merchant
+303,304,2026-04-12,Entertainment purchase,Entertainment,634.35,UPI,Expense,Entertainment merchant
+304,305,2026-05-02,Entertainment purchase,Entertainment,750.63,Debit Card,Expense,Entertainment merchant
+305,306,2026-10-22,Education purchase,Education,387.96,UPI,Expense,Education merchant
+306,307,2026-12-04,Entertainment purchase,Entertainment,360.76,UPI,Refund,Entertainment merchant
+307,308,2026-10-17,Unknown vendor,Uncategorised,65.28,Net Banking,Expense,Uncategorised merchant
+308,309,2026-09-12,Education purchase,Education,302.62,Net Banking,Expense,Education merchant
+309,310,2026-06-30,Shopping purchase,Shopping,835.42,Cash,Expense,Shopping merchant
+310,311,2026-11-14,Education purchase,Education,889.35,Cash,Expense,Education merchant
+311,312,2026-11-18,Groceries purchase,Groceries,823.42,UPI,Expense,Groceries merchant
+312,313,2026-06-08,Utilities purchase,,44.73,Net Banking,Expense,Utilities merchant
+313,314,2026-07-06,Transportation purchase,Transportation,119.13,Debit Card,Expense,Transportation merchant
+314,315,2026-06-17,Entertainment purchase,Entertainment,231.21,Cash,Expense,Entertainment merchant
+315,316,2026-03-09,Rent purchase,Rent,480.53,Net Banking,Expense,Rent merchant
+316,317,2026-09-14,Education purchase,Education,216.67,Debit Card,Expense,Education merchant
+317,318,2026-09-04,Education purchase,Education,444.96,UPI,Expense,Education merchant
+318,319,2026-08-28,Groceries purchase,Groceries,185.49,Cash,Expense,Groceries merchant
+319,320,2026-12-13,Unknown vendor,Uncategorised,521.89,Net Banking,Expense,Uncategorised merchant
+320,321,2026-07-07,Groceries purchase,Groceries,518.17,UPI,Expense,Groceries merchant
+321,322,2026-05-16,Rent purchase,Rent,162.99,Credit Card,Expense,Rent merchant
+322,323,2026-07-08,Unknown vendor,Uncategorised,882.25,Debit Card,Expense,Uncategorised merchant
+323,324,2026-10-27,Entertainment purchase,Entertainment,837.95,Debit Card,Refund,Entertainment merchant
+324,325,2026-02-25,Unknown vendor,Uncategorised,307.47,Credit Card,Expense,Uncategorised merchant
+325,326,2026-01-13,Miscellaneous purchase,,736.84,Debit Card,Expense,Miscellaneous merchant
+326,327,2026-11-09,Shopping purchase,Shopping,849.89,UPI,Expense,Shopping merchant
+327,328,2026-11-22,Utilities purchase,Utilities,397.08,Credit Card,Expense,Utilities merchant
+328,329,2026-03-01,Transportation purchase,Transportation,60.43,UPI,Expense,Transportation merchant
+329,330,2026-06-05,Utilities purchase,Utilities,153.2,UPI,Expense,Utilities merchant
+330,331,2026-05-01,Rent purchase,Rent,178.81,Credit Card,Expense,Rent merchant
+331,332,2026-08-21,Healthcare purchase,Healthcare,879.81,Net Banking,Expense,Healthcare merchant
+332,333,2026-08-03,Miscellaneous purchase,Miscellaneous,203.53,Credit Card,Expense,Miscellaneous merchant
+333,334,2026-12-02,Groceries purchase,Groceries,642.39,Net Banking,Expense,Groceries merchant
+334,335,2026-07-28,Education purchase,Education,43.88,Debit Card,Expense,Education merchant
+335,336,2026-04-22,Utilities purchase,Utilities,583.87,Cash,Expense,Utilities merchant
+336,337,2026-07-05,Groceries purchase,Groceries,899.73,Debit Card,Expense,Groceries merchant
+337,338,2026-10-06,Unknown vendor,Uncategorised,471.12,UPI,Expense,Uncategorised merchant
+338,339,2026-07-23,Education purchase,,249.78,UPI,Expense,Education merchant
+339,340,2026-08-21,Groceries purchase,Groceries,869.7,Cash,Expense,Groceries merchant
+340,341,2026-11-25,Unknown vendor,Uncategorised,783.69,UPI,Refund,Uncategorised merchant
+341,342,2026-01-26,Healthcare purchase,Healthcare,320.25,Cash,Expense,Healthcare merchant
+342,343,2026-10-17,Shopping purchase,Shopping,90.92,Net Banking,Expense,Shopping merchant
+343,344,2026-04-17,Miscellaneous purchase,Miscellaneous,284.05,Cash,Expense,Miscellaneous merchant
+344,345,2026-06-18,Transportation purchase,Transportation,782.16,UPI,Expense,Transportation merchant
+345,346,2026-05-22,Transportation purchase,Transportation,171.38,Net Banking,Expense,Transportation merchant
+346,347,2026-05-09,Transportation purchase,Transportation,145.08,UPI,Expense,Transportation merchant
+347,348,2026-03-09,Food purchase,Food,470.55,Cash,Expense,Food merchant
+348,349,2026-10-29,Healthcare purchase,Healthcare,21.68,Cash,Expense,Healthcare merchant
+349,350,2026-05-16,Food purchase,Food,167.14,Credit Card,Expense,Food merchant
+350,351,2026-09-27,Groceries purchase,Groceries,84.3,Credit Card,Expense,Groceries merchant
+351,352,2026-08-18,Healthcare purchase,,673.71,Net Banking,Expense,Healthcare merchant
+352,353,2026-02-25,Utilities purchase,Utilities,661.39,Cash,Expense,Utilities merchant
+353,354,2026-11-11,Food purchase,Food,864.63,Net Banking,Expense,Food merchant
+354,355,2026-06-04,Utilities purchase,Utilities,844.23,UPI,Expense,Utilities merchant
+355,356,2026-02-01,Utilities purchase,Utilities,527.4,Credit Card,Expense,Utilities merchant
+356,357,2026-12-18,Groceries purchase,Groceries,643.6,Credit Card,Expense,Groceries merchant
+357,358,2026-02-07,Groceries purchase,Groceries,423.19,Net Banking,Refund,Groceries merchant
+358,359,2026-03-17,Groceries purchase,Groceries,166.4,Debit Card,Expense,Groceries merchant
+359,360,2026-11-16,Unknown vendor,Uncategorised,768.24,Net Banking,Expense,Uncategorised merchant
+360,361,2026-12-31,Healthcare purchase,Healthcare,500.25,Net Banking,Expense,Healthcare merchant
+361,362,2026-09-29,Education purchase,Education,595.69,Net Banking,Expense,Education merchant
+362,363,2026-11-06,Entertainment purchase,Entertainment,130.99,UPI,Expense,Entertainment merchant
+363,364,2026-12-02,Unknown vendor,Uncategorised,723.64,Cash,Expense,Uncategorised merchant
+364,365,2026-08-09,Utilities purchase,,300.49,Credit Card,Expense,Utilities merchant
+365,366,2026-06-23,Utilities purchase,Utilities,523.62,Credit Card,Expense,Utilities merchant
+366,367,2026-02-18,Healthcare purchase,Healthcare,560.36,Debit Card,Expense,Healthcare merchant
+367,368,2026-12-07,Education purchase,Education,491.6,Cash,Expense,Education merchant
+368,369,2026-12-18,Utilities purchase,Utilities,88.99,UPI,Expense,Utilities merchant
+369,370,2026-02-13,Groceries purchase,Groceries,567.06,UPI,Expense,Groceries merchant
+370,371,2026-07-10,Transportation purchase,Transportation,730.24,UPI,Expense,Transportation merchant
+371,372,2026-10-28,Rent purchase,Rent,737.2,Debit Card,Expense,Rent merchant
+372,373,2026-12-10,Groceries purchase,Groceries,539.45,Debit Card,Expense,Groceries merchant
+373,374,2026-12-07,Entertainment purchase,Entertainment,68.43,Debit Card,Expense,Entertainment merchant
+374,375,2026-11-04,Education purchase,Education,461.9,UPI,Refund,Education merchant
+375,376,2026-10-23,Rent purchase,Rent,279.84,Cash,Expense,Rent merchant
+376,377,2026-12-03,Utilities purchase,Utilities,294.92,UPI,Expense,Utilities merchant
+377,378,2026-06-29,Rent purchase,,482.76,UPI,Expense,Rent merchant
+378,379,2026-05-23,Miscellaneous purchase,Miscellaneous,297.43,Credit Card,Expense,Miscellaneous merchant
+379,380,2026-10-15,Miscellaneous purchase,Miscellaneous,805.22,Net Banking,Expense,Miscellaneous merchant
+380,381,2026-01-14,Miscellaneous purchase,Miscellaneous,863.23,Debit Card,Expense,Miscellaneous merchant
+381,382,2026-01-15,Transportation purchase,Transportation,359.18,Debit Card,Expense,Transportation merchant
+382,383,2026-06-23,Healthcare purchase,Healthcare,9.0,Cash,Expense,Healthcare merchant
+383,384,2026-03-15,Miscellaneous purchase,Miscellaneous,862.59,Credit Card,Expense,Miscellaneous merchant
+384,385,2026-02-05,Transportation purchase,Transportation,830.91,UPI,Expense,Transportation merchant
+385,386,2026-02-16,Rent purchase,Rent,282.97,Credit Card,Expense,Rent merchant
+386,387,2026-08-03,Utilities purchase,Utilities,447.81,Cash,Expense,Utilities merchant
+387,388,2026-07-09,Education purchase,Education,426.17,Net Banking,Expense,Education merchant
+388,389,2026-11-02,Groceries purchase,Groceries,69.95,Cash,Expense,Groceries merchant
+389,390,2026-03-22,Miscellaneous purchase,Miscellaneous,66.22,UPI,Expense,Miscellaneous merchant
+390,391,2026-05-20,Utilities purchase,,868.61,Credit Card,Expense,Utilities merchant
+391,392,2026-09-06,Miscellaneous purchase,Miscellaneous,580.39,Credit Card,Refund,Miscellaneous merchant
+392,393,2026-05-20,Shopping purchase,Shopping,672.54,UPI,Expense,Shopping merchant
+393,394,2026-06-26,Entertainment purchase,Entertainment,146.34,Debit Card,Expense,Entertainment merchant
+394,395,2026-12-14,Unknown vendor,Uncategorised,778.43,Credit Card,Expense,Uncategorised merchant
+395,396,2026-09-27,Unknown vendor,Uncategorised,405.25,UPI,Expense,Uncategorised merchant
+396,397,2026-04-23,Entertainment purchase,Entertainment,786.54,UPI,Expense,Entertainment merchant
+397,398,2026-01-04,Shopping purchase,Shopping,396.07,Cash,Expense,Shopping merchant
+398,399,2026-03-12,Education purchase,Education,380.38,Debit Card,Expense,Education merchant
+399,400,2026-03-03,Food purchase,Food,652.93,Credit Card,Expense,Food merchant
+400,401,2026-03-31,Transportation purchase,Transportation,499.34,Net Banking,Expense,Transportation merchant
+401,402,2026-12-27,Shopping purchase,Shopping,656.7,Net Banking,Expense,Shopping merchant
+402,403,2026-12-09,Healthcare purchase,Healthcare,95.47,Credit Card,Expense,Healthcare merchant
+403,404,2026-01-22,Entertainment purchase,,25.56,Credit Card,Expense,Entertainment merchant
+404,405,2026-02-09,Healthcare purchase,Healthcare,755.65,Credit Card,Expense,Healthcare merchant
+405,406,2026-10-21,Entertainment purchase,Entertainment,840.04,Credit Card,Expense,Entertainment merchant
+406,407,2026-05-29,Groceries purchase,Groceries,531.88,UPI,Expense,Groceries merchant
+407,408,2026-06-16,Transportation purchase,Transportation,811.18,Credit Card,Expense,Transportation merchant
+408,409,2026-12-20,Healthcare purchase,Healthcare,116.51,Credit Card,Refund,Healthcare merchant
+409,410,2026-02-24,Shopping purchase,Shopping,572.04,Net Banking,Expense,Shopping merchant
+410,411,2026-07-25,Rent purchase,Rent,104.08,Credit Card,Expense,Rent merchant
+411,412,2026-06-08,Healthcare purchase,Healthcare,291.41,Debit Card,Expense,Healthcare merchant
+412,413,2026-03-28,Groceries purchase,Groceries,670.1,UPI,Expense,Groceries merchant
+413,414,2026-09-29,Rent purchase,Rent,255.15,Debit Card,Expense,Rent merchant
+414,415,2026-06-29,Unknown vendor,Uncategorised,194.58,Cash,Expense,Uncategorised merchant
+415,416,2026-02-22,Transportation purchase,Transportation,336.5,Cash,Expense,Transportation merchant
+416,417,2026-03-30,Miscellaneous purchase,,201.36,UPI,Expense,Miscellaneous merchant
+417,418,2026-04-01,Unknown vendor,Uncategorised,648.64,Credit Card,Expense,Uncategorised merchant
+418,419,2026-10-16,Miscellaneous purchase,Miscellaneous,589.38,Net Banking,Expense,Miscellaneous merchant
+419,420,2026-11-26,Unknown vendor,Uncategorised,819.57,Debit Card,Expense,Uncategorised merchant
+420,421,2026-11-18,Healthcare purchase,Healthcare,198.86,Credit Card,Expense,Healthcare merchant
+421,422,2026-02-04,Utilities purchase,Utilities,580.61,Debit Card,Expense,Utilities merchant
+422,423,2026-05-21,Miscellaneous purchase,Miscellaneous,74.62,Debit Card,Expense,Miscellaneous merchant
+423,424,2026-09-17,Groceries purchase,Groceries,407.85,Credit Card,Expense,Groceries merchant
+424,425,2026-08-20,Food purchase,Food,75.56,Debit Card,Expense,Food merchant
+425,426,2026-05-27,Groceries purchase,Groceries,845.97,UPI,Refund,Groceries merchant
+426,427,2026-11-11,Miscellaneous purchase,Miscellaneous,665.62,Credit Card,Expense,Miscellaneous merchant
+427,428,2026-08-25,Miscellaneous purchase,Miscellaneous,727.55,UPI,Expense,Miscellaneous merchant
+428,429,2026-08-19,Miscellaneous purchase,Miscellaneous,855.37,Cash,Expense,Miscellaneous merchant
+429,430,2026-06-14,Miscellaneous purchase,,624.41,Net Banking,Expense,Miscellaneous merchant
+430,431,2026-03-19,Food purchase,Food,591.5,UPI,Expense,Food merchant
+431,432,2026-06-25,Groceries purchase,Groceries,662.32,Cash,Expense,Groceries merchant
+432,433,2026-01-21,Shopping purchase,Shopping,574.77,Credit Card,Expense,Shopping merchant
+433,434,2026-09-26,Rent purchase,Rent,800.28,Cash,Expense,Rent merchant
+434,435,2026-07-06,Healthcare purchase,Healthcare,371.79,Credit Card,Expense,Healthcare merchant
+435,436,2026-07-29,Healthcare purchase,Healthcare,890.84,Net Banking,Expense,Healthcare merchant
+436,437,2026-01-27,Unknown vendor,Uncategorised,849.43,Debit Card,Expense,Uncategorised merchant
+437,438,2026-02-03,Healthcare purchase,Healthcare,124.87,Net Banking,Expense,Healthcare merchant
+438,439,2026-12-14,Entertainment purchase,Entertainment,373.43,Debit Card,Expense,Entertainment merchant
+439,440,2026-12-03,Miscellaneous purchase,Miscellaneous,198.09,Debit Card,Expense,Miscellaneous merchant
+440,441,2026-02-11,Miscellaneous purchase,Miscellaneous,870.8,Cash,Expense,Miscellaneous merchant
+441,442,2026-06-29,Education purchase,Education,860.9,Credit Card,Expense,Education merchant
+442,443,2026-03-08,Miscellaneous purchase,,112.04,Debit Card,Refund,Miscellaneous merchant
+443,444,2026-10-14,Entertainment purchase,Entertainment,844.43,Debit Card,Expense,Entertainment merchant
+444,445,2026-03-07,Unknown vendor,Uncategorised,899.38,Net Banking,Expense,Uncategorised merchant
+445,446,2026-02-17,Unknown vendor,Uncategorised,879.78,Credit Card,Expense,Uncategorised merchant
+446,447,2026-09-18,Healthcare purchase,Healthcare,24.89,Debit Card,Expense,Healthcare merchant
+447,448,2026-06-08,Transportation purchase,Transportation,281.74,Debit Card,Expense,Transportation merchant
+448,449,2026-09-06,Shopping purchase,Shopping,297.93,Cash,Expense,Shopping merchant
+449,450,2026-03-21,Groceries purchase,Groceries,388.7,UPI,Expense,Groceries merchant
+450,451,2026-09-17,Rent purchase,Rent,691.13,UPI,Expense,Rent merchant
+451,452,2026-12-05,Healthcare purchase,Healthcare,811.06,Cash,Expense,Healthcare merchant
+452,453,2026-11-02,Entertainment purchase,Entertainment,203.18,Cash,Expense,Entertainment merchant
+453,454,2026-04-03,Miscellaneous purchase,Miscellaneous,217.97,Credit Card,Expense,Miscellaneous merchant
+454,455,2026-01-23,Entertainment purchase,Entertainment,478.49,Cash,Expense,Entertainment merchant
+455,456,2026-08-16,Miscellaneous purchase,,374.46,Credit Card,Expense,Miscellaneous merchant
+456,457,2026-04-30,Rent purchase,Rent,314.48,Debit Card,Expense,Rent merchant
+457,458,2026-08-29,Shopping purchase,Shopping,483.13,Net Banking,Expense,Shopping merchant
+458,459,2026-08-14,Utilities purchase,Utilities,370.32,Credit Card,Expense,Utilities merchant
+459,460,2026-09-15,Rent purchase,Rent,549.74,Cash,Refund,Rent merchant
+460,461,2026-04-13,Miscellaneous purchase,Miscellaneous,182.4,Debit Card,Expense,Miscellaneous merchant
+461,462,2026-01-27,Unknown vendor,Uncategorised,630.91,Debit Card,Expense,Uncategorised merchant
+462,463,2026-10-11,Groceries purchase,Groceries,677.21,UPI,Expense,Groceries merchant
+463,464,2026-05-26,Groceries purchase,Groceries,211.12,Debit Card,Expense,Groceries merchant
+464,465,2026-08-19,Rent purchase,Rent,194.13,Credit Card,Expense,Rent merchant
+465,466,2026-02-16,Shopping purchase,Shopping,592.3,Debit Card,Expense,Shopping merchant
+466,467,2026-01-14,Entertainment purchase,Entertainment,70.8,Credit Card,Expense,Entertainment merchant
+467,468,2026-09-15,Healthcare purchase,Healthcare,310.03,Credit Card,Expense,Healthcare merchant
+468,469,2026-02-11,Healthcare purchase,,295.3,UPI,Expense,Healthcare merchant
+469,470,2026-06-13,Groceries purchase,Groceries,852.91,Debit Card,Expense,Groceries merchant
+470,471,2026-03-16,Transportation purchase,Transportation,51.2,Debit Card,Expense,Transportation merchant
+471,472,2026-08-30,Transportation purchase,Transportation,615.87,Credit Card,Expense,Transportation merchant
+472,473,2026-11-12,Food purchase,Food,104.84,UPI,Expense,Food merchant
+473,474,2026-05-12,Shopping purchase,Shopping,196.97,Net Banking,Expense,Shopping merchant
+474,475,2026-11-08,Rent purchase,Rent,555.76,UPI,Expense,Rent merchant
+475,476,2026-05-28,Shopping purchase,Shopping,395.72,UPI,Expense,Shopping merchant
+476,477,2026-01-25,Shopping purchase,Shopping,551.27,Net Banking,Refund,Shopping merchant
+477,478,2026-08-23,Groceries purchase,Groceries,146.3,Credit Card,Expense,Groceries merchant
+478,479,2026-11-02,Rent purchase,Rent,22.54,Net Banking,Expense,Rent merchant
+479,480,2026-10-22,Shopping purchase,Shopping,189.18,Debit Card,Expense,Shopping merchant
+480,481,2026-08-08,Food purchase,Food,806.84,Debit Card,Expense,Food merchant
+481,482,2026-05-04,Miscellaneous purchase,,547.0,Cash,Expense,Miscellaneous merchant
+482,483,2026-12-07,Unknown vendor,Uncategorised,113.21,Net Banking,Expense,Uncategorised merchant
+483,484,2026-07-04,Groceries purchase,Groceries,690.51,Net Banking,Expense,Groceries merchant
+484,485,2026-09-17,Rent purchase,Rent,727.33,UPI,Expense,Rent merchant
+485,486,2026-07-19,Utilities purchase,Utilities,58.06,Credit Card,Expense,Utilities merchant
+486,487,2026-07-11,Education purchase,Education,22.28,Debit Card,Expense,Education merchant
+487,488,2026-02-04,Healthcare purchase,Healthcare,317.04,UPI,Expense,Healthcare merchant
+488,489,2026-10-25,Healthcare purchase,Healthcare,175.86,UPI,Expense,Healthcare merchant
+489,490,2026-06-30,Rent purchase,Rent,444.74,Cash,Expense,Rent merchant
+490,491,2026-12-17,Utilities purchase,Utilities,628.22,Cash,Expense,Utilities merchant
+491,492,2026-03-11,Groceries purchase,Groceries,600.88,UPI,Expense,Groceries merchant
+492,493,2026-05-31,Shopping purchase,Shopping,58.41,Cash,Expense,Shopping merchant
+493,494,2026-01-22,Healthcare purchase,Healthcare,407.42,Net Banking,Refund,Healthcare merchant
+494,495,2026-07-23,Rent purchase,,621.49,Debit Card,Expense,Rent merchant
+495,496,2026-01-19,Unknown vendor,Uncategorised,251.48,Debit Card,Expense,Uncategorised merchant
+496,497,2026-07-02,Food purchase,Food,860.48,Debit Card,Expense,Food merchant
+497,498,2026-05-20,Groceries purchase,Groceries,483.37,Credit Card,Expense,Groceries merchant
+498,499,2026-07-24,Utilities purchase,Utilities,507.78,Debit Card,Expense,Utilities merchant
+499,500,2026-04-06,Utilities purchase,Utilities,653.11,Debit Card,Expense,Utilities merchant
+500,501,2026-09-23,Education purchase,Education,109.28,Credit Card,Expense,Education merchant
+501,502,2026-02-10,Entertainment purchase,Entertainment,790.64,Cash,Expense,Entertainment merchant
+502,503,2026-10-07,Education purchase,Education,422.01,UPI,Expense,Education merchant
+503,504,2026-02-10,Healthcare purchase,Healthcare,867.28,Debit Card,Expense,Healthcare merchant
+504,505,2026-06-06,Utilities purchase,Utilities,790.86,Credit Card,Expense,Utilities merchant
+505,506,2026-03-27,Utilities purchase,Utilities,461.77,Credit Card,Expense,Utilities merchant
+506,507,2026-01-22,Healthcare purchase,Healthcare,806.89,Credit Card,Expense,Healthcare merchant
+507,508,2026-05-21,Unknown vendor,,76.18,UPI,Expense,Uncategorised merchant
+508,509,2026-12-10,Unknown vendor,Uncategorised,533.42,Debit Card,Expense,Uncategorised merchant
+509,510,2026-09-20,Unknown vendor,Uncategorised,210.69,UPI,Expense,Uncategorised merchant
+510,511,2026-03-15,Miscellaneous purchase,Miscellaneous,889.78,Credit Card,Refund,Miscellaneous merchant
+511,512,2026-01-18,Transportation purchase,Transportation,89.12,Cash,Expense,Transportation merchant
+512,513,2026-11-27,Healthcare purchase,Healthcare,475.67,Credit Card,Expense,Healthcare merchant
+513,514,2026-10-18,Food purchase,Food,794.1,Cash,Expense,Food merchant
+514,515,2026-12-14,Utilities purchase,Utilities,487.23,Debit Card,Expense,Utilities merchant
+515,516,2026-08-16,Groceries purchase,Groceries,753.25,Cash,Expense,Groceries merchant
+516,517,2026-09-29,Healthcare purchase,Healthcare,522.71,Debit Card,Expense,Healthcare merchant
+517,518,2026-11-29,Education purchase,Education,328.17,UPI,Expense,Education merchant
+518,519,2026-01-14,Transportation purchase,Transportation,655.1,Net Banking,Expense,Transportation merchant
+519,520,2026-07-18,Rent purchase,Rent,155.35,Debit Card,Expense,Rent merchant
+520,521,2026-05-14,Utilities purchase,,282.24,Net Banking,Expense,Utilities merchant
+521,522,2026-05-27,Utilities purchase,Utilities,263.37,UPI,Expense,Utilities merchant
+522,523,2026-03-11,Groceries purchase,Groceries,593.5,Cash,Expense,Groceries merchant
+523,524,2026-08-16,Groceries purchase,Groceries,894.81,Debit Card,Expense,Groceries merchant
+524,525,2026-12-08,Healthcare purchase,Healthcare,86.11,Net Banking,Expense,Healthcare merchant
+525,526,2026-10-05,Education purchase,Education,394.15,Cash,Expense,Education merchant
+526,527,2026-12-31,Unknown vendor,Uncategorised,229.18,Debit Card,Expense,Uncategorised merchant
+527,528,2026-09-18,Shopping purchase,Shopping,160.07,Cash,Refund,Shopping merchant
+528,529,2026-03-13,Shopping purchase,Shopping,648.52,UPI,Expense,Shopping merchant
+529,530,2026-07-04,Rent purchase,Rent,751.09,Debit Card,Expense,Rent merchant
+530,531,2026-08-28,Rent purchase,Rent,171.09,Net Banking,Expense,Rent merchant
+531,532,2026-02-14,Groceries purchase,Groceries,406.39,Credit Card,Expense,Groceries merchant
+532,533,2026-09-03,Rent purchase,Rent,539.43,Credit Card,Expense,Rent merchant
+533,534,2026-10-22,Groceries purchase,,165.26,Debit Card,Expense,Groceries merchant
+534,535,2026-11-25,Groceries purchase,Groceries,590.79,Credit Card,Expense,Groceries merchant
+535,536,2026-12-15,Rent purchase,Rent,452.56,Cash,Expense,Rent merchant
+536,537,2026-10-10,Unknown vendor,Uncategorised,771.42,Cash,Expense,Uncategorised merchant
+537,538,2026-03-08,Entertainment purchase,Entertainment,660.11,UPI,Expense,Entertainment merchant
+538,539,2026-03-05,Rent purchase,Rent,201.56,Debit Card,Expense,Rent merchant
+539,540,2026-03-26,Transportation purchase,Transportation,423.91,Cash,Expense,Transportation merchant
+540,541,2026-06-27,Rent purchase,Rent,373.3,UPI,Expense,Rent merchant
+541,542,2026-05-09,Shopping purchase,Shopping,833.38,Net Banking,Expense,Shopping merchant
+542,543,2026-05-21,Transportation purchase,Transportation,820.22,Debit Card,Expense,Transportation merchant
+543,544,2026-11-11,Rent purchase,Rent,123.45,Net Banking,Expense,Rent merchant
+544,545,2026-11-25,Transportation purchase,Transportation,776.69,Net Banking,Refund,Transportation merchant
+545,546,2026-03-20,Transportation purchase,Transportation,864.41,Net Banking,Expense,Transportation merchant
+546,547,2026-11-06,Healthcare purchase,,739.74,UPI,Expense,Healthcare merchant
+547,548,2026-01-15,Groceries purchase,Groceries,60.58,Net Banking,Expense,Groceries merchant
+548,549,2026-05-16,Unknown vendor,Uncategorised,277.31,Net Banking,Expense,Uncategorised merchant
+549,550,2026-08-02,Miscellaneous purchase,Miscellaneous,838.53,UPI,Expense,Miscellaneous merchant
+550,551,2026-09-12,Unknown vendor,Uncategorised,716.09,Debit Card,Expense,Uncategorised merchant
+551,552,2026-11-25,Education purchase,Education,634.0,Cash,Expense,Education merchant
+552,553,2026-12-17,Entertainment purchase,Entertainment,390.85,Credit Card,Expense,Entertainment merchant
+553,554,2026-02-07,Food purchase,Food,208.19,Credit Card,Expense,Food merchant
+554,555,2026-08-01,Utilities purchase,Utilities,609.75,Cash,Expense,Utilities merchant
+555,556,2026-06-24,Miscellaneous purchase,Miscellaneous,189.3,Debit Card,Expense,Miscellaneous merchant
+556,557,2026-06-13,Healthcare purchase,Healthcare,523.6,Cash,Expense,Healthcare merchant
+557,558,2026-07-09,Rent purchase,Rent,737.16,UPI,Expense,Rent merchant
+558,559,2026-06-13,Shopping purchase,Shopping,612.41,UPI,Expense,Shopping merchant
+559,560,2026-05-17,Utilities purchase,,325.95,Cash,Expense,Utilities merchant
+560,561,2026-02-19,Food purchase,Food,381.38,Credit Card,Expense,Food merchant
+561,562,2026-11-12,Entertainment purchase,Entertainment,326.41,Cash,Refund,Entertainment merchant
+562,563,2026-06-17,Miscellaneous purchase,Miscellaneous,410.88,Cash,Expense,Miscellaneous merchant
+563,564,2026-03-23,Utilities purchase,Utilities,675.66,Credit Card,Expense,Utilities merchant
+564,565,2026-09-13,Education purchase,Education,652.91,UPI,Expense,Education merchant
+565,566,2026-02-16,Entertainment purchase,Entertainment,663.49,Credit Card,Expense,Entertainment merchant
+566,567,2026-05-04,Shopping purchase,Shopping,765.6,Debit Card,Expense,Shopping merchant
+567,568,2026-01-25,Food purchase,Food,369.77,Credit Card,Expense,Food merchant
+568,569,2026-11-02,Unknown vendor,Uncategorised,882.48,Credit Card,Expense,Uncategorised merchant
+569,570,2026-05-27,Rent purchase,Rent,11.71,UPI,Expense,Rent merchant
+570,571,2026-08-09,Transportation purchase,Transportation,347.64,Debit Card,Expense,Transportation merchant
+571,572,2026-07-26,Healthcare purchase,Healthcare,60.3,Credit Card,Expense,Healthcare merchant
+572,573,2026-01-27,Miscellaneous purchase,,737.38,Cash,Expense,Miscellaneous merchant
+573,574,2026-07-05,Rent purchase,Rent,379.27,UPI,Expense,Rent merchant
+574,575,2026-07-17,Rent purchase,Rent,591.28,Net Banking,Expense,Rent merchant
+575,576,2026-05-24,Miscellaneous purchase,Miscellaneous,892.81,Net Banking,Expense,Miscellaneous merchant
+576,577,2026-03-02,Transportation purchase,Transportation,127.72,Credit Card,Expense,Transportation merchant
+577,578,2026-07-11,Healthcare purchase,Healthcare,732.16,Debit Card,Expense,Healthcare merchant
+578,579,2026-03-15,Shopping purchase,Shopping,790.66,Net Banking,Refund,Shopping merchant
+579,580,2026-07-25,Rent purchase,Rent,53.76,UPI,Expense,Rent merchant
+580,581,2026-01-20,Transportation purchase,Transportation,437.52,Credit Card,Expense,Transportation merchant
+581,582,2026-09-23,Utilities purchase,Utilities,196.21,Net Banking,Expense,Utilities merchant
+582,583,2026-09-21,Transportation purchase,Transportation,430.87,Net Banking,Expense,Transportation merchant
+583,584,2026-06-13,Transportation purchase,Transportation,516.05,Net Banking,Expense,Transportation merchant
+584,585,2026-06-03,Miscellaneous purchase,Miscellaneous,441.89,Net Banking,Expense,Miscellaneous merchant
+585,586,2026-09-18,Rent purchase,,643.05,Net Banking,Expense,Rent merchant
+586,587,2026-06-03,Utilities purchase,Utilities,22.8,Debit Card,Expense,Utilities merchant
+587,588,2026-06-19,Unknown vendor,Uncategorised,144.66,Credit Card,Expense,Uncategorised merchant
+588,589,2026-10-26,Education purchase,Education,825.78,UPI,Expense,Education merchant
+589,590,2026-11-02,Utilities purchase,Utilities,349.03,Net Banking,Expense,Utilities merchant
+590,591,2026-10-23,Shopping purchase,Shopping,68.31,Net Banking,Expense,Shopping merchant
+591,592,2026-09-03,Transportation purchase,Transportation,688.12,Net Banking,Expense,Transportation merchant
+592,593,2026-07-14,Transportation purchase,Transportation,893.24,Cash,Expense,Transportation merchant
+593,594,2026-01-17,Miscellaneous purchase,Miscellaneous,145.04,Cash,Expense,Miscellaneous merchant
+594,595,2026-01-10,Utilities purchase,Utilities,412.16,Credit Card,Expense,Utilities merchant
+595,596,2026-03-19,Entertainment purchase,Entertainment,268.24,Credit Card,Refund,Entertainment merchant
+596,597,2026-09-14,Miscellaneous purchase,Miscellaneous,619.14,UPI,Expense,Miscellaneous merchant
+597,598,2026-12-28,Transportation purchase,Transportation,680.84,Cash,Expense,Transportation merchant
+598,599,2026-10-15,Healthcare purchase,,868.99,Credit Card,Expense,Healthcare merchant
+599,600,2026-09-27,Entertainment purchase,Entertainment,412.24,Cash,Expense,Entertainment merchant
+600,601,2026-08-24,Rent purchase,Rent,449.69,Net Banking,Expense,Rent merchant
+601,602,2026-07-01,Unknown vendor,Uncategorised,893.26,Debit Card,Expense,Uncategorised merchant
+602,603,2026-11-09,Utilities purchase,Utilities,253.0,Cash,Expense,Utilities merchant
+603,604,2026-05-23,Rent purchase,Rent,392.24,Cash,Expense,Rent merchant
+604,605,2026-06-02,Education purchase,Education,272.68,Credit Card,Expense,Education merchant
+605,606,2026-06-12,Utilities purchase,Utilities,458.18,Net Banking,Expense,Utilities merchant
+606,607,2026-05-21,Education purchase,Education,160.74,Net Banking,Expense,Education merchant
+607,608,2026-12-13,Rent purchase,Rent,498.67,Credit Card,Expense,Rent merchant
+608,609,2026-06-26,Transportation purchase,Transportation,381.7,UPI,Expense,Transportation merchant
+609,610,2026-05-28,Groceries purchase,Groceries,454.98,Credit Card,Expense,Groceries merchant
+610,611,2026-12-02,Education purchase,Education,628.93,Cash,Expense,Education merchant
+611,612,2026-04-14,Rent purchase,,356.37,Net Banking,Expense,Rent merchant
+612,613,2026-12-23,Education purchase,Education,180.92,UPI,Refund,Education merchant
+613,614,2026-11-12,Miscellaneous purchase,Miscellaneous,314.63,Cash,Expense,Miscellaneous merchant
+614,615,2026-01-26,Unknown vendor,Uncategorised,697.04,Cash,Expense,Uncategorised merchant
+615,616,2026-11-23,Shopping purchase,Shopping,69.8,UPI,Expense,Shopping merchant
+616,617,2026-07-31,Healthcare purchase,Healthcare,620.18,UPI,Expense,Healthcare merchant
+617,618,2026-12-15,Transportation purchase,Transportation,7.79,Net Banking,Expense,Transportation merchant
+618,619,2026-03-22,Entertainment purchase,Entertainment,856.75,Credit Card,Expense,Entertainment merchant
+619,620,2026-09-02,Unknown vendor,Uncategorised,262.43,Debit Card,Expense,Uncategorised merchant
+620,621,2026-06-14,Education purchase,Education,847.59,UPI,Expense,Education merchant
+621,622,2026-02-15,Unknown vendor,Uncategorised,753.52,Cash,Expense,Uncategorised merchant
+622,623,2026-10-01,Food purchase,Food,230.46,Credit Card,Expense,Food merchant
+623,624,2026-04-01,Food purchase,Food,521.34,Credit Card,Expense,Food merchant
+624,625,2026-04-06,Education purchase,,50.1,UPI,Expense,Education merchant
+625,626,2026-06-02,Miscellaneous purchase,Miscellaneous,791.07,UPI,Expense,Miscellaneous merchant
+626,627,2026-06-21,Education purchase,Education,596.52,Net Banking,Expense,Education merchant
+627,628,2026-09-26,Utilities purchase,Utilities,176.89,Net Banking,Expense,Utilities merchant
+628,629,2026-08-28,Education purchase,Education,253.72,UPI,Expense,Education merchant
+629,630,2026-06-19,Transportation purchase,Transportation,602.5,Debit Card,Refund,Transportation merchant
+630,631,2026-04-06,Food purchase,Food,442.85,Debit Card,Expense,Food merchant
+631,632,2026-10-18,Unknown vendor,Uncategorised,254.18,Cash,Expense,Uncategorised merchant
+632,633,2026-11-09,Unknown vendor,Uncategorised,532.48,Credit Card,Expense,Uncategorised merchant
+633,634,2026-09-21,Healthcare purchase,Healthcare,114.68,Credit Card,Expense,Healthcare merchant
+634,635,2026-12-09,Groceries purchase,Groceries,243.19,Cash,Expense,Groceries merchant
+635,636,2026-09-02,Healthcare purchase,Healthcare,326.12,UPI,Expense,Healthcare merchant
+636,637,2026-05-14,Entertainment purchase,Entertainment,309.7,Credit Card,Expense,Entertainment merchant
+637,638,2026-05-17,Healthcare purchase,,396.76,Net Banking,Expense,Healthcare merchant
+638,639,2026-10-21,Food purchase,Food,343.82,Debit Card,Expense,Food merchant
+639,640,2026-12-21,Shopping purchase,Shopping,82.42,UPI,Expense,Shopping merchant
+640,641,2026-08-27,Education purchase,Education,210.34,Credit Card,Expense,Education merchant
+641,642,2026-12-18,Rent purchase,Rent,408.6,UPI,Expense,Rent merchant
+642,643,2026-11-24,Education purchase,Education,482.74,Net Banking,Expense,Education merchant
+643,644,2026-04-24,Shopping purchase,Shopping,176.07,Credit Card,Expense,Shopping merchant
+644,645,2026-03-20,Utilities purchase,Utilities,794.95,Debit Card,Expense,Utilities merchant
+645,646,2026-08-01,Rent purchase,Rent,618.12,Net Banking,Expense,Rent merchant
+646,647,2026-12-07,Shopping purchase,Shopping,325.35,Net Banking,Refund,Shopping merchant
+647,648,2026-02-11,Rent purchase,Rent,586.56,Net Banking,Expense,Rent merchant
+648,649,2026-12-27,Healthcare purchase,Healthcare,103.37,Net Banking,Expense,Healthcare merchant
+649,650,2026-02-27,Food purchase,Food,718.81,Net Banking,Expense,Food merchant
+650,651,2026-04-14,Miscellaneous purchase,,704.41,Cash,Expense,Miscellaneous merchant
+651,652,2026-03-26,Healthcare purchase,Healthcare,683.02,Credit Card,Expense,Healthcare merchant
+652,653,2026-03-01,Unknown vendor,Uncategorised,270.22,Net Banking,Expense,Uncategorised merchant
+653,654,2026-09-08,Groceries purchase,Groceries,669.95,Credit Card,Expense,Groceries merchant
+654,655,2026-01-29,Utilities purchase,Utilities,173.94,Net Banking,Expense,Utilities merchant
+655,656,2026-08-01,Utilities purchase,Utilities,740.12,UPI,Expense,Utilities merchant
+656,657,2026-10-14,Utilities purchase,Utilities,882.81,Debit Card,Expense,Utilities merchant
+657,658,2026-01-12,Entertainment purchase,Entertainment,334.52,UPI,Expense,Entertainment merchant
+658,659,2026-04-22,Miscellaneous purchase,Miscellaneous,96.72,UPI,Expense,Miscellaneous merchant
+659,660,2026-08-05,Healthcare purchase,Healthcare,84.57,Net Banking,Expense,Healthcare merchant
+660,661,2026-01-31,Groceries purchase,Groceries,619.75,UPI,Expense,Groceries merchant
+661,662,2026-05-27,Entertainment purchase,Entertainment,236.9,Cash,Expense,Entertainment merchant
+662,663,2026-11-25,Unknown vendor,Uncategorised,551.97,Debit Card,Expense,Uncategorised merchant
+663,664,2026-07-15,Utilities purchase,,495.79,Credit Card,Refund,Utilities merchant
+664,665,2026-02-11,Unknown vendor,Uncategorised,868.42,Net Banking,Expense,Uncategorised merchant
+665,666,2026-03-10,Unknown vendor,Uncategorised,456.82,UPI,Expense,Uncategorised merchant
+666,667,2026-04-02,Rent purchase,Rent,516.18,Net Banking,Expense,Rent merchant
+667,668,2026-03-07,Shopping purchase,Shopping,5.55,UPI,Expense,Shopping merchant
+668,669,2026-06-02,Utilities purchase,Utilities,883.76,Net Banking,Expense,Utilities merchant
+669,670,2026-08-06,Rent purchase,Rent,498.12,Cash,Expense,Rent merchant
+670,671,2026-05-07,Utilities purchase,Utilities,454.71,Cash,Expense,Utilities merchant
+671,672,2026-05-22,Shopping purchase,Shopping,148.9,UPI,Expense,Shopping merchant
+672,673,2026-12-05,Entertainment purchase,Entertainment,806.99,UPI,Expense,Entertainment merchant
+673,674,2026-05-04,Shopping purchase,Shopping,89.19,UPI,Expense,Shopping merchant
+674,675,2026-11-01,Food purchase,Food,586.15,Net Banking,Expense,Food merchant
+675,676,2026-12-11,Food purchase,Food,321.77,UPI,Expense,Food merchant
+676,677,2026-07-25,Utilities purchase,,308.15,Net Banking,Expense,Utilities merchant
+677,678,2026-04-22,Food purchase,Food,184.67,Net Banking,Expense,Food merchant
+678,679,2026-05-29,Shopping purchase,Shopping,756.11,Debit Card,Expense,Shopping merchant
+679,680,2026-10-23,Miscellaneous purchase,Miscellaneous,882.5,Debit Card,Expense,Miscellaneous merchant
+680,681,2026-05-02,Education purchase,Education,188.77,Net Banking,Refund,Education merchant
+681,682,2026-04-24,Entertainment purchase,Entertainment,394.87,Debit Card,Expense,Entertainment merchant
+682,683,2026-02-01,Rent purchase,Rent,776.5,Cash,Expense,Rent merchant
+683,684,2026-11-17,Unknown vendor,Uncategorised,560.94,Net Banking,Expense,Uncategorised merchant
+684,685,2026-09-11,Food purchase,Food,452.43,Credit Card,Expense,Food merchant
+685,686,2026-09-26,Healthcare purchase,Healthcare,546.68,Credit Card,Expense,Healthcare merchant
+686,687,2026-03-18,Education purchase,Education,494.43,Cash,Expense,Education merchant
+687,688,2026-10-03,Utilities purchase,Utilities,316.84,Cash,Expense,Utilities merchant
+688,689,2026-06-03,Transportation purchase,Transportation,607.89,UPI,Expense,Transportation merchant
+689,690,2026-10-15,Entertainment purchase,,546.92,Net Banking,Expense,Entertainment merchant
+690,691,2026-09-29,Transportation purchase,Transportation,510.1,Cash,Expense,Transportation merchant
+691,692,2026-05-11,Shopping purchase,Shopping,433.88,UPI,Expense,Shopping merchant
+692,693,2026-08-19,Healthcare purchase,Healthcare,122.19,Net Banking,Expense,Healthcare merchant
+693,694,2026-04-08,Food purchase,Food,352.87,Credit Card,Expense,Food merchant
+694,695,2026-12-11,Miscellaneous purchase,Miscellaneous,791.26,UPI,Expense,Miscellaneous merchant
+695,696,2026-02-07,Shopping purchase,Shopping,771.15,Net Banking,Expense,Shopping merchant
+696,697,2026-04-22,Utilities purchase,Utilities,274.79,Debit Card,Expense,Utilities merchant
+697,698,2026-06-05,Food purchase,Food,278.62,Cash,Refund,Food merchant
+698,699,2026-03-02,Utilities purchase,Utilities,318.97,Net Banking,Expense,Utilities merchant
+699,700,2026-12-27,Shopping purchase,Shopping,520.87,Cash,Expense,Shopping merchant
+700,701,2026-10-10,Healthcare purchase,Healthcare,372.01,Credit Card,Expense,Healthcare merchant
+701,702,2026-08-27,Rent purchase,Rent,851.29,Debit Card,Expense,Rent merchant
+702,703,2026-06-07,Education purchase,,472.39,Net Banking,Expense,Education merchant
+703,704,2026-09-12,Utilities purchase,Utilities,130.24,Credit Card,Expense,Utilities merchant
+704,705,2026-06-13,Shopping purchase,Shopping,486.89,Debit Card,Expense,Shopping merchant
+705,706,2026-07-31,Food purchase,Food,738.31,Cash,Expense,Food merchant
+706,707,2026-03-16,Food purchase,Food,342.8,Net Banking,Expense,Food merchant
+707,708,2026-10-27,Miscellaneous purchase,Miscellaneous,548.32,Debit Card,Expense,Miscellaneous merchant
+708,709,2026-03-20,Shopping purchase,Shopping,433.36,Cash,Expense,Shopping merchant
+709,710,2026-07-14,Miscellaneous purchase,Miscellaneous,323.08,Credit Card,Expense,Miscellaneous merchant
+710,711,2026-10-09,Unknown vendor,Uncategorised,898.64,Debit Card,Expense,Uncategorised merchant
+711,712,2026-05-12,Utilities purchase,Utilities,842.08,Credit Card,Expense,Utilities merchant
+712,713,2026-08-24,Transportation purchase,Transportation,462.6,Cash,Expense,Transportation merchant
+713,714,2026-03-13,Rent purchase,Rent,641.04,Cash,Expense,Rent merchant
+714,715,2026-10-05,Unknown vendor,Uncategorised,77.98,Net Banking,Refund,Uncategorised merchant
+715,716,2026-01-18,Groceries purchase,,876.84,UPI,Expense,Groceries merchant
+716,717,2026-01-04,Entertainment purchase,Entertainment,181.21,Cash,Expense,Entertainment merchant
+717,718,2026-02-04,Transportation purchase,Transportation,12.98,Cash,Expense,Transportation merchant
+718,719,2026-09-16,Utilities purchase,Utilities,490.16,UPI,Expense,Utilities merchant
+719,720,2026-11-13,Unknown vendor,Uncategorised,874.92,Net Banking,Expense,Uncategorised merchant
+720,721,2026-09-05,Unknown vendor,Uncategorised,640.44,UPI,Expense,Uncategorised merchant
+721,722,2026-01-04,Rent purchase,Rent,724.05,Credit Card,Expense,Rent merchant
+722,723,2026-01-07,Food purchase,Food,694.91,Debit Card,Expense,Food merchant
+723,724,2026-10-02,Education purchase,Education,23.46,Net Banking,Expense,Education merchant
+724,725,2026-12-24,Unknown vendor,Uncategorised,565.36,Cash,Expense,Uncategorised merchant
+725,726,2026-02-24,Groceries purchase,Groceries,688.32,Cash,Expense,Groceries merchant
+726,727,2026-05-04,Shopping purchase,Shopping,813.35,Net Banking,Expense,Shopping merchant
+727,728,2026-05-10,Healthcare purchase,Healthcare,351.38,Credit Card,Expense,Healthcare merchant
+728,729,2026-02-10,Healthcare purchase,,533.18,Credit Card,Expense,Healthcare merchant
+729,730,2026-10-17,Shopping purchase,Shopping,297.03,Debit Card,Expense,Shopping merchant
+730,731,2026-12-17,Groceries purchase,Groceries,857.86,UPI,Expense,Groceries merchant
+731,732,2026-02-17,Entertainment purchase,Entertainment,498.1,Credit Card,Refund,Entertainment merchant
+732,733,2026-10-10,Utilities purchase,Utilities,74.55,UPI,Expense,Utilities merchant
+733,734,2026-12-26,Transportation purchase,Transportation,109.37,Credit Card,Expense,Transportation merchant
+734,735,2026-08-11,Unknown vendor,Uncategorised,435.2,Net Banking,Expense,Uncategorised merchant
+735,736,2026-02-18,Rent purchase,Rent,56.77,Cash,Expense,Rent merchant
+736,737,2026-04-19,Miscellaneous purchase,Miscellaneous,624.24,Debit Card,Expense,Miscellaneous merchant
+737,738,2026-01-24,Groceries purchase,Groceries,898.09,Debit Card,Expense,Groceries merchant
+738,739,2026-10-06,Miscellaneous purchase,Miscellaneous,863.59,UPI,Expense,Miscellaneous merchant
+739,740,2026-04-02,Healthcare purchase,Healthcare,21.52,Cash,Expense,Healthcare merchant
+740,741,2026-10-28,Transportation purchase,Transportation,523.05,UPI,Expense,Transportation merchant
+741,742,2026-06-03,Transportation purchase,,740.19,Cash,Expense,Transportation merchant
+742,743,2026-10-18,Entertainment purchase,Entertainment,888.4,Net Banking,Expense,Entertainment merchant
+743,744,2026-06-19,Entertainment purchase,Entertainment,184.43,UPI,Expense,Entertainment merchant
+744,745,2026-09-14,Healthcare purchase,Healthcare,71.38,UPI,Expense,Healthcare merchant
+745,746,2026-08-12,Shopping purchase,Shopping,100.63,Debit Card,Expense,Shopping merchant
+746,747,2026-11-06,Miscellaneous purchase,Miscellaneous,781.67,Credit Card,Expense,Miscellaneous merchant
+747,748,2026-06-17,Food purchase,Food,832.15,Debit Card,Expense,Food merchant
+748,749,2026-08-19,Utilities purchase,Utilities,300.02,Debit Card,Refund,Utilities merchant
+749,750,2026-10-11,Entertainment purchase,Entertainment,567.03,Cash,Expense,Entertainment merchant
+750,751,2026-12-15,Miscellaneous purchase,Miscellaneous,866.95,Credit Card,Expense,Miscellaneous merchant
+751,752,2026-02-13,Miscellaneous purchase,Miscellaneous,388.15,Cash,Expense,Miscellaneous merchant
+752,753,2026-02-07,Groceries purchase,Groceries,352.23,Cash,Expense,Groceries merchant
+753,754,2026-07-14,Unknown vendor,Uncategorised,203.21,Credit Card,Expense,Uncategorised merchant
+754,755,2026-06-12,Healthcare purchase,,140.65,UPI,Expense,Healthcare merchant
+755,756,2026-01-03,Education purchase,Education,583.92,Debit Card,Expense,Education merchant
+756,757,2026-05-19,Groceries purchase,Groceries,174.67,UPI,Expense,Groceries merchant
+757,758,2026-04-06,Entertainment purchase,Entertainment,589.3,Net Banking,Expense,Entertainment merchant
+758,759,2026-10-12,Rent purchase,Rent,535.83,UPI,Expense,Rent merchant
+759,760,2026-01-14,Groceries purchase,Groceries,464.88,Net Banking,Expense,Groceries merchant
+760,761,2026-02-17,Miscellaneous purchase,Miscellaneous,784.86,Debit Card,Expense,Miscellaneous merchant
+761,762,2026-07-17,Food purchase,Food,383.53,Credit Card,Expense,Food merchant
+762,763,2026-07-18,Groceries purchase,Groceries,734.39,Cash,Expense,Groceries merchant
+763,764,2026-10-20,Rent purchase,Rent,223.27,Credit Card,Expense,Rent merchant
+764,765,2026-03-28,Transportation purchase,Transportation,353.47,Debit Card,Expense,Transportation merchant
+765,766,2026-05-18,Utilities purchase,Utilities,192.27,UPI,Refund,Utilities merchant
+766,767,2026-03-27,Entertainment purchase,Entertainment,362.7,Credit Card,Expense,Entertainment merchant
+767,768,2026-06-03,Utilities purchase,,101.82,Debit Card,Expense,Utilities merchant
+768,769,2026-05-09,Shopping purchase,Shopping,820.24,Credit Card,Expense,Shopping merchant
+769,770,2026-11-01,Miscellaneous purchase,Miscellaneous,257.3,Credit Card,Expense,Miscellaneous merchant
+770,771,2026-02-24,Transportation purchase,Transportation,400.32,UPI,Expense,Transportation merchant
+771,772,2026-07-22,Healthcare purchase,Healthcare,813.89,Credit Card,Expense,Healthcare merchant
+772,773,2026-06-18,Utilities purchase,Utilities,439.74,Credit Card,Expense,Utilities merchant
+773,774,2026-11-30,Miscellaneous purchase,Miscellaneous,179.42,Debit Card,Expense,Miscellaneous merchant
+774,775,2026-06-14,Miscellaneous purchase,Miscellaneous,264.26,Credit Card,Expense,Miscellaneous merchant
+775,776,2026-06-10,Transportation purchase,Transportation,522.98,Debit Card,Expense,Transportation merchant
+776,777,2026-05-30,Unknown vendor,Uncategorised,644.57,Net Banking,Expense,Uncategorised merchant
+777,778,2026-05-05,Healthcare purchase,Healthcare,493.9,Debit Card,Expense,Healthcare merchant
+778,779,2026-07-21,Healthcare purchase,Healthcare,150.27,Net Banking,Expense,Healthcare merchant
+779,780,2026-04-13,Miscellaneous purchase,Miscellaneous,716.16,Cash,Expense,Miscellaneous merchant
+780,781,2026-12-16,Rent purchase,,36.27,Credit Card,Expense,Rent merchant
+781,782,2026-12-29,Shopping purchase,Shopping,575.69,Debit Card,Expense,Shopping merchant
+782,783,2026-12-21,Groceries purchase,Groceries,537.27,Credit Card,Refund,Groceries merchant
+783,784,2026-03-13,Unknown vendor,Uncategorised,397.92,Cash,Expense,Uncategorised merchant
+784,785,2026-05-10,Unknown vendor,Uncategorised,203.03,Credit Card,Expense,Uncategorised merchant
+785,786,2026-07-13,Groceries purchase,Groceries,589.6,Net Banking,Expense,Groceries merchant
+786,787,2026-09-03,Miscellaneous purchase,Miscellaneous,526.34,Net Banking,Expense,Miscellaneous merchant
+787,788,2026-09-17,Entertainment purchase,Entertainment,713.56,UPI,Expense,Entertainment merchant
+788,789,2026-07-04,Rent purchase,Rent,779.33,UPI,Expense,Rent merchant
+789,790,2026-02-25,Shopping purchase,Shopping,862.93,Debit Card,Expense,Shopping merchant
+790,791,2026-03-27,Unknown vendor,Uncategorised,804.04,UPI,Expense,Uncategorised merchant
+791,792,2026-10-16,Unknown vendor,Uncategorised,888.97,Credit Card,Expense,Uncategorised merchant
+792,793,2026-06-19,Entertainment purchase,Entertainment,139.86,UPI,Expense,Entertainment merchant
+793,794,2026-02-20,Education purchase,,291.98,Net Banking,Expense,Education merchant
+794,795,2026-09-23,Rent purchase,Rent,761.89,Net Banking,Expense,Rent merchant
+795,796,2026-04-24,Utilities purchase,Utilities,491.36,Credit Card,Expense,Utilities merchant
+796,797,2026-08-26,Unknown vendor,Uncategorised,772.47,Net Banking,Expense,Uncategorised merchant
+797,798,2026-03-19,Healthcare purchase,Healthcare,33.19,Credit Card,Expense,Healthcare merchant
+798,799,2026-02-23,Education purchase,Education,546.22,UPI,Expense,Education merchant
+799,800,2026-03-01,Transportation purchase,Transportation,457.56,Debit Card,Refund,Transportation merchant
+800,801,2026-06-25,Utilities purchase,Utilities,272.14,Net Banking,Expense,Utilities merchant
+801,802,2026-09-05,Healthcare purchase,Healthcare,625.11,UPI,Expense,Healthcare merchant
+802,803,2026-08-13,Utilities purchase,Utilities,419.0,UPI,Expense,Utilities merchant
+803,804,2026-06-03,Food purchase,Food,151.84,UPI,Expense,Food merchant
+804,805,2026-06-25,Unknown vendor,Uncategorised,144.34,Cash,Expense,Uncategorised merchant
+805,806,2026-05-05,Rent purchase,Rent,229.65,Net Banking,Expense,Rent merchant
+806,807,2026-03-23,Healthcare purchase,,734.8,Credit Card,Expense,Healthcare merchant
+807,808,2026-08-25,Shopping purchase,Shopping,531.9,Cash,Expense,Shopping merchant
+808,809,2026-04-06,Unknown vendor,Uncategorised,862.54,Credit Card,Expense,Uncategorised merchant
+809,810,2026-07-22,Food purchase,Food,805.92,Cash,Expense,Food merchant
+810,811,2026-08-19,Miscellaneous purchase,Miscellaneous,564.02,Credit Card,Expense,Miscellaneous merchant
+811,812,2026-01-03,Shopping purchase,Shopping,270.72,Debit Card,Expense,Shopping merchant
+812,813,2026-12-27,Groceries purchase,Groceries,757.74,UPI,Expense,Groceries merchant
+813,814,2026-10-02,Transportation purchase,Transportation,480.45,Debit Card,Expense,Transportation merchant
+814,815,2026-04-11,Utilities purchase,Utilities,150.36,Debit Card,Expense,Utilities merchant
+815,816,2026-12-10,Utilities purchase,Utilities,692.68,Debit Card,Expense,Utilities merchant
+816,817,2026-11-02,Entertainment purchase,Entertainment,802.25,Credit Card,Refund,Entertainment merchant
+817,818,2026-10-28,Groceries purchase,Groceries,457.03,Debit Card,Expense,Groceries merchant
+818,819,2026-08-23,Miscellaneous purchase,Miscellaneous,227.13,Debit Card,Expense,Miscellaneous merchant
+819,820,2026-11-11,Miscellaneous purchase,,112.08,Cash,Expense,Miscellaneous merchant
+820,821,2026-06-10,Groceries purchase,Groceries,313.7,Debit Card,Expense,Groceries merchant
+821,822,2026-03-01,Transportation purchase,Transportation,490.29,Cash,Expense,Transportation merchant
+822,823,2026-09-19,Entertainment purchase,Entertainment,549.19,Net Banking,Expense,Entertainment merchant
+823,824,2026-03-12,Miscellaneous purchase,Miscellaneous,503.93,Credit Card,Expense,Miscellaneous merchant
+824,825,2026-04-06,Utilities purchase,Utilities,833.96,Net Banking,Expense,Utilities merchant
+825,826,2026-12-22,Unknown vendor,Uncategorised,228.06,Net Banking,Expense,Uncategorised merchant
+826,827,2026-03-27,Utilities purchase,Utilities,379.58,Cash,Expense,Utilities merchant
+827,828,2026-04-06,Healthcare purchase,Healthcare,592.13,Net Banking,Expense,Healthcare merchant
+828,829,2026-01-28,Healthcare purchase,Healthcare,13.56,Credit Card,Expense,Healthcare merchant
+829,830,2026-03-11,Shopping purchase,Shopping,504.24,Net Banking,Expense,Shopping merchant
+830,831,2026-09-16,Unknown vendor,Uncategorised,649.76,Credit Card,Expense,Uncategorised merchant
+831,832,2026-12-17,Utilities purchase,Utilities,545.77,Credit Card,Expense,Utilities merchant
+832,833,2026-09-08,Transportation purchase,,109.35,Net Banking,Expense,Transportation merchant
+833,834,2026-01-16,Shopping purchase,Shopping,383.84,UPI,Refund,Shopping merchant
+834,835,2026-05-21,Shopping purchase,Shopping,705.65,Debit Card,Expense,Shopping merchant
+835,836,2026-03-28,Utilities purchase,Utilities,742.4,Credit Card,Expense,Utilities merchant
+836,837,2026-10-09,Rent purchase,Rent,149.38,Net Banking,Expense,Rent merchant
+837,838,2026-02-28,Education purchase,Education,712.86,Debit Card,Expense,Education merchant
+838,839,2026-10-05,Food purchase,Food,579.5,Net Banking,Expense,Food merchant
+839,840,2026-04-22,Entertainment purchase,Entertainment,135.23,Cash,Expense,Entertainment merchant
+840,841,2026-06-02,Food purchase,Food,590.47,Debit Card,Expense,Food merchant
+841,842,2026-06-28,Groceries purchase,Groceries,576.49,UPI,Expense,Groceries merchant
+842,843,2026-05-02,Shopping purchase,Shopping,771.6,Debit Card,Expense,Shopping merchant
+843,844,2026-12-30,Miscellaneous purchase,Miscellaneous,830.38,Credit Card,Expense,Miscellaneous merchant
+844,845,2026-03-26,Miscellaneous purchase,Miscellaneous,183.49,Cash,Expense,Miscellaneous merchant
+845,846,2026-04-16,Food purchase,,748.2,Debit Card,Expense,Food merchant
+846,847,2026-09-30,Education purchase,Education,783.31,Net Banking,Expense,Education merchant
+847,848,2026-03-28,Healthcare purchase,Healthcare,384.56,Debit Card,Expense,Healthcare merchant
+848,849,2026-10-21,Education purchase,Education,675.25,UPI,Expense,Education merchant
+849,850,2026-03-11,Entertainment purchase,Entertainment,78.7,Debit Card,Expense,Entertainment merchant
+850,851,2026-12-02,Transportation purchase,Transportation,174.92,Cash,Refund,Transportation merchant
+851,852,2026-03-16,Healthcare purchase,Healthcare,325.47,Credit Card,Expense,Healthcare merchant
+852,853,2026-09-08,Transportation purchase,Transportation,757.84,Debit Card,Expense,Transportation merchant
+853,854,2026-11-18,Entertainment purchase,Entertainment,492.74,Credit Card,Expense,Entertainment merchant
+854,855,2026-02-08,Unknown vendor,Uncategorised,123.02,Credit Card,Expense,Uncategorised merchant
+855,856,2026-09-21,Education purchase,Education,484.74,Credit Card,Expense,Education merchant
+856,857,2026-09-07,Healthcare purchase,Healthcare,763.78,UPI,Expense,Healthcare merchant
+857,858,2026-02-17,Utilities purchase,Utilities,833.09,Debit Card,Expense,Utilities merchant
+858,859,2026-02-02,Rent purchase,,522.29,Cash,Expense,Rent merchant
+859,860,2026-08-08,Shopping purchase,Shopping,649.43,Debit Card,Expense,Shopping merchant
+860,861,2026-06-15,Education purchase,Education,443.7,Net Banking,Expense,Education merchant
+861,862,2026-10-23,Transportation purchase,Transportation,743.05,Credit Card,Expense,Transportation merchant
+862,863,2026-06-25,Unknown vendor,Uncategorised,64.45,UPI,Expense,Uncategorised merchant
+863,864,2026-02-20,Unknown vendor,Uncategorised,603.38,UPI,Expense,Uncategorised merchant
+864,865,2026-03-05,Transportation purchase,Transportation,579.4,Credit Card,Expense,Transportation merchant
+865,866,2026-01-01,Entertainment purchase,Entertainment,266.18,Cash,Expense,Entertainment merchant
+866,867,2026-11-29,Education purchase,Education,209.37,Debit Card,Expense,Education merchant
+867,868,2026-02-17,Unknown vendor,Uncategorised,473.42,Debit Card,Refund,Uncategorised merchant
+868,869,2026-02-12,Healthcare purchase,Healthcare,871.98,Cash,Expense,Healthcare merchant
+869,870,2026-01-27,Entertainment purchase,Entertainment,820.99,Debit Card,Expense,Entertainment merchant
+870,871,2026-12-25,Shopping purchase,Shopping,563.6,UPI,Expense,Shopping merchant
+871,872,2026-12-27,Groceries purchase,,2.42,Cash,Expense,Groceries merchant
+872,873,2026-09-02,Groceries purchase,Groceries,174.93,Net Banking,Expense,Groceries merchant
+873,874,2026-04-26,Rent purchase,Rent,892.26,Credit Card,Expense,Rent merchant
+874,875,2026-01-05,Food purchase,Food,451.32,UPI,Expense,Food merchant
+875,876,2026-08-05,Transportation purchase,Transportation,627.13,UPI,Expense,Transportation merchant
+876,877,2026-04-28,Entertainment purchase,Entertainment,118.08,UPI,Expense,Entertainment merchant
+877,878,2026-02-22,Healthcare purchase,Healthcare,482.77,Debit Card,Expense,Healthcare merchant
+878,879,2026-03-12,Entertainment purchase,Entertainment,175.51,Cash,Expense,Entertainment merchant
+879,880,2026-02-05,Rent purchase,Rent,739.31,UPI,Expense,Rent merchant
+880,881,2026-11-09,Unknown vendor,Uncategorised,216.11,Credit Card,Expense,Uncategorised merchant
+881,882,2026-06-29,Shopping purchase,Shopping,824.23,Cash,Expense,Shopping merchant
+882,883,2026-07-30,Miscellaneous purchase,Miscellaneous,580.84,Cash,Expense,Miscellaneous merchant
+883,884,2026-02-14,Groceries purchase,Groceries,184.51,UPI,Expense,Groceries merchant
+884,885,2026-10-29,Entertainment purchase,,461.76,Credit Card,Refund,Entertainment merchant
+885,886,2026-06-11,Transportation purchase,Transportation,325.77,Debit Card,Expense,Transportation merchant
+886,887,2026-11-27,Groceries purchase,Groceries,326.27,Net Banking,Expense,Groceries merchant
+887,888,2026-11-04,Miscellaneous purchase,Miscellaneous,797.38,Debit Card,Expense,Miscellaneous merchant
+888,889,2026-12-20,Food purchase,Food,863.98,Debit Card,Expense,Food merchant
+889,890,2026-04-16,Rent purchase,Rent,796.51,Net Banking,Expense,Rent merchant
+890,891,2026-04-07,Entertainment purchase,Entertainment,388.37,UPI,Expense,Entertainment merchant
+891,892,2026-05-03,Utilities purchase,Utilities,506.78,UPI,Expense,Utilities merchant
+892,893,2026-05-04,Utilities purchase,Utilities,837.34,Net Banking,Expense,Utilities merchant
+893,894,2026-02-06,Rent purchase,Rent,16.81,Debit Card,Expense,Rent merchant
+894,895,2026-06-12,Transportation purchase,Transportation,508.03,Net Banking,Expense,Transportation merchant
+895,896,2026-08-04,Healthcare purchase,Healthcare,717.12,Cash,Expense,Healthcare merchant
+896,897,2026-08-30,Groceries purchase,Groceries,22.87,Net Banking,Expense,Groceries merchant
+897,898,2026-02-04,Food purchase,,344.65,Cash,Expense,Food merchant
+898,899,2026-01-21,Food purchase,Food,522.63,Net Banking,Expense,Food merchant
+899,900,2026-05-27,Unknown vendor,Uncategorised,657.73,Credit Card,Expense,Uncategorised merchant
+900,901,2026-08-05,Entertainment purchase,Entertainment,109.03,Net Banking,Expense,Entertainment merchant
+901,902,2026-10-03,Miscellaneous purchase,Miscellaneous,201.12,Debit Card,Refund,Miscellaneous merchant
+902,903,2026-02-12,Education purchase,Education,104.57,Net Banking,Expense,Education merchant
+903,904,2026-04-15,Transportation purchase,Transportation,704.05,Debit Card,Expense,Transportation merchant
+904,905,2026-07-20,Miscellaneous purchase,Miscellaneous,832.38,UPI,Expense,Miscellaneous merchant
+905,906,2026-06-08,Entertainment purchase,Entertainment,313.78,UPI,Expense,Entertainment merchant
+906,907,2026-05-06,Groceries purchase,Groceries,570.48,UPI,Expense,Groceries merchant
+907,908,2026-08-21,Miscellaneous purchase,Miscellaneous,799.0,UPI,Expense,Miscellaneous merchant
+908,909,2026-06-08,Unknown vendor,Uncategorised,863.52,Cash,Expense,Uncategorised merchant
+909,910,2026-03-03,Food purchase,Food,180.84,UPI,Expense,Food merchant
+910,911,2026-03-25,Utilities purchase,,455.43,Net Banking,Expense,Utilities merchant
+911,912,2026-09-22,Education purchase,Education,219.84,Debit Card,Expense,Education merchant
+912,913,2026-03-06,Education purchase,Education,155.73,UPI,Expense,Education merchant
+913,914,2026-06-21,Entertainment purchase,Entertainment,357.49,Net Banking,Expense,Entertainment merchant
+914,915,2026-02-02,Education purchase,Education,756.82,UPI,Expense,Education merchant
+915,916,2026-09-12,Utilities purchase,Utilities,670.49,Debit Card,Expense,Utilities merchant
+916,917,2026-01-29,Utilities purchase,Utilities,744.02,Cash,Expense,Utilities merchant
+917,918,2026-07-08,Transportation purchase,Transportation,335.38,UPI,Expense,Transportation merchant
+918,919,2026-10-21,Unknown vendor,Uncategorised,152.17,Cash,Refund,Uncategorised merchant
+919,920,2026-09-18,Food purchase,Food,58.72,UPI,Expense,Food merchant
+920,921,2026-05-06,Food purchase,Food,619.35,Debit Card,Expense,Food merchant
+921,922,2026-07-16,Transportation purchase,Transportation,235.56,UPI,Expense,Transportation merchant
+922,923,2026-10-11,Unknown vendor,Uncategorised,550.67,Cash,Expense,Uncategorised merchant
+923,924,2026-06-14,Shopping purchase,,546.59,Debit Card,Expense,Shopping merchant
+924,925,2026-05-19,Groceries purchase,Groceries,750.12,Debit Card,Expense,Groceries merchant
+925,926,2026-03-03,Rent purchase,Rent,883.54,UPI,Expense,Rent merchant
+926,927,2026-04-02,Shopping purchase,Shopping,677.03,UPI,Expense,Shopping merchant
+927,928,2026-07-25,Groceries purchase,Groceries,610.6,Debit Card,Expense,Groceries merchant
+928,929,2026-06-09,Healthcare purchase,Healthcare,114.22,Net Banking,Expense,Healthcare merchant
+929,930,2026-08-22,Food purchase,Food,484.54,Cash,Expense,Food merchant
+930,931,2026-05-30,Miscellaneous purchase,Miscellaneous,399.34,Net Banking,Expense,Miscellaneous merchant
+931,932,2026-05-05,Utilities purchase,Utilities,483.7,Net Banking,Expense,Utilities merchant
+932,933,2026-09-10,Shopping purchase,Shopping,717.38,Cash,Expense,Shopping merchant
+933,934,2026-03-19,Food purchase,Food,538.44,UPI,Expense,Food merchant
+934,935,2026-04-30,Rent purchase,Rent,455.06,UPI,Expense,Rent merchant
+935,936,2026-06-21,Food purchase,Food,862.54,Credit Card,Refund,Food merchant
+936,937,2026-06-07,Groceries purchase,,269.95,Net Banking,Expense,Groceries merchant
+937,938,2026-05-02,Entertainment purchase,Entertainment,645.91,UPI,Expense,Entertainment merchant
+938,939,2026-03-14,Education purchase,Education,122.93,UPI,Expense,Education merchant
+939,940,2026-04-29,Rent purchase,Rent,542.4,Debit Card,Expense,Rent merchant
+940,941,2026-08-23,Groceries purchase,Groceries,762.22,UPI,Expense,Groceries merchant
+941,942,2026-09-16,Transportation purchase,Transportation,836.21,Credit Card,Expense,Transportation merchant
+942,943,2026-02-08,Miscellaneous purchase,Miscellaneous,745.25,UPI,Expense,Miscellaneous merchant
+943,944,2026-08-11,Unknown vendor,Uncategorised,172.32,Cash,Expense,Uncategorised merchant
+944,945,2026-05-30,Education purchase,Education,413.88,Credit Card,Expense,Education merchant
+945,946,2026-12-25,Healthcare purchase,Healthcare,417.88,Credit Card,Expense,Healthcare merchant
+946,947,2026-05-20,Shopping purchase,Shopping,98.89,Cash,Expense,Shopping merchant
+947,948,2026-03-11,Miscellaneous purchase,Miscellaneous,143.83,Cash,Expense,Miscellaneous merchant
+948,949,2026-02-24,Transportation purchase,Transportation,590.25,Credit Card,Expense,Transportation merchant
+949,950,2026-06-10,Entertainment purchase,,159.25,Net Banking,Expense,Entertainment merchant
+950,951,2026-07-03,Shopping purchase,Shopping,593.33,Debit Card,Expense,Shopping merchant
+951,952,2026-08-26,Education purchase,Education,158.17,UPI,Expense,Education merchant
+952,953,2026-03-22,Unknown vendor,Uncategorised,399.74,Net Banking,Refund,Uncategorised merchant
+953,954,2026-01-21,Shopping purchase,Shopping,430.64,Cash,Expense,Shopping merchant
+954,955,2026-02-16,Shopping purchase,Shopping,467.27,Credit Card,Expense,Shopping merchant
+955,956,2026-09-20,Food purchase,Food,888.59,Debit Card,Expense,Food merchant
+956,957,2026-05-14,Transportation purchase,Transportation,41.73,Credit Card,Expense,Transportation merchant
+957,958,2026-08-20,Rent purchase,Rent,722.05,Cash,Expense,Rent merchant
+958,959,2026-02-18,Utilities purchase,Utilities,134.57,Cash,Expense,Utilities merchant
+959,960,2026-03-04,Food purchase,Food,81.83,Cash,Expense,Food merchant
+960,961,2026-03-08,Shopping purchase,Shopping,526.05,Debit Card,Expense,Shopping merchant
+961,962,2026-12-18,Unknown vendor,Uncategorised,846.0,UPI,Expense,Uncategorised merchant
+962,963,2026-10-26,Miscellaneous purchase,,340.24,UPI,Expense,Miscellaneous merchant
+963,964,2026-01-12,Groceries purchase,Groceries,260.19,Credit Card,Expense,Groceries merchant
+964,965,2026-03-07,Groceries purchase,Groceries,435.56,UPI,Expense,Groceries merchant
+965,966,2026-01-22,Utilities purchase,Utilities,67.37,Cash,Expense,Utilities merchant
+966,967,2026-10-21,Entertainment purchase,Entertainment,518.73,Credit Card,Expense,Entertainment merchant
+967,968,2026-01-16,Entertainment purchase,Entertainment,896.5,Credit Card,Expense,Entertainment merchant
+968,969,2026-03-30,Healthcare purchase,Healthcare,282.43,Cash,Expense,Healthcare merchant
+969,970,2026-05-21,Education purchase,Education,585.59,Cash,Refund,Education merchant
+970,971,2026-01-18,Miscellaneous purchase,Miscellaneous,812.56,Net Banking,Expense,Miscellaneous merchant
+971,972,2026-05-06,Unknown vendor,Uncategorised,387.8,Credit Card,Expense,Uncategorised merchant
+972,973,2026-07-30,Rent purchase,Rent,628.87,UPI,Expense,Rent merchant
+973,974,2026-02-14,Education purchase,Education,503.02,Cash,Expense,Education merchant
+974,975,2026-08-03,Shopping purchase,Shopping,843.33,Net Banking,Expense,Shopping merchant
+975,976,2026-05-08,Unknown vendor,,713.58,UPI,Expense,Uncategorised merchant
+976,977,2026-07-15,Healthcare purchase,Healthcare,629.73,Net Banking,Expense,Healthcare merchant
+977,978,2026-09-06,Healthcare purchase,Healthcare,742.41,Net Banking,Expense,Healthcare merchant
+978,979,2026-06-14,Entertainment purchase,Entertainment,355.46,Cash,Expense,Entertainment merchant
+979,980,2026-01-14,Healthcare purchase,Healthcare,783.65,Cash,Expense,Healthcare merchant
+980,981,2026-01-16,Education purchase,Education,77.79,Credit Card,Expense,Education merchant
+981,982,2026-09-29,Healthcare purchase,Healthcare,766.44,Cash,Expense,Healthcare merchant
+982,983,2026-03-23,Groceries purchase,Groceries,325.87,Cash,Expense,Groceries merchant
+983,984,2026-05-17,Rent purchase,Rent,74.28,Cash,Expense,Rent merchant
+984,985,2026-10-22,Entertainment purchase,Entertainment,466.04,Cash,Expense,Entertainment merchant
+985,986,2026-04-01,Shopping purchase,Shopping,777.62,Debit Card,Expense,Shopping merchant
+986,987,2026-12-24,Healthcare purchase,Healthcare,776.37,UPI,Refund,Healthcare merchant
+987,988,2026-12-27,Healthcare purchase,Healthcare,745.03,Net Banking,Expense,Healthcare merchant
+988,989,2026-03-14,Miscellaneous purchase,,247.72,Credit Card,Expense,Miscellaneous merchant
+989,990,2026-10-05,Education purchase,Education,231.1,Credit Card,Expense,Education merchant
+990,991,2026-01-20,Groceries purchase,Groceries,74.62,Cash,Expense,Groceries merchant
+991,992,2026-11-05,Shopping purchase,Shopping,27.12,Net Banking,Expense,Shopping merchant
+992,993,2026-09-02,Food purchase,Food,435.81,Net Banking,Expense,Food merchant
+993,994,2026-04-14,Transportation purchase,Transportation,447.63,Cash,Expense,Transportation merchant
+994,995,2026-06-15,Food purchase,Food,29.72,Cash,Expense,Food merchant
+995,996,2026-10-28,Transportation purchase,Transportation,146.38,Net Banking,Expense,Transportation merchant
+996,997,2026-07-06,Groceries purchase,Groceries,490.67,Credit Card,Expense,Groceries merchant
+997,998,2026-10-28,Groceries purchase,Groceries,442.13,Debit Card,Expense,Groceries merchant
+998,999,2026-06-15,Transportation purchase,Transportation,207.44,Credit Card,Expense,Transportation merchant
+999,1000,2026-11-24,Utilities purchase,Utilities,851.89,Debit Card,Expense,Utilities merchant
