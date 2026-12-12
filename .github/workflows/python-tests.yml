@@ -22,3 +22,10 @@ jobs:
         run: python -m pytest -q
       - name: Verify standalone dashboard syntax and totals
         run: node scripts/smoke_dashboard.cjs
+      - name: Build clean submission ZIP
+        run: python scripts/build_submission_bundle.py
+      - name: Upload submission archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: finance-tracker-submission
+          path: dist/Finance_Tracker_Submission.zip
