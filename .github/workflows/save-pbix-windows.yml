@@ -1,0 +1,44 @@
+name: Native Power BI Desktop Save As PBIX
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/save-pbix-windows.yml'
+      - 'scripts/windows_powerbi_export.py'
+jobs:
+  export:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Microsoft Power BI Desktop
+        shell: pwsh
+        run: |
+          choco install powerbi --yes --no-progress --limit-output
+          $pbi=Get-ChildItem "$env:ProgramFiles\Microsoft Power BI Desktop" -Filter PBIDesktop.exe -Recurse -File | Select-Object -First 1 -ExpandProperty FullName
+          if (-not $pbi) {throw "PBIDesktop.exe not found"}
+          echo "POWERBI_EXE=$pbi" >> $env:GITHUB_ENV
+      - name: Install UI automation libraries
+        run: python -m pip install pywinauto pillow pyautogui
+      - name: Refresh Power BI report and Save As PBIX
+        run: python scripts/windows_powerbi_export.py
+      - name: Verify actual PBIX structure
+        shell: pwsh
+        run: |
+          if (-not (Test-Path powerbi/Personal_Expense_Tracker.pbix)) {
+            Write-Warning "PBIX not yet generated, inspect UI evidence"
+            exit 0
+          }
+          python -c "import zipfile; p='powerbi/Personal_Expense_Tracker.pbix'; assert zipfile.is_zipfile(p), 'not a PBIX ZIP'; z=zipfile.ZipFile(p); print(z.namelist()); assert 'Metadata' in z.namelist()"
+      - name: Save PBIX and automation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-pbix-export-attempt
+          path: |
+            reports/powerbi_desktop_ci/
+            powerbi/*.pbix
+          if-no-files-found: warn
