@@ -1,0 +1,120 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "financial000000000013",
+  "position": {
+    "x": 24,
+    "y": 460,
+    "z": 2300,
+    "height": 250,
+    "width": 770,
+    "tabOrder": 2300
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FACT_EXPENSES"
+                    }
+                  },
+                  "Property": "transaction_date"
+                }
+              },
+              "queryRef": "FACT_EXPENSES.transaction_date",
+              "nativeQueryRef": "transaction_date",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FACT_EXPENSES"
+                    }
+                  },
+                  "Property": "merchant"
+                }
+              },
+              "queryRef": "FACT_EXPENSES.merchant",
+              "nativeQueryRef": "merchant",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DIM_CATEGORY"
+                    }
+                  },
+                  "Property": "category"
+                }
+              },
+              "queryRef": "DIM_CATEGORY.category",
+              "nativeQueryRef": "category",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FACT_EXPENSES"
+                    }
+                  },
+                  "Property": "transaction_type"
+                }
+              },
+              "queryRef": "FACT_EXPENSES.transaction_type",
+              "nativeQueryRef": "transaction_type",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FACT_EXPENSES"
+                    }
+                  },
+                  "Property": "amount"
+                }
+              },
+              "queryRef": "FACT_EXPENSES.amount",
+              "nativeQueryRef": "amount",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Transactions'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

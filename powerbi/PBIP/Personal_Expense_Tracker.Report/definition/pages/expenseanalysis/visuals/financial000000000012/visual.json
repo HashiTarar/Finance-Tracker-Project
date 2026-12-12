@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "financial000000000012",
+  "position": {
+    "x": 636,
+    "y": 204,
+    "z": 2200,
+    "height": 242,
+    "width": 620,
+    "tabOrder": 2200
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DIM_PAYMENT_METHOD"
+                    }
+                  },
+                  "Property": "payment_method"
+                }
+              },
+              "queryRef": "DIM_PAYMENT_METHOD.payment_method",
+              "nativeQueryRef": "payment_method",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FACT_EXPENSES"
+                    }
+                  },
+                  "Property": "Net Expenses"
+                }
+              },
+              "queryRef": "FACT_EXPENSES.Net Expenses",
+              "nativeQueryRef": "Net Expenses"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Net spending by payment method'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

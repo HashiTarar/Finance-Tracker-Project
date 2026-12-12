@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "financial000000000005",
+  "position": {
+    "x": 792,
+    "y": 216,
+    "z": 1500,
+    "height": 305,
+    "width": 464,
+    "tabOrder": 1500
+  },
+  "visual": {
+    "visualType": "pieChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DIM_CATEGORY"
+                    }
+                  },
+                  "Property": "category"
+                }
+              },
+              "queryRef": "DIM_CATEGORY.category",
+              "nativeQueryRef": "category",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FACT_EXPENSES"
+                    }
+                  },
+                  "Property": "Gross Expenses"
+                }
+              },
+              "queryRef": "FACT_EXPENSES.Gross Expenses",
+              "nativeQueryRef": "Gross Expenses"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Gross expenses by category'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

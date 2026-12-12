@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "financial000000000014",
+  "position": {
+    "x": 805,
+    "y": 460,
+    "z": 2400,
+    "height": 250,
+    "width": 451,
+    "tabOrder": 2400
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FACT_EXPENSES"
+                    }
+                  },
+                  "Property": "merchant"
+                }
+              },
+              "queryRef": "FACT_EXPENSES.merchant",
+              "nativeQueryRef": "merchant",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FACT_EXPENSES"
+                    }
+                  },
+                  "Property": "Gross Expenses"
+                }
+              },
+              "queryRef": "FACT_EXPENSES.Gross Expenses",
+              "nativeQueryRef": "Gross Expenses"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Gross spending by merchant'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

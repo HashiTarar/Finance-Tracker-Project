@@ -1,7 +1,9 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
   "pageOrder": [
-    "0cdcc946db3c490e94cf"
+    "0cdcc946db3c490e94cf",
+    "expenseanalysis",
+    "budgetmonitoring"
   ],
   "activePageName": "0cdcc946db3c490e94cf"
 }
