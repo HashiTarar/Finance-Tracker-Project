@@ -22,6 +22,9 @@ jobs:
       - name: Install Power BI Desktop
         shell: pwsh
         run: choco install powerbi --yes --no-progress --limit-output
+      - name: Ensure Microsoft ADOMD.NET NuGet utility
+        shell: pwsh
+        run: choco install nuget.commandline --yes --no-progress --limit-output
       - name: Run live DAX against Power BI Desktop imported model
         shell: powershell
         run: ./scripts/query_native_pbix.ps1
