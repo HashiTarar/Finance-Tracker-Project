@@ -1,0 +1,36 @@
+name: Capture interactive dashboard preview
+
+on:
+  push:
+    paths:
+      - 'dashboard/**'
+      - 'scripts/capture_dashboard.cjs'
+      - '.github/workflows/dashboard-preview.yml'
+  workflow_dispatch:
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Record running browser dashboard
+        run: node scripts/capture_dashboard.cjs
+      - name: Convert preview video to MP4
+        run: |
+          ffmpeg -y -i screenshots/dashboard_demo.webm -c:v libx264 -pix_fmt yuv420p -movflags +faststart screenshots/dashboard_demo.mp4
+      - name: Upload authentic browser screenshots and video
+        uses: actions/upload-artifact@v4
+        with:
+          name: dashboard-browser-evidence
+          path: |
+            screenshots/*.png
+            screenshots/*.mp4
+            screenshots/*.webm
