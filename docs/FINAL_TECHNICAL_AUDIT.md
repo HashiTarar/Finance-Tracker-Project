@@ -63,12 +63,23 @@ The reconciler uses `--python-only` for tests not executing Oracle or Power BI a
 | Live DAX against the real running Power BI engine, earlier revision | [12/12 live DAX monthly check](https://github.com/HashiTarar/Finance-Tracker-Project/actions/runs/49016833916) |
 | Native Desktop page screenshots and short demonstration | [Successful screen-capture run](https://github.com/HashiTarar/Finance-Tracker-Project/actions/runs/49017231522) |
 
-The historical native PBIX, screenshots and reconciled DAX exports exist in the repository. The successful source-level PBIP test **does not by itself verify the refreshed native PBIX** after changes to model measures. Consult [current GitHub Actions](https://github.com/HashiTarar/Finance-Tracker-Project/actions) for the final new Desktop-export, publication, model-extraction and live-DAX test results.
+## Final refreshed-model verification, completed 12 December 2026 UTC
+
+The corrected PBIP semantic model was validated with Microsoft's native authoring CLI and TOM parser, refreshed and saved as a **new genuine PBIX using Power BI Desktop**, and committed to GitHub. Crucially, this is not merely a successful export or reuse of the older saved binary. The final PBIX contains the corrected previous-month measure, for which missing January prior-month data returns BLANK instead of an invented zero.
+
+- [Native source parser PASS](https://github.com/HashiTarar/Finance-Tracker-Project/actions/runs/49022901421).
+- [Actual fresh Windows Power BI Desktop Save As and three-page screen capture PASS](https://github.com/HashiTarar/Finance-Tracker-Project/actions/runs/49022901470).
+- [Actual saved PBIX imported VertiPaq rows versus Python/Oracle, 12/12 PASS](https://github.com/HashiTarar/Finance-Tracker-Project/actions/runs/49023914063).
+- [Actual running Desktop live DAX, previous-month/MoM measures and independent Python/Oracle monthly totals: 12/12 PASS](https://github.com/HashiTarar/Finance-Tracker-Project/actions/runs/49023916058).
+- [Expanded Oracle PL/SQL across all twelve months PASS](https://github.com/HashiTarar/Finance-Tracker-Project/actions/runs/49023068776).
+- [Final submission ZIP with native PBIX and full narrated video PASS](https://github.com/HashiTarar/Finance-Tracker-Project/actions/runs/49023918527).
+
+The original historical evidence above remains useful for project development history, but the runs in this section are the authoritative evidence for the final corrected model.
 
 ## Controls required before college submission
 
-- [ ] Open the latest `powerbi/Personal_Expense_Tracker.pbix` in Microsoft Power BI Desktop, confirm all three pages render and that the committed binary was refreshed from the latest PBIP model version.
-- [ ] Confirm any fresh Power BI live DAX/PBIX validation workflows after the last report publication still show **PASS** with 12 monthly records.
+- [x] Power BI Desktop opened the current native PBIP, refreshed the semantic model, saved the latest PBIX and captured all three report pages in Windows CI (run 49022901470). A local student-machine demonstration remains optional.
+- [x] Post-publication PBIX imported-data checks passed 12/12 (run 49023914063), and live DAX checks, including previous-month/MoM behavior, passed 12/12 (run 49023916058).
 - [x] A **5-minute-39-second computer-narrated project presentation** and transcript are included in the standard submission ZIP. The presentation combines explanatory original slides with authentic Power BI Desktop screenshots; it is not an uninterrupted live software capture.
 - [ ] If the instructor explicitly requires a real-time screen recording of Python and Oracle execution, record that additional walkthrough. The existing native Power BI Desktop capture is an authentic 18-second recording.
 - [ ] Add student roll number and any college-specific identification/signature fields to the submission report.

@@ -6,13 +6,14 @@ This is the final **live DAX-engine** result, not a projection from original CSV
 
 ### Execution evidence
 
-- [GitHub Actions successful Windows Power BI DAX run](https://github.com/HashiTarar/Finance-Tracker-Project/actions/runs/49016833916).
+- [latest successful Windows Power BI DAX run](https://github.com/HashiTarar/Finance-Tracker-Project/actions/runs/49023916058).
 - Actual Windows Power BI Desktop was installed and the genuine saved `powerbi/Personal_Expense_Tracker.pbix` was opened and loaded.
 - The embedded Analysis Services dynamic local TCP listener was detected from the real `msmdsrv.exe` process.
 - Microsoft ADOMD.NET executed a DAX KPI query **against the running Power BI Desktop model** and returned the annual gross/refund/net/budget values.
 - A separate DAX `SUMMARIZECOLUMNS` monthly query returned 12 ISO month-start records from the loaded model.
+- The final run independently queried `Previous Month Spending` and `MoM Growth %` for all 12 months; it proved January's previous-month value is BLANK, and every later previous-month value matches the preceding month's independently exported net. These live time-intelligence checks all passed.
 - The Python reconciliation routine compared each actual Power BI DAX month with Python-cleaned totals and Oracle Database Free monthly exports with a 0.01 INR tolerance, and validated **all 12 as PASS**.
-- Artifacts are preserved in GitHub Actions as `three-way-reconciliation-evidence`. The exact DAX export, the JSON KPI results and final report are checked into this repository.
+- The fresh execution's exact DAX export, live KPI JSON, 12-month time-intelligence JSON and reconciliation report are in the [GitHub Actions evidence artifact](https://github.com/HashiTarar/Finance-Tracker-Project/actions/runs/49023916058/artifacts/16638935552). The checked-in CSVs also preserve historically matching figures, but are not claimed to be newly written by that Windows runner.
 
 ### Verified live Power BI DAX results
 

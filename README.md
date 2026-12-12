@@ -115,3 +115,16 @@ No real financial data, credentials or access tokens are included.
 The committed Oracle and Power BI monthly CSVs are **historical exports** from independently successful database and Power BI Desktop runs. Re-running the default reconciliation script compares those saved exports; it does **not** run Oracle or Power BI again. In Python-only CI, `python src/05_reconcile_totals.py --python-only` correctly marks external checks `NOT RUN` instead of claiming fresh validation. After generating new Oracle and Power BI exports, run `python src/05_reconcile_totals.py --strict`; this fails on missing, duplicate, unexpected or mismatched months. The stored `reports/reconciliation_report.csv` contains the last successful historical live-DAX check.
 
 The previous-month DAX measure uses explicit `EDATE` month lookup because the `DIM_MONTH` dimension has one date per month, not the uninterrupted daily date series expected by `DATEADD` date-column semantics.
+
+## Final refreshed Power BI model — verified
+
+The native Power BI model was refined after the earlier baseline checks. The **latest PBIX**, under `powerbi/Personal_Expense_Tracker.pbix`, was produced by actual Power BI Desktop from the corrected editable PBIP and then passed both independent imported-model verification and live DAX execution:
+
+- [Power BI source validator/TOM parser — PASS](https://github.com/HashiTarar/Finance-Tracker-Project/actions/runs/49022901421).
+- [Fresh native Desktop Save As and three-page capture — PASS](https://github.com/HashiTarar/Finance-Tracker-Project/actions/runs/49022901470).
+- [Actual saved PBIX, 1,000 expenses, 132 budgets, 12/12 monthly values — PASS](https://github.com/HashiTarar/Finance-Tracker-Project/actions/runs/49023914063).
+- [Actual running Desktop DAX, 12/12 monthly reconciliations and prior-month/MoM checks — PASS](https://github.com/HashiTarar/Finance-Tracker-Project/actions/runs/49023916058).
+- [Oracle procedure across all 12 months, monthly totals vs Python — PASS](https://github.com/HashiTarar/Finance-Tracker-Project/actions/runs/49023068776).
+- [Ready-to-submit ZIP with PBIX, scripts, datasets, evidence and narrated presentation](https://github.com/HashiTarar/Finance-Tracker-Project/actions/runs/49023918527/artifacts/16637283462).
+
+The corrected previous-month DAX returns BLANK for January 2026 because the available dataset starts in January; it does **not** fabricate December 2025 expenditure. These run results demonstrate verified functionality on the tested synthetic data, not guaranteed behavior for every future input or the user's local software installation. The student roll number must still be filled in before formal college submission.

@@ -8,3 +8,8 @@ Actual PBIX embedded 12-month data reconciliation,PBIXRay Python Oracle,12 OF 12
 Live DAX-engine monthly query,Power BI Desktop ADOMD.NET,PASS,https://github.com/HashiTarar/Finance-Tracker-Project/actions/runs/49016833916
 Three-platform month-level live-DAX reconciliation,Python Oracle Power BI Desktop,12 OF 12 PASS,https://github.com/HashiTarar/Finance-Tracker-Project/actions/runs/49016833916
 Native Power BI Desktop PBIX,Windows GitHub Actions,PASS,https://github.com/HashiTarar/Finance-Tracker-Project/actions/runs/49011391925
+Refreshed native PBIX after time-intelligence correction,Actual Power BI Desktop,PASS,https://github.com/HashiTarar/Finance-Tracker-Project/actions/runs/49022901470
+Final native PBIX embedded 12-month comparison,PBIXRay Python Oracle,12 OF 12 PASS,https://github.com/HashiTarar/Finance-Tracker-Project/actions/runs/49023914063
+Final live DAX previous-month and month-over-month tests,Power BI Desktop ADOMD.NET,12 OF 12 PASS,https://github.com/HashiTarar/Finance-Tracker-Project/actions/runs/49023916058
+Final Oracle monthly budget-check execution,Oracle Free PL-SQL,12 OF 12 PASS,https://github.com/HashiTarar/Finance-Tracker-Project/actions/runs/49023068776
+Verified complete narrated project presentation,Video audio FFprobe,339.25 SECONDS PASS,https://github.com/HashiTarar/Finance-Tracker-Project/actions/runs/49022639411
