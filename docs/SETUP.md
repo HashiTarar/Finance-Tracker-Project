@@ -31,6 +31,10 @@ BEGIN budget_check(1,2026); END;
 ```
 6. Verify the `reports/sql_results/monthly.csv` file was created; this is the Oracle monthly reconciliation export.
 
+## Native Power BI project — quickest path
+
+The full editable PBIP is already included at `powerbi/PBIP/Personal_Expense_Tracker.pbip` and can be launched with `open_powerbi.bat` on Windows. It contains the three required pages, data model and DAX measures. Follow `powerbi/OPEN_NATIVE_PROJECT.md` to refresh and save a `.pbix`, then execute the DAX monthly export and cross-platform reconciliation. Power BI Desktop execution must still be done in Windows; do not claim a `.pbix` exists until saved.
+
 ## Power BI Desktop
 Follow `powerbi/Dashboard_Setup.md` and `powerbi/DAX_Measures.md`. Import the cleaned CSVs, establish the relationships and build the three report pages. Refresh the data and export a table with columns `month_start,net` to `reports/powerbi_monthly.csv` (ISO YYYY-MM-01 month values). A functional `.pbix` can only be created and verified in Power BI Desktop.
 

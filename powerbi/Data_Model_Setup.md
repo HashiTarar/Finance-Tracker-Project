@@ -1,3 +1,7 @@
+# Prebuilt six-table Power BI model
+
+The editable model is already authored as TMDL in `PBIP/Personal_Expense_Tracker.SemanticModel/` with fact expenses, monthly budgets, date, month, category and payment dimensions. The Microsoft TOM parser passed. The steps below are a fallback for manual creation and should not be confused with the already generated PBIP source.
+
 # Power BI data model setup
 
 1. Home → Get Data → Text/CSV; load `data/clean/expenses_clean.csv`, `data/clean/monthly_budgets_clean.csv`, `data/clean/dim_date.csv`, `data/clean/dim_category.csv`, and `data/clean/dim_payment_method.csv`.

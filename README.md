@@ -61,6 +61,14 @@ GitHub Actions runs the Python pipeline, unit tests and a browser-dashboard Java
 
 The Python analysis also generates PNG versions of these figures in `reports/charts/`.
 
+## Ready-to-open native Power BI project (PBIP)
+
+The repository now includes an **actual editable Power BI Desktop project**, not just DAX snippets: [`powerbi/PBIP/Personal_Expense_Tracker.pbip`](powerbi/PBIP/Personal_Expense_Tracker.pbip). The project contains **three native report pages with 20 visuals**, **six imported tables**, **six relationships** and **13 DAX measures**. It imports the same synthetic CSV data directly from this public repository using Power Query.
+
+Microsoft's PBIR validation CLI returned **zero errors and zero warnings**; Microsoft's TOM TMDL parser independently loaded the model. [View the successful CI run](https://github.com/HashiTarar/Finance-Tracker-Project/actions/runs/49002729858).
+
+To finish a native `.pbix` submission on Windows, double-click `open_powerbi.bat`, refresh the data, inspect all visuals, then **File → Save As → .pbix**. Follow [`powerbi/OPEN_NATIVE_PROJECT.md`](powerbi/OPEN_NATIVE_PROJECT.md) for the required export and reconciliation. **PBIP source validated does not mean PBIX rendering has been verified.**
+
 ## Oracle SQL and PL/SQL
 
 1. Create a dedicated empty Oracle project schema (not SYS or SYSTEM).
@@ -79,7 +87,7 @@ Use `powerbi/Data_Model_Setup.md`, `powerbi/Dashboard_Setup.md`, `powerbi/DAX_Me
 - `src/` five Python stages: generate → clean → Oracle load → charts → reconcile.
 - `data/raw/` synthetic transactions and budgets; `data/clean/` accepted facts and dimensions; `data/rejected/` quarantined invalid records.
 - `sql/` Oracle DDL, views, queries, loader instructions and the PL/SQL budget procedure.
-- `powerbi/` model, measures, dashboard steps and theme (not a PBIX).
+- `powerbi/PBIP/` the native PBIP, PBIR and TMDL report/model source. `powerbi/` also contains manual setup and DAX export instructions. The PBIX has not yet been produced in Desktop.
 - `docs/` problem statement, synopsis, SRS, data dictionary, diagrams, report, viva and demo script.
 - `notebooks/` analysis notebook.
 - `tests/` pytest checks; `.github/workflows/` automatic Python checks.
@@ -91,6 +99,6 @@ Use `powerbi/Data_Model_Setup.md`, `powerbi/Dashboard_Setup.md`, `powerbi/DAX_Me
 
 ## Verification disclosures
 
-**Verified:** GitHub Actions Python pipeline, two pytest tests, JavaScript dashboard smoke tests, and an actual Oracle Free integration run all passed. The Oracle run loaded 1,000 transactions and 132 budgets, executed the PL/SQL procedure and reconciled the annual Python/Oracle net totals at **INR 411,248.34** with zero variance. [Oracle verification details](reports/oracle_validation.md) and [successful run](https://github.com/HashiTarar/Finance-Tracker-Project/actions/runs/49001119732). **Not completed:** Native Power BI `.pbix`, an actual Power BI CSV export, final three-platform reconciliation, and an authentic native Power BI walkthrough. Browser screenshots and a recording, if available in CI artifacts, demonstrate the standalone HTML dashboard only.
+**Verified:** GitHub Actions Python pipeline, two pytest tests, JavaScript dashboard smoke tests, and an actual Oracle Free integration run all passed. The Oracle run loaded 1,000 transactions and 132 budgets, executed the PL/SQL procedure and reconciled the annual Python/Oracle net totals at **INR 411,248.34** with zero variance. [Oracle verification details](reports/oracle_validation.md) and [successful run](https://github.com/HashiTarar/Finance-Tracker-Project/actions/runs/49001119732). **Verified:** The native PBIP report source passed the Microsoft authoring validator (0 errors, 0 warnings); its six-table TMDL model with 13 measures and six relationships passed the Microsoft TOM parser. **Not completed:** Saving and rendering an actual Power BI Desktop `.pbix`, exporting monthly results from Desktop, final three-platform reconciliation, and a native Power BI walkthrough. Browser screenshots and a recording, if available in CI artifacts, demonstrate the standalone HTML dashboard only.
 
 No real financial data, credentials or access tokens are included.
