@@ -85,6 +85,21 @@ def test_monthly_export_requires_unique_and_complete_months(tmp_path):
     result=validate(out,'powerbi',{'2026-01-01','2026-02-01'})
     assert list(result)==[1.0,3.0]
 
+def test_source_months_and_adjustments_are_fully_reconciled():
+    clean=pd.read_csv(ROOT/'data/clean/expenses_clean.csv')
+    raw=pd.read_csv(ROOT/'data/raw/expenses.csv')
+    raw['month_start']=pd.to_datetime(raw.transaction_date).dt.to_period('M').dt.to_timestamp().dt.strftime('%Y-%m-%d')
+    raw['net']=raw.amount.where(raw.transaction_type.eq('Expense'),-raw.amount)
+    source=raw.groupby('month_start').net.sum().round(2)
+    accepted=clean.groupby('month_start').net_amount.sum().round(2)
+    assert len(source)==len(accepted)==12
+    delta=(accepted-source).round(2)
+    assert delta.loc['2026-02-01']==-451.82
+    assert delta.loc['2026-06-01']==50.00
+    assert delta.drop(['2026-02-01','2026-06-01']).eq(0).all()
+    assert source.notna().all()
+
+
 
 def test_every_inferred_category_has_row_level_audit():
     cleaned=pd.read_csv(ROOT/'data/clean/expenses_clean.csv')
