@@ -100,25 +100,44 @@ try:
     log("Save window:",w.window_text(),w.class_name())
     arr=[(c.window_text(),c.element_info.control_type,c.element_info.automation_id) for c in w.descendants()]
     log("Save window controls",arr[:55])
-  dlg=next((w for w in Desktop(backend="uia").windows() if "save as" in w.window_text().lower()),None)
+  dlg=None
+  # The Win32 file picker is a nested UIAutomation Window, not a top-level window.
+  for w in Desktop(backend="uia").windows():
+    for candidate in [w]+w.descendants():
+      try:
+        if candidate.element_info.control_type=="Window" and candidate.window_text().strip().lower()=="save as":
+          dlg=candidate
+          break
+      except Exception:
+        pass
+    if dlg is not None:
+      break
   if dlg is not None:
     log("Found native Save As dialog",dlg.window_text())
     combos=[c for c in dlg.descendants() if c.element_info.control_type=="ComboBox"]
+    # Prefer the exact Windows FileTypeControlHost and FileNameControlHost controls.
+    combos.sort(key=lambda x: 0 if x.element_info.automation_id=="FileTypeControlHost" else 1)
     for c in combos:
       try:
         log("Combo",c.window_text(),c.element_info.automation_id,c.item_texts())
         opts=c.item_texts()
         want=next((x for x in opts if ".pbix" in x.lower() or "power bi file" in x.lower()),None)
-        if want:c.select(want);log("Selected",want);break
+        if want:
+          c.select(want)
+          log("Selected native file type",want)
+          break
       except Exception as ex:log("Combo issue",str(ex))
     fields=[c for c in dlg.descendants() if c.element_info.control_type=="Edit"]
+    fields.sort(key=lambda x: 0 if x.element_info.automation_id=="1001" else 1)
     for field in fields:
       try:
         log("Edit field",field.window_text(),field.element_info.automation_id)
         if "file name" in field.element_info.automation_id.lower() or field.element_info.automation_id in ("1001", "FileNameControlHost") or len(fields)==1:
           field.set_edit_text(str(PBIX));log("Set save path",PBIX);break
       except Exception as e:log("Edit failed",e)
+    snap("06_native_dialog_ready")
     buttons=[c for c in dlg.descendants() if c.element_info.control_type=="Button"]
+    buttons.sort(key=lambda x: 0 if x.element_info.automation_id=="1" else 1)
     for b in buttons:
       if b.window_text().strip().lower()=="save":
         b.click_input();log("Pressed Save");break
