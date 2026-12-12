@@ -68,3 +68,19 @@ def test_cleaning_adjustments_match_quarantined_records():
     q=pd.read_csv(ROOT/'reports/data_quality_log.csv').set_index('issue')
     assert q.loc['Duplicate','rows_affected']==len(duplicates)
     assert q.loc['Invalid','rows_affected']==len(invalid)
+
+
+def test_monthly_export_requires_unique_and_complete_months(tmp_path):
+    from runpy import run_path
+    import pytest
+    validate=run_path(str(ROOT/'src/05_reconcile_totals.py'))['load_monthly_export']
+    out=tmp_path/'monthly.csv'
+    out.write_text('month_start,net\n2026-01-01,1.00\n2026-01-01,2.00\n')
+    with pytest.raises(ValueError,match='duplicate months'):
+        validate(out,'oracle',{'2026-01-01'})
+    out.write_text('month_start,net\n2026-01-01,1.00\n')
+    with pytest.raises(ValueError,match='missing months'):
+        validate(out,'powerbi',{'2026-01-01','2026-02-01'})
+    out.write_text('month_start,net\n2026-01-01,1.00\n2026-02-01,3.00\n')
+    result=validate(out,'powerbi',{'2026-01-01','2026-02-01'})
+    assert list(result)==[1.0,3.0]

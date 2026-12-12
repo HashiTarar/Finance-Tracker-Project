@@ -118,9 +118,9 @@ Net spending is ₹4,11,248.34, or 137.08% of the annual synthetic allocation. O
 
 ## 11. Testing and verification
 
-The original local baseline was executed, and two pytest tests passed: one covers cleaned data validity and one checks month-end/refund calculations. A GitHub Actions workflow is configured to execute the Python pipeline and tests on pushes. The status of the latest CI run should be inspected independently. Oracle Free integration has now been executed successfully in GitHub Actions. The resulting monthly SQL export is archived and the annual Oracle net of INR 411,248.34 matches Python exactly. Power BI Desktop was executed on a Windows GitHub Actions runner and its saved PBIX was independently inspected.
+The original baseline had two pytest checks. The current suite contains additional tests for cleaned data, month boundaries, budgets, refund handling, audit preservation, cleaning adjustments and export validation. The current test count and outcome should be taken from the latest Python CI run. A GitHub Actions workflow is configured to execute the Python pipeline and tests on pushes. The status of the latest CI run should be inspected independently. Oracle Free integration has now been executed successfully in GitHub Actions. The resulting monthly SQL export is archived and the annual Oracle net of INR 411,248.34 matches Python exactly. Power BI Desktop was executed on a Windows GitHub Actions runner and its saved PBIX was independently inspected.
 
-The reconciliation script compares monthly values from Python with `reports/sql_results/monthly.csv` and `reports/powerbi_monthly.csv`. When either external export is absent, its result is **NOT RUN**, not PASS. Where all three exist, tolerance is ±₹0.01.
+The reconciliation script compares monthly values from Python with `reports/sql_results/monthly.csv` and `reports/powerbi_monthly.csv`. The normal run checks **previously saved exports**, not fresh external execution. `--python-only` explicitly records **NOT RUN** for Oracle and Power BI; `--strict` requires valid, complete external exports and fails on missing or mismatched months. Where all three exist, tolerance is ±₹0.01.
 
 ### Native Power BI report source verification
 
