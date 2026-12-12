@@ -40,5 +40,7 @@ const bars=vm.runInContext("barChart([['Refund-heavy',-90],['Regular',100]])",ct
 assert.ok(bars.includes('#ff738e') && !bars.includes('width="-'),'Bar chart must visibly support negative net values');
 const comparison=vm.runInContext("comparisonChart(new Map([['2026-01',-80]]),new Map([['2026-01',100]]))",ctx);
 assert.ok(!comparison.includes('height="-'),'Budget comparison must support negative net months');
-assert.equal(vm.runInContext("parseCSV('id,description\n1,\"merchant, cafe\"\n2,\"new \"\"quote\"\"\"')[1].description",ctx),'new "quote"');
+const sampleCSV = 'id,description\\n1,"merchant, cafe"\\n2,"new ""quote"""';
+const decodedCSV = vm.runInContext('parseCSV(' + JSON.stringify(sampleCSV) + ')',ctx);
+assert.equal(decodedCSV[1].description,'new "quote"');
 console.log('Dashboard pure-function edge cases: PASS');
