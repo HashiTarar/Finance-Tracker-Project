@@ -91,6 +91,6 @@ Use `powerbi/Data_Model_Setup.md`, `powerbi/Dashboard_Setup.md`, `powerbi/DAX_Me
 
 ## Verification disclosures
 
-The Python pipeline and two tests were executed on the locally prepared project baseline, where **2 tests passed**. A GitHub Actions workflow is configured to run these checks on pushes, but workflow success must be separately confirmed. **Oracle execution, the actual Power BI `.pbix` report, screenshots, recorded demo and cross-platform reconciliation are not completed in this environment.** Do not represent these as finished or fabricate evidence.
+**Verified:** GitHub Actions Python pipeline, two pytest tests, JavaScript dashboard smoke tests, and an actual Oracle Free integration run all passed. The Oracle run loaded 1,000 transactions and 132 budgets, executed the PL/SQL procedure and reconciled the annual Python/Oracle net totals at **INR 411,248.34** with zero variance. [Oracle verification details](reports/oracle_validation.md) and [successful run](https://github.com/HashiTarar/Finance-Tracker-Project/actions/runs/49001119732). **Not completed:** Native Power BI `.pbix`, an actual Power BI CSV export, final three-platform reconciliation, and an authentic native Power BI walkthrough. Browser screenshots and a recording, if available in CI artifacts, demonstrate the standalone HTML dashboard only.
 
 No real financial data, credentials or access tokens are included.
