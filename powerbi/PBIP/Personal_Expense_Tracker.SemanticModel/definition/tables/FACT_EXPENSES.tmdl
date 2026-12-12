@@ -94,7 +94,7 @@ table FACT_EXPENSES
 		formatString: ₹#,##0.00
 		displayFolder: KPIs
 
-	measure 'Previous Month Spending' = CALCULATE([Net Expenses], DATEADD(DIM_MONTH[month_start],-1,MONTH))
+	measure 'Previous Month Spending' = VAR CurrentMonth = SELECTEDVALUE(DIM_MONTH[month_start]) RETURN IF(ISBLANK(CurrentMonth), BLANK(), CALCULATE([Net Expenses], FILTER(ALL(DIM_MONTH), DIM_MONTH[month_start] = EDATE(CurrentMonth, -1))))
 		formatString: ₹#,##0.00
 		displayFolder: KPIs
 

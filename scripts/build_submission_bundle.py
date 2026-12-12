@@ -11,7 +11,7 @@ DEST = ROOT / "dist" / "Finance_Tracker_Submission.zip"
 EXCLUDED_DIRS = {".git", ".venv", "venv", "__pycache__", ".pytest_cache", ".ipynb_checkpoints", "dist"}
 EXCLUDED_FILES = {".env", ".DS_Store"}
 INCLUDED_DIRS = {"data", "src", "sql", "notebooks", "powerbi", "docs", "reports", "tests", "dashboard", "scripts", "tools", ".github"}
-INCLUDED_ROOT = {"README.md", "requirements.txt", ".env.example", ".gitignore", "start_dashboard.bat"}
+INCLUDED_ROOT = {"README.md", "requirements.txt", ".env.example", ".gitignore", "start_dashboard.bat", "open_powerbi.bat"}
 DEST.parent.mkdir(parents=True, exist_ok=True)
 count = 0
 with ZipFile(DEST, "w", ZIP_DEFLATED, compresslevel=7) as archive:
@@ -35,6 +35,9 @@ with ZipFile(DEST) as archive:
         "Finance-Tracker-Project/src/01_generate_data.py",
         "Finance-Tracker-Project/docs/03_Report.md",
         "Finance-Tracker-Project/sql/budget_check.sql",
+        "Finance-Tracker-Project/powerbi/Personal_Expense_Tracker.pbix",
+        "Finance-Tracker-Project/powerbi/PBIP/Personal_Expense_Tracker.pbip",
+        "Finance-Tracker-Project/open_powerbi.bat",
     ):
         assert required in names, f"Missing required file: {required}"
 print(f"Packaged {count} files → {DEST} ({DEST.stat().st_size:,} bytes)")

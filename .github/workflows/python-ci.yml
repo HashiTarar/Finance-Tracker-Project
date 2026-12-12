@@ -21,8 +21,8 @@ jobs:
         run: MPLBACKEND=Agg python src/04_analysis_charts.py
       - name: Run Python unit tests
         run: python -m pytest -q
-      - name: Reconcile and flag external dependencies as NOT RUN
-        run: python src/05_reconcile_totals.py
+      - name: Audit source totals without reusing historical external exports
+        run: python src/05_reconcile_totals.py --python-only
       - name: Archive pipeline artifacts
         if: always()
         uses: actions/upload-artifact@v4

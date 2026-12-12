@@ -19,6 +19,6 @@
 
 ## Important method distinction
 
-**This confirms the imported figures in the actual saved Power BI Desktop file.** It is **not** a live Power BI DAX-engine query, which remains a separate test in `.github/workflows/powerbi-dax-reconcile.yml`. For that reason, the live DAX-only `reports/reconciliation_report.csv` may still show `NOT RUN`, while the separate genuine embedded-PBIX reconciliation accurately shows all twelve months passing. Do not conflate the two.
+**This confirms the imported figures in the actual saved Power BI Desktop file.** It is **not** a live Power BI DAX-engine query. A separate live DAX query subsequently ran successfully in Power BI Desktop ([run 49016833916](https://github.com/HashiTarar/Finance-Tracker-Project/actions/runs/49016833916)); it reconciled all 12 months against Python and Oracle. The saved reconciliation report therefore shows PASS for those historical exports. Do not confuse that saved evidence with fresh execution in an ordinary Python-only run.
 
 The Power BI report pages were also visibly rendered in the real Desktop session: `docs/screenshots/PowerBI_Desktop_Financial_Overview.png`.

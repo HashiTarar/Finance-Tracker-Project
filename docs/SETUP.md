@@ -33,16 +33,16 @@ BEGIN budget_check(1,2026); END;
 
 ## Native Power BI project — quickest path
 
-The full editable PBIP is already included at `powerbi/PBIP/Personal_Expense_Tracker.pbip` and can be launched with `open_powerbi.bat` on Windows. It contains the three required pages, data model and DAX measures. Follow `powerbi/OPEN_NATIVE_PROJECT.md` to refresh and save a `.pbix`, then execute the DAX monthly export and cross-platform reconciliation. Power BI Desktop execution must still be done in Windows; do not claim a `.pbix` exists until saved.
+The full editable PBIP is already included at `powerbi/PBIP/Personal_Expense_Tracker.pbip` and can be launched with `open_powerbi.bat` on Windows. It contains the three required pages, data model and DAX measures. Follow `powerbi/OPEN_NATIVE_PROJECT.md` to refresh and save a `.pbix`, then execute the DAX monthly export and cross-platform reconciliation. An authentic Power BI Desktop-exported `.pbix` is already committed at `powerbi/Personal_Expense_Tracker.pbix` and has separate Windows CI evidence. Reopen it on Windows to demonstrate or edit it; any modifications to PBIP source require a fresh PBIX export before the two are treated as synchronized.
 
 ## Power BI Desktop
 Follow `powerbi/Dashboard_Setup.md` and `powerbi/DAX_Measures.md`. Import the cleaned CSVs, establish the relationships and build the three report pages. Refresh the data and export a table with columns `month_start,net` to `reports/powerbi_monthly.csv` (ISO YYYY-MM-01 month values). A functional `.pbix` can only be created and verified in Power BI Desktop.
 
 ## Reconciliation
 ```powershell
-python src/05_reconcile_totals.py
+python src/05_reconcile_totals.py --strict
 ```
-Inspect `reports/reconciliation_report.csv`. An entry marked **NOT RUN** indicates missing Oracle or Power BI data, not a pass. All months must have a PASS within ₹0.01 after source cleaning adjustments. Record exports, screenshots and SQL outputs in the final report.
+Inspect `reports/reconciliation_report.csv`. An entry marked **NOT RUN** indicates missing Oracle or Power BI data, not a pass. All months must have a PASS within ₹0.01 after source cleaning adjustments. Record exports, screenshots and SQL outputs in the final report. For an isolated Python run instead use `python src/05_reconcile_totals.py --python-only`; this does **not** mark the historical Oracle and Power BI results freshly verified.
 
 ## Submission
 Complete report and viva preparation, capture Power BI and Oracle screenshots, record a 4–6 minute demo using your machine, and submit the verified repository URL and exported artifacts. Do not claim unexecuted steps are complete.

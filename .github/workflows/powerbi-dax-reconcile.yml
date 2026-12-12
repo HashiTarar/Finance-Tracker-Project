@@ -7,6 +7,7 @@ on:
       - '.github/workflows/powerbi-dax-reconcile.yml'
       - 'scripts/query_native_pbix.ps1'
       - 'powerbi/Monthly_Reconciliation_DAX.dax'
+      - 'powerbi/*.pbix'
 
 jobs:
   reconcile:
@@ -30,7 +31,7 @@ jobs:
         run: ./scripts/query_native_pbix.ps1
       - name: Cross-check independently computed monthly totals
         run: |
-          python src/05_reconcile_totals.py
+          python src/05_reconcile_totals.py --strict
           python -c "import pandas as p; a=p.read_csv('reports/reconciliation_report.csv'); print(a.to_string(index=False)); assert len(a)==12; assert a['status'].eq('PASS').all(), 'Cross-platform monthly reconciliation failed'; print('12/12 MONTHLY RECONCILIATIONS: PASS')"
       - name: Archive monthly DAX and 3-way reconciliation evidence
         if: always()

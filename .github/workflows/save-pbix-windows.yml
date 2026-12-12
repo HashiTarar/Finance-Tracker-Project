@@ -6,6 +6,7 @@ on:
       - '.github/workflows/save-pbix-windows.yml'
       - 'scripts/windows_powerbi_export.py'
       - 'scripts/capture_native_powerbi_pages.py'
+      - 'powerbi/PBIP/**'
 jobs:
   export:
     runs-on: windows-2022

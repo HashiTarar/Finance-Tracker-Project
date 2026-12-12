@@ -17,7 +17,7 @@ jobs:
       - name: Generate charts
         run: python src/04_analysis_charts.py
       - name: Reconcile available totals
-        run: python src/05_reconcile_totals.py
+        run: python src/05_reconcile_totals.py --python-only
       - name: Execute pytest
         run: python -m pytest -q
       - name: Verify standalone dashboard syntax and totals

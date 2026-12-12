@@ -31,4 +31,4 @@ The workflow successfully executed `sql/schema.sql`, `sql/views.sql`, `sql/budge
 
 Detailed status output, monthly SQL export and reconciliation report are preserved in the GitHub Actions artifact.
 
-**Important:** Oracle is now tested, but an actual Power BI `.pbix` and Power BI-exported totals have not been generated. Cross-platform (Python / Oracle / Power BI) reconciliation remains `NOT RUN` until those exports exist. Never confuse a successful Oracle test with a completed Power BI report.
+**Later verification update:** This Oracle workflow ran before the native PBIX and live DAX checks. Those were subsequently completed in successful Power BI Desktop runs. The saved `reports/powerbi_monthly.csv` and `reports/reconciliation_report.csv` contain 12/12 month-level PASS results (see `reports/Live_DAX_Three_Platform_Verification.md`). This earlier Oracle run alone is not proof of the later Power BI execution.

@@ -47,3 +47,24 @@ def test_budget_boundary_fixture():
     jan=sample.loc[(sample.date>='2026-01-01')&(sample.date<'2026-02-01'),'net'].sum()
     assert jan==110
     assert jan>100
+
+
+def test_removed_duplicates_are_preserved_for_audit():
+    raw=pd.read_csv(ROOT/'data/raw/expenses.csv')
+    duplicates=pd.read_csv(ROOT/'data/rejected/duplicate_records.csv')
+    expected=raw.loc[raw.duplicated()].reset_index(drop=True)
+    pd.testing.assert_frame_equal(duplicates,expected)
+    assert len(duplicates)==1
+    assert duplicates.transaction_id.iloc[0]==11
+
+
+def test_cleaning_adjustments_match_quarantined_records():
+    raw=pd.read_csv(ROOT/'data/raw/expenses.csv')
+    clean=pd.read_csv(ROOT/'data/clean/expenses_clean.csv')
+    duplicates=pd.read_csv(ROOT/'data/rejected/duplicate_records.csv')
+    invalid=pd.read_csv(ROOT/'data/rejected/rejected_records.csv')
+    gross=lambda a:a.amount.where(a.transaction_type.eq('Expense'),-a.amount).sum()
+    assert abs(gross(raw)-gross(clean)-gross(duplicates)-gross(invalid))<0.01
+    q=pd.read_csv(ROOT/'reports/data_quality_log.csv').set_index('issue')
+    assert q.loc['Duplicate','rows_affected']==len(duplicates)
+    assert q.loc['Invalid','rows_affected']==len(invalid)
