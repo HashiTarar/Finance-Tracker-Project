@@ -83,7 +83,7 @@ def main():
         result.loc[mismatch, "status"] = "FAIL"
     else:
         result["status"] = "NOT RUN"
-    destination = ROOT / "reports/reconciliation_report.csv"
+    destination = ROOT / ("reports/python_only_reconciliation_report.csv" if args.python_only else "reports/reconciliation_report.csv")
     destination.parent.mkdir(parents=True, exist_ok=True)
     result.to_csv(destination, float_format="%.2f")
     print(result.to_string())
