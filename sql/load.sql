@@ -1,0 +1,1 @@
+-- Load using src/03_load_sql.py after schema.sql and views.sql.
