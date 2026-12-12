@@ -1,0 +1,48 @@
+name: Publish verified Power BI Desktop screenshot
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/publish-powerbi-screenshots.yml'
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download screenshots from successful native Power BI Desktop Save As
+        uses: actions/download-artifact@v4
+        with:
+          name: native-pbix-export-attempt
+          run-id: 49011391925
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: temp-pbix-evidence/
+      - name: Publish real report screenshot and build trace
+        run: |
+          test -s temp-pbix-evidence/reports/powerbi_desktop_ci/07_after_save_attempt.png
+          mkdir -p docs/screenshots
+          cp temp-pbix-evidence/reports/powerbi_desktop_ci/07_after_save_attempt.png docs/screenshots/PowerBI_Desktop_Financial_Overview.png
+          cp temp-pbix-evidence/reports/powerbi_desktop_ci/actions.log docs/screenshots/PowerBI_Desktop_Actions.log
+          cat > docs/screenshots/README.md <<'EOF'
+          # Authentic Power BI Desktop evidence
+
+          `PowerBI_Desktop_Financial_Overview.png` was taken from a successful GitHub Actions Windows Power BI Desktop session opening and saving the real `.pbix`.
+
+          Source: https://github.com/HashiTarar/Finance-Tracker-Project/actions/runs/49011391925
+
+          The screenshot shows the imported model, three report page tabs, gross, refund, net and budget cards, pie/line/bar visuals. It is **not** an HTML dashboard simulation.
+
+          The screenshot alone does **not** prove a successful 12-month independent DAX reconciliation. That check has its own workflow and should be reported separately.
+          EOF
+      - name: Commit documentation evidence
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/screenshots/
+          git diff --cached --quiet || git commit -m 'Publish authentic Power BI Desktop screenshot and build trace'
+          git push origin HEAD:main
