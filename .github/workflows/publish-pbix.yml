@@ -1,0 +1,58 @@
+name: Publish verified native Power BI PBIX to repository
+on:
+  workflow_run:
+    workflows: ["Native Power BI Desktop Save As PBIX"]
+    types: [completed]
+  workflow_dispatch:
+jobs:
+  publish:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Locate verified Windows artifact
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          mkdir -p /tmp/pbix_export
+          if [ -z "$RUN_ID" ]; then
+            echo "workflow_run ID missing; this action requires a successful PBIX creation event"
+            exit 1
+          fi
+          gh run download "$RUN_ID" --repo "${{ github.repository }}" --name native-pbix-export-attempt --dir /tmp/pbix_export
+          test -s /tmp/pbix_export/powerbi/Personal_Expense_Tracker.pbix
+      - name: Validate and copy genuine Power BI file
+        shell: bash
+        run: |
+          python - <<'PY'
+          from zipfile import ZipFile,is_zipfile
+          from pathlib import Path
+          import shutil
+          pbix=Path('/tmp/pbix_export/powerbi/Personal_Expense_Tracker.pbix')
+          assert is_zipfile(pbix), 'This is not a real PBIX zip file'
+          with ZipFile(pbix) as archive:
+              names=set(archive.namelist())
+          assert 'Metadata' in names, 'Missing Power BI metadata'
+          assert 'Report/Layout' in names or any(n.startswith('Report/') for n in names), 'Missing report layout'
+          assert 'DataModel' in names, 'Missing embedded data model'
+          assert pbix.stat().st_size > 10_000, 'PBIX is unexpectedly small'
+          dest=Path('powerbi/Personal_Expense_Tracker.pbix')
+          dest.parent.mkdir(exist_ok=True)
+          shutil.copyfile(pbix,dest)
+          print('Verified and copied genuine PBIX',dest.stat().st_size,'bytes')
+          PY
+      - name: Commit the actual validated binary to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add powerbi/Personal_Expense_Tracker.pbix
+          git commit -m "Publish actual validated Power BI Desktop PBIX report"
+          git pull --rebase origin main
+          git push origin HEAD:main
