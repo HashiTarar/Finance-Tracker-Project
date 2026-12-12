@@ -1,49 +1,137 @@
-# Project 9 — Personal Expense Tracker and Budget Dashboard
-ABES Engineering College | Student details pending
-## Abstract
-A synthetic expense pipeline cleans transactions, calculates KPIs and prepares Oracle and Power BI analysis.
-## Method
-# Problem statement
-Personal expenses recorded across payment methods are difficult to track consistently. Missing categories and refunds can distort monthly spending totals. A reproducible analytics pipeline can reconcile transactions and identify budget breaches.
-## Objectives
-Process 1,000 valid synthetic transactions; answer at least seven SQL questions; reconcile monthly net totals within INR 0.01; create three dashboard pages and flag overspending.
-## Business questions
-How does spending change monthly? Which category contributes most? Which categories exceed budget? How do refunds affect spending? Which patterns inform budget planning?
+# Personal Expense Tracker and Budget Dashboard — Project Report
 
-# Star schema
+**Project No.:** 9  
+**Institution:** ABES Engineering College  
+**Programme:** B.Tech — Computer Science and Engineering  
+**Student:** [Enter name], **Roll No.:** [Enter roll number]  
+**Academic year:** [Enter academic year]  
+**Domain:** Banking and Finance  
+**Reporting period:** January–December 2026  
+**Data:** Deterministic, synthetic; INR  
+
+## 1. Abstract
+
+This work demonstrates an end-to-end finance analytics workflow built using Python, Oracle Database SQL and PL/SQL, and Power BI. A reproducible dataset containing 1,000 accepted records is generated with a fixed random seed. The source deliberately includes quality defects so cleaning, categorisation and audit logging can be demonstrated. A dimensional model stores expense transactions and monthly budget allocations at separate grains. Analytics calculate gross expenses, refunds, net expenses, category contributions, monthly trends, budget variances, and warning thresholds. Python-based charts and a three-page Power BI design communicate findings. Independently calculated monthly totals are designed to reconcile within INR 0.01 once Oracle and Power BI exports are available.
+
+## 2. Problem statement
+
+Payment records can be spread across UPI, cash and cards; manually combining them causes incomplete or inconsistent categorisation. Duplicate records, incorrect amounts, refunds and dates close to month boundaries can distort monthly expenditure. The proposed solution cleans these inputs consistently, compares spending with monthly category budgets and makes findings visible through reproducible analytics.
+
+## 3. Objectives and business questions
+
+1. Produce at least 1,000 accepted synthetic transactions across 12 months.
+2. Validate and categorise source data while documenting corrections and quarantined rows.
+3. Use an Oracle star schema, SQL reports and a PL/SQL procedure to detect budget violations.
+4. Create three Power BI report pages and reconcile Python, Oracle and Power BI monthly totals to INR 0.01.
+
+The analysis answers: How does net spending change by month? Which expense category contributes most to gross spending? Where are budgets exceeded? How much do refunds offset gross spending? Which payment methods and merchant categories drive outlays?
+
+## 4. Tools and environment
+
+| Layer | Technology | Role |
+|---|---|---|
+| Generate and ETL | Python 3.12+, pandas, NumPy | Deterministic synthetic input, validation, categorisation |
+| Analysis | pandas, matplotlib | Grouped KPI values and saved plots |
+| Data warehouse | Oracle Database | Date, category, payment dimensions and two fact tables |
+| Database logic | Oracle SQL and PL/SQL | Views, LAG query, budget status checks |
+| Reporting | Power BI Desktop, DAX | Overview, expense detail and budget monitoring |
+| Verification | pytest, CSV reconciliation | Data-quality assertions and monthly comparisons |
+| Version control | GitHub, GitHub Actions | Source history and CI configuration |
+
+The Oracle and Power BI modules are integration targets rather than proof of actual execution in this development environment.
+
+## 5. Dataset design
+
+**Expense fields:** `transaction_id`, `transaction_date`, `description`, `category`, `amount`, `payment_method`, `transaction_type` and `merchant`.
+
+**Budget fields:** `budget_id`, `month_start`, `category`, `budget_amount`.
+
+Eleven classification values: Food, Groceries, Transportation, Shopping, Education, Healthcare, Entertainment, Utilities, Rent, Miscellaneous, Uncategorised. Payment methods: Cash, UPI, Debit Card, Credit Card and Net Banking. Expenses and refunds are stored as positive amounts. A refund is subtracted in net expense measures.
+
+A random seed of 42 ensures a consistent synthetic scenario. Month-end boundaries are deliberately represented; a duplicate and negative transaction are injected to test quality rules.
+
+## 6. Methodology and architecture
+
 ```mermaid
-erDiagram
- DIM_DATE ||--o{ FACT_EXPENSES : dates
- DIM_DATE ||--o{ FACT_MONTHLY_BUDGETS : month_start
- DIM_CATEGORY ||--o{ FACT_EXPENSES : category
- DIM_CATEGORY ||--o{ FACT_MONTHLY_BUDGETS : category
- DIM_PAYMENT_METHOD ||--o{ FACT_EXPENSES : method
+flowchart LR
+ A[Raw synthetic CSV] --> B[Python validation and cleaning]
+ B --> C[Accepted CSV and quality log]
+ C --> D[Oracle dimensions and facts]
+ D --> E[SQL views and PL/SQL budget monitor]
+ C --> F[Python KPIs and charts]
+ C --> G[Power BI model and DAX]
+ E --> H[Monthly reconciler]
+ F --> H
+ G --> H
 ```
-Expense grain: one transaction. Budget grain: one category per month. Aggregate separately before joining to avoid multiplying budgets.
 
-## Results
-| KPI | Value |
-|---|---|
-|gross_expenses|437139.49|
-|refunds|25891.15|
-|net_expenses|411248.34|
-|total_budget|300000.0|
-|transaction_count|1000|
-|average_monthly_spending|34270.7|
-|highest_gross_category|Uncategorised|
-|uncategorised_count|98|
-|remaining_budget|-111248.34|
-|budget_utilisation_pct|137.08|
-|budget_variance|111248.34|
-## Quality
-# Data quality
-Raw rows: 1002; accepted: 1000; duplicate: 1; rejected: 1. See CSV log.
+**Data cleaning:** remove duplicate full rows; convert transaction dates and amounts; quarantine invalid or duplicate identifiers; assign categories using known category labels and description keywords; retain `Uncategorised` when no mapping fits; compute `net_amount` as signed expense or refund. Rejected records remain in `data/rejected`.
 
-## Insights
-# Calculated insights
-Highest gross category: Uncategorised. Net spending: INR 411,248.34. Peak month: 2026-05-01 (INR 42,745.40). Review this month and the highest spending category before adjusting budgets.
+**Data modelling:** `FACT_EXPENSES` has one row per accepted transaction. `FACT_MONTHLY_BUDGETS` has one row per month/category allocation. Both share `DIM_DATE` and `DIM_CATEGORY`; only the expense fact joins `DIM_PAYMENT_METHOD`. Never join budget and transaction facts directly at row level because that would multiply budgets. Diagram source: `docs/ER_Diagram.md`.
 
-## Testing and limitations
-Two Python tests passed. Oracle and Power BI not run; screenshots and reconciliation pending. Synthetic data is not representative of real spending. AI-assisted implementation.
-## Conclusion
-Python pipeline is operational; external integration requires local validation.
+**Oracle loader:** `src/03_load_sql.py` uses `python-oracledb`, parameterised `executemany` inserts and a transaction with rollback. This is a controlled delete-and-reload utility for a dedicated student project schema, not a production migration script.
+
+**Budget check:** the PL/SQL procedure `budget_check(p_month,p_year)` compares month-level signed net expense with assigned category budgets:
+- No allocation → No Budget Assigned.
+- Net > budget → Over Budget.
+- Net >= 80% of a strictly positive budget (and not over) → Approaching Limit.
+- Otherwise → Within Budget.
+
+Zero budgets with positive spending are breaches. Month selection uses an inclusive first date and exclusive start of next month.
+
+## 7. Key performance indicators
+
+| KPI | Computed value |
+|---|---:|
+| Accepted transactions | 1,000 |
+| Gross expenses | ₹4,37,139.49 |
+| Refunds | ₹25,891.15 |
+| Net expenses | ₹4,11,248.34 |
+| Total budget for the year | ₹3,00,000.00 |
+| Budget utilisation | 137.08% |
+| Budget overspend | ₹1,11,248.34 |
+| Average monthly net spending | ₹34,270.70 |
+| Highest gross expense category | Uncategorised |
+| Accepted uncategorised transactions | 98 |
+
+All values are drawn from synthetic cleaned data. `reports/kpis.json` is the machine-readable record. Gross − refunds = net, and net − budget = overspend.
+
+## 8. Quality assessment
+
+The source has 1,002 rows; one exact duplicate is removed and one invalid negative-amount transaction is quarantined, leaving 1,000 valid transactions. Categories missing from source input are inferred where possible. This approach preserves an explicit audit trail rather than silently deleting unusable rows.
+
+Output: `reports/data_quality_log.csv`, `reports/data_quality_report.md`, and `data/rejected/rejected_records.csv`.
+
+## 9. Visual analysis and dashboard design
+
+The Python charts are generated in `reports/charts/`: monthly net trend, gross category pie, monthly budget versus actual, and payment-method net distribution. A dark-navy Power BI report is specified in `powerbi/Dashboard_Setup.md`:
+
+1. **Financial Overview**: gross/net/budget/remaining/utilisation KPI cards; monthly line, gross category pie, budget-versus-actual columns and slicers.
+2. **Expense Analysis**: category and payment breakdown, top-five merchants, refunds, transaction detail, drill-down and drill-through.
+3. **Budget Monitoring**: budget matrix, net, remaining, utilisation, threshold conditional formatting and filters.
+
+Only import category/payment dimensions with the correct relationship direction to avoid ambiguous fact-to-fact filtering. DAX formulas are listed in `powerbi/DAX_Measures.md`.
+
+## 10. Main insights
+
+Net spending is ₹4,11,248.34, or 137.08% of the annual synthetic allocation. Over-budget spending equals ₹1,11,248.34. Uncategorised is the top category by *gross* value, making category mapping quality a priority; this may reflect deliberate data generation and not a real behavioural pattern. The highest net month is May 2026 at ₹42,745.40. Refunds reduce gross spending by ₹25,891.15.
+
+## 11. Testing and verification
+
+The original local baseline was executed, and two pytest tests passed: one covers cleaned data validity and one checks month-end/refund calculations. A GitHub Actions workflow is configured to execute the Python pipeline and tests on pushes. The status of the latest CI run should be inspected independently. Oracle and Power BI cannot be represented as tested until actual corresponding exports exist.
+
+The reconciliation script compares monthly values from Python with `reports/sql_results/monthly.csv` and `reports/powerbi_monthly.csv`. When either external export is absent, its result is **NOT RUN**, not PASS. Where all three exist, tolerance is ±₹0.01.
+
+## 12. Limitations and planned extensions
+
+The dataset is entirely synthetic, and so patterns do not generalise to real consumers. Categorisation is rule-based rather than ML-based. Oracle and Power BI require separately installed software and cannot be tested in this environment. The actual PBIX file, final screenshots and a screen-recorded demo are not included. An extensible future version could offer better merchant categorisation, secure bank integration, fiscal year support and automated Power BI exports.
+
+## 13. Reproducibility and deliverables
+
+Clone the repository, install requirements, run `src/01_generate_data.py`, `src/02_clean_data.py`, `src/04_analysis_charts.py`, `python -m pytest -q` and `src/05_reconcile_totals.py`. Follow `docs/SETUP.md` to configure Oracle and Power BI in Windows. Review the diagram, data dictionary, KPI definitions, budget procedure, quality report and repository history. Use `docs/Demo_Video_Script.md` to record a factual demonstration.
+
+## 14. Conclusion
+
+The repository provides the Python foundation, generated synthetic financial data, Oracle modelling/query code, PL/SQL budget logic, Power BI implementation design, quality checks and documentation for a complete student analytics workflow. Its conclusions about synthetic spending are reproducible. Claims of full Oracle and Power BI completion must remain conditional until those platforms have actually been executed and reconciled.
+
+**AI assistance disclosure:** Generative AI assisted with project scaffolding, code, documentation and explanation. Final student review, execution and demonstration remain necessary.
