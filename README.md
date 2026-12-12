@@ -1,14 +1,28 @@
 # Personal Expense Tracker and Budget Dashboard
 
-**ABES Engineering College • B.Tech CSE • Data Analyst Project 9 • Banking and Finance**
+**ABES Engineering College · B.Tech CSE · Data Analyst Project 9 · Banking and Finance**
 
-A reproducible student analytics project using **Python, Oracle SQL/PLSQL and Power BI**. All data is synthetic (INR), never real personal banking records.
+A reproducible expense analytics workflow built with **Python (pandas), Oracle SQL/PLSQL and Power BI/DAX**. All 2026 transaction data is **synthetic**, in INR.
 
-## Project objectives
-Generate a deterministic 12-month sample → quarantine/clean bad rows → categorise expenses → load an Oracle star schema → calculate budget breaches → visualise monthly spending → reconcile Python/Oracle/Power BI.
+## Key results from the synthetic dataset
 
-## Run the Python portion
+| Metric | Value |
+|---|---:|
+| Accepted transactions | 1,000 |
+| Gross expenses | ₹4,37,139.49 |
+| Refunds | ₹25,891.15 |
+| Net expenses | ₹4,11,248.34 |
+| Annual budget | ₹3,00,000.00 |
+| Budget utilisation | 137.08% |
+| Overspend | ₹1,11,248.34 |
+
+Values are calculated from the checked-in cleaned CSV. Re-run the scripts to reproduce.
+
+## Quick start (Windows PowerShell)
+
 ```powershell
+git clone https://github.com/HashiTarar/Finance-Tracker-Project.git
+cd Finance-Tracker-Project
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
@@ -18,21 +32,51 @@ python src/04_analysis_charts.py
 python -m pytest -q
 python src/05_reconcile_totals.py
 ```
-The code intentionally runs from any working directory using paths derived from script location. The generated source CSV includes duplicate and invalid rows as cleaning test cases; the accepted dataset has 1,000 rows. The system's reporting period is 2026.
 
-## Oracle and Power BI
-Detailed local instructions: [docs/SETUP.md](docs/SETUP.md). In a dedicated Oracle schema, run `sql/schema.sql`, `sql/views.sql`, `sql/budget_check.sql` before `src/03_load_sql.py`. Power BI Desktop instructions and DAX are under `powerbi/`. Never publish `.env`.
+The generator uses a fixed seed. It creates duplicate and invalid rows intentionally; the cleaning stage quarantines or removes them, then produces exactly 1,000 valid transactions. `reports/reconciliation_report.csv` records observed source-to-clean adjustments, and marks missing Oracle/Power BI totals **NOT RUN**.
 
-## Evidence and limitations
-GitHub Actions verifies the Python generation/cleaning/tests. Oracle stored procedures and Power BI Desktop cannot be executed by GitHub Actions; local verification and screenshots remain required. Cross-platform totals are **NOT RUN** until both valid Oracle and Power BI exports exist; do not confuse missing verification with success.
+## Preview of project charts
+
+![Monthly net spending](reports/charts/monthly_net.svg)
+
+![Gross expenses by category](reports/charts/category_gross.svg)
+
+![Budget and actuals](reports/charts/budget_actual.svg)
+
+![Net expenses by payment method](reports/charts/payment_net.svg)
+
+The Python analysis also generates PNG versions of these figures in `reports/charts/`.
+
+## Oracle SQL and PL/SQL
+
+1. Create a dedicated empty Oracle project schema (not SYS or SYSTEM).
+2. Run `sql/schema.sql`, `sql/views.sql`, `sql/budget_check.sql` from SQL Developer.
+3. Copy `.env.example` to a local `.env`, set your local connection details; `.env` is gitignored.
+4. Execute `python src/03_load_sql.py`. This script deletes and replaces data in its five project tables, so **do not use it on shared or production tables**.
+5. Run `sql/queries.sql`. Run `BEGIN budget_check(1, 2026); END;` with SQL Developer server output enabled.
+6. The Oracle loader exports `reports/sql_results/monthly.csv` for reconciliation.
+
+## Power BI Desktop
+
+Use `powerbi/Data_Model_Setup.md`, `powerbi/Dashboard_Setup.md`, `powerbi/DAX_Measures.md` and `powerbi/dashboard_theme.json`. Create three pages: Financial Overview, Expense Analysis and Budget Monitoring. Export monthly totals to `reports/powerbi_monthly.csv` in columns `month_start,net`; re-run the reconciliation script.
+
+## Project structure
+
+- `src/` five Python stages: generate → clean → Oracle load → charts → reconcile.
+- `data/raw/` synthetic transactions and budgets; `data/clean/` accepted facts and dimensions; `data/rejected/` quarantined invalid records.
+- `sql/` Oracle DDL, views, queries, loader instructions and the PL/SQL budget procedure.
+- `powerbi/` model, measures, dashboard steps and theme (not a PBIX).
+- `docs/` problem statement, synopsis, SRS, data dictionary, diagrams, report, viva and demo script.
+- `notebooks/` analysis notebook.
+- `tests/` pytest checks; `.github/workflows/` automatic Python checks.
+- `reports/` metrics, logs, comparison tables, insights, charts and review checklist.
 
 ## Documentation
-- [Problem and objectives](docs/01_Problem_Statement.md)
-- [KPI definitions and business questions](docs/KPI_Definitions.md)
-- [Star-schema ER diagram](docs/ER_Diagram.md)
-- [Local setup and verification](docs/SETUP.md)
-- [Power BI DAX](powerbi/DAX_Measures.md)
-- [Dashboard setup](powerbi/Dashboard_Setup.md)
-- [Project report draft](docs/03_Report.md)
 
-Project is a demonstration using simulated spending data, not personal financial advice.
+[Full setup](docs/SETUP.md) · [Problem statement](docs/01_Problem_Statement.md) · [Synopsis](docs/01_Synopsis.md) · [SRS](docs/02_SRS.md) · [KPI definitions](docs/KPI_Definitions.md) · [ER diagram](docs/ER_Diagram.md) · [Star schema](docs/Star_Schema.md) · [Data dictionary](docs/Data_Dictionary.csv) · [Report draft](docs/03_Report.md) · [Viva guide](docs/Viva_Preparation.md) · [Demo script](docs/Demo_Video_Script.md)
+
+## Verification disclosures
+
+The Python pipeline and two tests were executed on the locally prepared project baseline, where **2 tests passed**. A GitHub Actions workflow is configured to run these checks on pushes, but workflow success must be separately confirmed. **Oracle execution, the actual Power BI `.pbix` report, screenshots, recorded demo and cross-platform reconciliation are not completed in this environment.** Do not represent these as finished or fabricate evidence.
+
+No real financial data, credentials or access tokens are included.
