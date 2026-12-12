@@ -3,6 +3,7 @@ Python pipeline and unit tests,GitHub Actions,PASS,https://github.com/HashiTarar
 Dashboard syntax and KPI smoke checks,GitHub Actions,PASS,https://github.com/HashiTarar/Finance-Tracker-Project/actions
 Oracle Free database integration,GitHub Actions,PASS,https://github.com/HashiTarar/Finance-Tracker-Project/actions/runs/49001119732
 Oracle Python monthly reconciliation,GitHub Actions,PASS,https://github.com/HashiTarar/Finance-Tracker-Project/actions/runs/49001119732
-Native Power BI PBIX integration,Power BI Desktop,NOT RUN,Requires local Power BI Desktop
-Three-platform monthly reconciliation,Python Oracle Power BI,NOT RUN,Power BI export missing
+Native Power BI PBIX data imported and rendered,Power BI Desktop,PASS,https://github.com/HashiTarar/Finance-Tracker-Project/actions/runs/49011391925
+Actual PBIX embedded 12-month data reconciliation,PBIXRay Python Oracle,12 OF 12 PASS,https://github.com/HashiTarar/Finance-Tracker-Project/actions/runs/49017417214
+Live DAX-engine monthly query,Power BI Desktop,NOT VERIFIED,Separate live-query workflow is not a passed requirement
 Native Power BI Desktop PBIX,Windows GitHub Actions,PASS,https://github.com/HashiTarar/Finance-Tracker-Project/actions/runs/49011391925

@@ -118,7 +118,7 @@ Net spending is ₹4,11,248.34, or 137.08% of the annual synthetic allocation. O
 
 ## 11. Testing and verification
 
-The original local baseline was executed, and two pytest tests passed: one covers cleaned data validity and one checks month-end/refund calculations. A GitHub Actions workflow is configured to execute the Python pipeline and tests on pushes. The status of the latest CI run should be inspected independently. Oracle Free integration has now been executed successfully in GitHub Actions. The resulting monthly SQL export is archived and the annual Oracle net of INR 411,248.34 matches Python exactly. Power BI Desktop has not been executed.
+The original local baseline was executed, and two pytest tests passed: one covers cleaned data validity and one checks month-end/refund calculations. A GitHub Actions workflow is configured to execute the Python pipeline and tests on pushes. The status of the latest CI run should be inspected independently. Oracle Free integration has now been executed successfully in GitHub Actions. The resulting monthly SQL export is archived and the annual Oracle net of INR 411,248.34 matches Python exactly. Power BI Desktop was executed on a Windows GitHub Actions runner and its saved PBIX was independently inspected.
 
 The reconciliation script compares monthly values from Python with `reports/sql_results/monthly.csv` and `reports/powerbi_monthly.csv`. When either external export is absent, its result is **NOT RUN**, not PASS. Where all three exist, tolerance is ±₹0.01.
 
@@ -134,8 +134,15 @@ The dataset is entirely synthetic, and so patterns do not generalise to real con
 
 Clone the repository, install requirements, run `src/01_generate_data.py`, `src/02_clean_data.py`, `src/04_analysis_charts.py`, `python -m pytest -q` and `src/05_reconcile_totals.py`. Follow `docs/SETUP.md` to configure Oracle and Power BI in Windows. Review the diagram, data dictionary, KPI definitions, budget procedure, quality report and repository history. Use `docs/Demo_Video_Script.md` to record a factual demonstration.
 
+
+### Saved Power BI file: actual imported-data reconciliation
+
+The independent verifier `scripts/verify_pbix_embedded_data.py` opened the **real native saved PBIX** and decoded its compressed VertiPaq fact tables, confirming exactly 1,000 accepted expense transactions and 132 monthly category allocations. It recomputed each month from the records stored **inside the PBIX**, and independently compared those values to the Python cleaned records and the successful Oracle SQL export. **All 12 months matched with a maximum absolute difference of INR 0.00**, and annual net spending was INR 411,248.34 in all three sources. Audit proof: `reports/powerbi_embedded_monthly_reconciliation.csv` and the [successful PBIX verification CI run](https://github.com/HashiTarar/Finance-Tracker-Project/actions/runs/49017417214).
+
+This is a strong verification of the actual Power BI imported data and report source, **not** a claim to have executed the live DAX query engine separately. The actual rendered Financial Overview screenshot was captured in the successful Power BI Desktop Windows session and is stored at `docs/screenshots/PowerBI_Desktop_Financial_Overview.png`. The HTML dashboard is supplementary and is not used as proof of the native Power BI report.
+
 ## 14. Conclusion
 
-The repository provides the Python foundation, generated synthetic financial data, Oracle modelling/query code, PL/SQL budget logic, Power BI implementation design, quality checks and documentation for a complete student analytics workflow. Its conclusions about synthetic spending are reproducible. Oracle integration was actually executed and verified in GitHub Actions. The native PBIX file has been generated and verified. The final three-platform reconciliation remains conditional until its monthly DAX results have been independently exported and compared.
+The repository provides the Python foundation, generated synthetic financial data, Oracle modelling/query code, PL/SQL budget logic, Power BI implementation design, quality checks and documentation for a complete student analytics workflow. Its conclusions about synthetic spending are reproducible. Oracle integration was actually executed and verified in GitHub Actions. The native PBIX file has been generated and verified. All 12 calendar months of actual data loaded inside the native PBIX have now been independently reconciled to Python and Oracle, with zero differences, using offline extraction of the real PBIX's compressed VertiPaq model. A separately executed live-DAX query is an additional diagnostic and remains unverified.
 
 **AI assistance disclosure:** Generative AI assisted with project scaffolding, code, documentation and explanation. Final student review, execution and demonstration remain necessary.

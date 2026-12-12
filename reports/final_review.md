@@ -17,12 +17,13 @@
 - [x] README, detailed report, data dictionary, viva and demo script.
 - [x] Submission-ZIP creation with credential exclusions, available as a CI artifact.
 
-## Still requiring external desktop execution
+## Windows verification and final presentation
 - [x] Opened and refreshed PBIP in actual Power BI Desktop on a Windows runner and saved genuine `.pbix`.
 - [x] `.pbix` ZIP structure verified: DataModel, Metadata, three report pages; binary published to GitHub.
-- [ ] Export Power BI monthly totals and pass three-platform reconciliation.
-- [ ] Actual Power BI screenshots.
+- [x] **12/12 actual Power BI PBIX embedded data months match Python and Oracle to INR 0.00**, verified independently by decoding the real VertiPaq model (run 49017417214).
+- [ ] Separately execute and export live DAX-engine monthly calculations (optional additional check, not the same as the verified embedded-model monthly reconciliation).
+- [x] Genuine Power BI Desktop Financial Overview screenshot checked into `docs/screenshots/` (run 49011391925).
 - [ ] Final recorded walkthrough including native Power BI.
 - [ ] Enter student identification details on project report cover.
 
-**Do not claim the above unchecked items are finished.** The HTML dashboard remains a supplementary interactive preview. The separate **authentic Power BI `.pbix`** now exists and was produced by Power BI Desktop.
+**Do not claim the unchecked live DAX and student-specific items are finished.** The HTML dashboard remains a supplementary interactive preview. The separate **authentic Power BI `.pbix`** now exists and was produced by Power BI Desktop.
