@@ -7,6 +7,10 @@ on:
       - 'scripts/windows_powerbi_export.py'
       - 'scripts/capture_native_powerbi_pages.py'
       - 'powerbi/PBIP/**'
+concurrency:
+  group: native-powerbi-desktop-export
+  cancel-in-progress: true
+
 jobs:
   export:
     runs-on: windows-2022

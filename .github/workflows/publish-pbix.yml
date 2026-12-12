@@ -15,7 +15,27 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Check source version before publishing
+        id: freshness
+        shell: bash
+        env:
+          RUN_HEAD: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          if [ -z "$RUN_HEAD" ]; then
+            echo "Automatic publication requires a verified source workflow_run head SHA"
+            exit 1
+          fi
+          git fetch --no-tags --depth=1 origin "$RUN_HEAD"
+          if git diff --quiet "$RUN_HEAD" HEAD -- powerbi/PBIP; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+            echo "PBIP source matches the completed Desktop build."
+          else
+            echo "current=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping obsolete Power BI binary: native PBIP files have changed since build $RUN_HEAD."
+          fi
       - name: Locate verified Windows artifact
+        if: steps.freshness.outputs.current == 'true'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
@@ -29,6 +49,7 @@ jobs:
           gh run download "$RUN_ID" --repo "${{ github.repository }}" --name native-pbix-export-attempt --dir /tmp/pbix_export
           test -s /tmp/pbix_export/powerbi/Personal_Expense_Tracker.pbix
       - name: Validate and copy genuine Power BI file
+        if: steps.freshness.outputs.current == 'true'
         shell: bash
         run: |
           python - <<'PY'
@@ -49,6 +70,7 @@ jobs:
           print('Verified and copied genuine PBIX',dest.stat().st_size,'bytes')
           PY
       - name: Commit the actual validated binary to main
+        if: steps.freshness.outputs.current == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
