@@ -1,0 +1,29 @@
+Power BI executable C:\Program Files\Microsoft Power BI Desktop\bin\PBIDesktop.exe
+Launched PID 6516
+Tree controls 1231
+Tree controls 1296
+Clicked refresh first warning strip
+Clicked remaining incomplete-data refresh strip
+Tree controls 1325
+Trying click 'Connect' Button
+Anonymous public-web source permission granted through Power BI dialog
+Tree controls 1386
+Tree controls 1386
+Tree controls 1470
+Trying click 'Save as' TabItem
+Tree controls 1431
+Trying click 'Browse this device' Button
+Tree controls 1524
+Found native Save As dialog Save As
+Selected PBIX file type using UIA Power BI file (*.pbix)
+Tree controls 1518
+Edit field File name: 1001
+Set save path D:\a\Finance-Tracker-Project\Finance-Tracker-Project\powerbi\Personal_Expense_Tracker.pbix
+Tree controls 1518
+Pressed Save
+Tree controls 1386
+PBIX candidates in repo after Save As [('D:\\a\\Finance-Tracker-Project\\Finance-Tracker-Project\\powerbi\\PBIP\\Personal_Expense_Tracker.pbix', 105812)]
+Copied native Power BI output to expected path D:\a\Finance-Tracker-Project\Finance-Tracker-Project\powerbi\PBIP\Personal_Expense_Tracker.pbix -> D:\a\Finance-Tracker-Project\Finance-Tracker-Project\powerbi\Personal_Expense_Tracker.pbix
+PBIX created 105812 zip? True
+PBIX archive entries ['Version', '[Content_Types].xml', 'DiagramLayout', 'Settings', 'Metadata', 'Report/StaticResources/SharedResources/BaseThemes/Fluent2-CY26SU10.json', 'Report/definition/version.json', 'Report/definition/report.json', 'Report/definition/pages/pages.json', 'Report/definition/pages/0cdcc946db3c490e94cf/page.json', 'Report/definition/pages/0cdcc946db3c490e94cf/visuals/financial000000000001/visual.json', 'Report/definition/pages/0cdcc946db3c490e94cf/visuals/financial000000000002/visual.json', 'Report/definition/pages/0cdcc946db3c490e94cf/visuals/financial000000000003/visual.json', 'Report/definition/pages/0cdcc946db3c490e94cf/visuals/financial000000000004/visual.json', 'Report/definition/pages/0cdcc946db3c490e94cf/visuals/financial000000000005/visual.json', 'Report/definition/pages/0cdcc946db3c490e94cf/visuals/financial000000000006/visual.json', 'Report/definition/pages/expenseanalysis/page.json', 'Report/definition/pages/expenseanalysis/visuals/financial000000000007/visual.json', 'Report/definition/pages/expenseanalysis/visuals/financial000000000008/visual.json', 'Report/definition/pages/expenseanalysis/visuals/financial000000000009/visual.json', 'Report/definition/pages/expenseanalysis/visuals/financial000000000010/visual.json', 'Report/definition/pages/expenseanalysis/visuals/financial000000000011/visual.json', 'Report/definition/pages/expenseanalysis/visuals/financial000000000012/visual.json', 'Report/definition/pages/expenseanalysis/visuals/financial000000000013/visual.json', 'Report/definition/pages/expenseanalysis/visuals/financial000000000014/visual.json']
+FINAL_PBIX True size 105812
