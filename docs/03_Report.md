@@ -38,7 +38,7 @@ The analysis answers: How does net spending change by month? Which expense categ
 | Verification | pytest, CSV reconciliation | Data-quality assertions and monthly comparisons |
 | Version control | GitHub, GitHub Actions | Source history and CI configuration |
 
-The Oracle and Power BI modules are integration targets rather than proof of actual execution in this development environment.
+Oracle Database Free integration was executed on an ephemeral GitHub Actions database and the native Power BI `.pbix` was rendered and queried on a Windows Power BI Desktop runner. Historical run evidence and its limitations are recorded separately under `reports/`.
 
 ## 5. Dataset design
 
@@ -100,15 +100,15 @@ All values are drawn from synthetic cleaned data. `reports/kpis.json` is the mac
 
 The source has 1,002 rows; one exact duplicate is removed and one invalid negative-amount transaction is quarantined, leaving 1,000 valid transactions. Categories missing from source input are inferred where possible. This approach preserves an explicit audit trail rather than silently deleting unusable rows.
 
-Output: `reports/data_quality_log.csv`, `reports/data_quality_report.md`, and `data/rejected/rejected_records.csv`.
+Output: `reports/data_quality_log.csv`, `reports/data_quality_report.md`, `reports/category_corrections.csv`, `data/rejected/duplicate_records.csv`, and `data/rejected/rejected_records.csv`. All 77 category inferences and both quarantined records have row-level evidence.
 
 ## 9. Visual analysis and dashboard design
 
 The Python charts are generated in `reports/charts/`: monthly net trend, gross category pie, monthly budget versus actual, and payment-method net distribution. A dark-navy Power BI report is specified in `powerbi/Dashboard_Setup.md`:
 
 1. **Financial Overview**: gross/net/budget/remaining/utilisation KPI cards; monthly line, gross category pie, budget-versus-actual columns and slicers.
-2. **Expense Analysis**: category and payment breakdown, top-five merchants, refunds, transaction detail, drill-down and drill-through.
-3. **Budget Monitoring**: budget matrix, net, remaining, utilisation, threshold conditional formatting and filters.
+2. **Expense Analysis**: category and payment breakdown, top merchants, refund totals, detailed transaction table, and category/month slicers.
+3. **Budget Monitoring**: budget matrix with month → category hierarchical expand/drill-down, net, remaining, utilisation, status and category/month slicers. A separate Power BI drill-through target page is an optional enhancement, not an existing native-report feature.
 
 Only import category/payment dimensions with the correct relationship direction to avoid ambiguous fact-to-fact filtering. DAX formulas are listed in `powerbi/DAX_Measures.md`.
 

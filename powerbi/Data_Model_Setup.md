@@ -13,4 +13,4 @@ The editable model is already authored as TMDL in `PBIP/Personal_Expense_Tracker
 7. Add DAX measures from `DAX_Measures.md` and confirm yearly totals equal `reports/kpis.json` before designing pages.
 8. Export a table of month_start/net totals from Power BI to `reports/powerbi_monthly.csv` (headers `month_start,net`) for reconciliation.
 
-Power BI Desktop cannot be executed from this environment. This document gives a reproducible manual build, not a delivered PBIX file.
+The repository now includes a real native Power BI Desktop-exported `powerbi/Personal_Expense_Tracker.pbix` and the six-table editable PBIP source. Manual creation is optional; consult `reports/Live_DAX_Three_Platform_Verification.md` for separate live DAX reconciliation evidence.

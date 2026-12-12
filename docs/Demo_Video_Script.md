@@ -1,5 +1,5 @@
 # Five-minute demo plan
-0:00–0:40 introduce problem and synthetic dataset. 0:40–1:30 run cleaning and show quality log. 1:30–2:30 show Oracle schema, queries and execute budget_check(1,2026) with server output enabled. 2:30–4:00 demonstrate actual Power BI visuals, slicers and drill-through. 4:00–4:40 show reconciliation and calculated insights. 4:40–5:00 show GitHub and limitations. Record with OBS or Windows screen recorder; do not expose credentials.
+0:00–0:40 introduce problem and synthetic dataset. 0:40–1:30 run cleaning and show quality log. 1:30–2:30 show Oracle schema, queries and execute budget_check(1,2026) with server output enabled. 2:30–4:00 demonstrate actual Power BI visuals, slicers and month-to-category hierarchy/drill-down in the budget matrix. 4:00–4:40 show reconciliation and calculated insights. 4:40–5:00 show GitHub and limitations. Record with OBS or Windows screen recorder; do not expose credentials.
 
 
 ## Actual native Power BI Desktop evidence

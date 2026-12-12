@@ -1,6 +1,6 @@
 # Native PBIP available
 
-Before manually building the dashboard, try the already authored **three-page editable Power BI PBIP** in `PBIP/Personal_Expense_Tracker.pbip`. Open it in Power BI Desktop (or use `open_powerbi.bat` from the repository root), refresh the data, check the visuals and save to `.pbix`. Read `OPEN_NATIVE_PROJECT.md`. Source validation passed but Desktop rendering remains unverified.
+Before manually building the dashboard, try the already authored **three-page editable Power BI PBIP** in `PBIP/Personal_Expense_Tracker.pbip`. Open it in Power BI Desktop (or use `open_powerbi.bat` from the repository root), refresh the data, check the visuals and save to `.pbix`. Read `OPEN_NATIVE_PROJECT.md`. Source validation and actual Power BI Desktop rendering have already passed in recorded GitHub Actions runs. A saved native `.pbix` is committed at `powerbi/Personal_Expense_Tracker.pbix`; the steps below are optional for recreating or editing the report.
 
 # Power BI setup (manual)
 1. Home > Get data > Text/CSV; import the five cleaned fact/dimension CSVs. Rename to FACT_EXPENSES, FACT_MONTHLY_BUDGETS, DIM_DATE, DIM_CATEGORY, DIM_PAYMENT_METHOD. Alternatively use Oracle database connector and select the same tables.
