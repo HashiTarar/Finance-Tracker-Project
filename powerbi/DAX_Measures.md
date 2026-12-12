@@ -10,7 +10,7 @@ Budget Utilisation % = DIVIDE([Net Expenses],[Total Budget])
 Budget Variance = [Net Expenses]-[Total Budget]
 Transaction Count = COUNTROWS(FACT_EXPENSES)
 Average Monthly Spending = AVERAGEX(VALUES(DIM_DATE[month_start]),[Net Expenses])
-Previous Month Spending = VAR CurrentMonth = SELECTEDVALUE(DIM_MONTH[month_start]) RETURN IF(ISBLANK(CurrentMonth), BLANK(), CALCULATE([Net Expenses], FILTER(ALL(DIM_MONTH), DIM_MONTH[month_start] = EDATE(CurrentMonth,-1))))
+Previous Month Spending = VAR CurrentMonth = SELECTEDVALUE(DIM_MONTH[month_start]) VAR PriorMonth = EDATE(CurrentMonth,-1) VAR HasPrior = CONTAINS(ALL(DIM_MONTH), DIM_MONTH[month_start], PriorMonth) RETURN IF(ISBLANK(CurrentMonth) || NOT(HasPrior), BLANK(), CALCULATE([Net Expenses], FILTER(ALL(DIM_MONTH), DIM_MONTH[month_start] = PriorMonth)))
 MoM Growth % = DIVIDE([Net Expenses]-[Previous Month Spending],[Previous Month Spending])
 Uncategorised Transactions = CALCULATE([Transaction Count],KEEPFILTERS(DIM_CATEGORY[category]="Uncategorised"))
 Highest Spending Category = CONCATENATEX(TOPN(1,VALUES(DIM_CATEGORY[category]),[Gross Expenses],DESC,DIM_CATEGORY[category],ASC),DIM_CATEGORY[category],", ")
