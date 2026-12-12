@@ -1,0 +1,33 @@
+name: Scaffold Power BI project source
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/powerbi-project.yml'
+
+jobs:
+  scaffold:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install official Microsoft Power BI report CLI
+        run: npm install -g @microsoft/powerbi-report-authoring-cli@latest
+      - name: Scaffold PBIP shell with official schemas
+        run: |
+          powerbi-report-author --version
+          powerbi-report-author scaffold powerbi/PBIP --name Personal_Expense_Tracker --model-path ../Personal_Expense_Tracker.SemanticModel --page-name "Financial Overview" --force --offline
+      - name: Validate PBIP report source
+        run: powerbi-report-author validate powerbi/PBIP/Personal_Expense_Tracker.pbip --format text
+      - name: Upload scaffolded project
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: powerbi-pbip-scaffold
+          path: powerbi/PBIP/
+          include-hidden-files: true
+          if-no-files-found: warn
