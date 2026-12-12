@@ -1,0 +1,14 @@
+// Power BI Desktop → DAX Query View → paste and run.
+// Export a table with headers month_start,net.
+// Expect exactly 12 rows with ISO month-start text.
+
+EVALUATE
+SELECTCOLUMNS(
+    SUMMARIZECOLUMNS(
+        DIM_MONTH[month_start],
+        "NetAmount", [Net Expenses]
+    ),
+    "month_start", FORMAT(DIM_MONTH[month_start], "yyyy-MM-dd"),
+    "net", [NetAmount]
+)
+ORDER BY [month_start]
