@@ -67,6 +67,33 @@ def main():
                 python_total,
             )
 
+            # Independently verify EVERY month, not just annual totals.
+            cur.execute("SELECT TO_CHAR(month_start, 'YYYY-MM-DD'), net "
+                        "FROM monthly_spending ORDER BY month_start")
+            oracle_months = {
+                month: Decimal(str(value)).quantize(Decimal("0.01"))
+                for month, value in cur.fetchall()
+            }
+            python_months = {
+                month: Decimal(str(round(float(value), 2))).quantize(Decimal("0.01"))
+                for month, value in df.groupby("month_start")["net_amount"].sum().items()
+            }
+            assert len(oracle_months) == len(python_months) == 12
+            assert set(oracle_months) == set(python_months)
+            for month, expected in python_months.items():
+                assert abs(oracle_months[month] - expected) <= Decimal("0.01"), (
+                    month, oracle_months[month], expected
+                )
+
+            cur.execute("SELECT COUNT(*) FROM budget_actual")
+            assert cur.fetchone()[0] == 132
+            cur.execute(
+                "SELECT budget_status FROM budget_actual "
+                "WHERE month_start = DATE '2026-01-01' "
+                "AND category = 'Uncategorised'"
+            )
+            assert cur.fetchone()[0] == "Over Budget"
+
             cur.callproc("dbms_output.enable")
             cur.callproc("budget_check", [1, 2026])
             lines = []
@@ -80,6 +107,25 @@ def main():
 
             assert len(lines) >= 10, lines
             assert any("Over Budget" in line for line in lines), lines
+            assert any(line.startswith("Uncategorised: Over Budget") for line in lines), lines
+
+            # Exercise the stored procedure for the other eleven months and
+            # confirm all categories receive a status, including zero-budget ones.
+            for checked_month in range(2, 13):
+                cur.callproc("budget_check", [checked_month, 2026])
+                output = []
+                while True:
+                    cur.callproc("dbms_output.get_line", [line_var, status_var])
+                    if status_var.getvalue():
+                        break
+                    output.append(line_var.getvalue())
+                assert len(output) == 11, (checked_month, output)
+                assert any(text.startswith("Uncategorised:") for text in output)
+                assert all(any(s in text for s in [
+                    "Over Budget", "Approaching Limit",
+                    "Within Budget", "No Budget Assigned"
+                ]) for text in output)
+
 
             cur.execute("""
                 SELECT COUNT(*) FROM fact_expenses
@@ -96,7 +142,8 @@ def main():
                 f"1000 expenses, 132 budgets, Oracle net INR {oracle_total}\n"
                 f"Python net INR {python_total}\n"
                 f"January transaction count: {january_rows}\n"
-                "PL/SQL budget_check(1,2026) executed and printed over-budget statuses.\n"
+                "PL/SQL budget_check checked all twelve months, including over-budget zero allocation.\n"
+                "Monthly Oracle versus Python: 12/12 PASS within INR 0.01.\n"
                 + "\n".join(lines)
                 + "\n",
                 encoding="utf-8",
