@@ -113,7 +113,7 @@ def test_every_inferred_category_has_row_level_audit():
     assert result.tolist()==corrected.inferred_category.tolist()
     original=source.drop_duplicates('transaction_id').set_index('transaction_id')
     assert (original.loc[corrected.transaction_id,'category'].fillna('').tolist()
-            ==corrected.original_category.fillna('').tolist())
+            ==corrected.original_category.astype('string').fillna('').tolist())
 
 
 def test_budget_month_starts_and_cleaned_expense_months():
