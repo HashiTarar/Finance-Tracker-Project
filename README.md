@@ -105,7 +105,9 @@ Use `powerbi/Data_Model_Setup.md`, `powerbi/Dashboard_Setup.md`, `powerbi/DAX_Me
 
 [Financial Overview screenshot](docs/screenshots/PowerBI_Desktop_Financial_Overview.png) · [Expense Analysis screenshot](docs/screenshots/PowerBI_Desktop_Expense_Analysis.png) · [Budget Monitoring screenshot](docs/screenshots/PowerBI_Desktop_Budget_Monitoring.png) · [Authentic Power BI Desktop three-page screen recording](docs/demo/PowerBI_Desktop_Three_Page_Demo.mp4). [Successful Windows desktop capture run](https://github.com/HashiTarar/Finance-Tracker-Project/actions/runs/49017231522).
 
-The repository's verified screen recording is an **18-second Power BI Desktop tour**, not the full narrated college demonstration. A 4–6 minute narrated project walkthrough should be recorded or included separately before submission. The GitHub Actions `finance-tracker-submission` archive is assembled from this repository and does not contain an additional 5-minute narration.
+The repository includes two distinct videos: an **18-second authentic Power BI Desktop screen recording**, and a newly generated **5-minute-39-second computer-narrated project presentation** with original explanatory slides and genuine native Power BI screenshots. The latter is not a continuous live software recording. Both, together with the transcript, are now included in the GitHub Actions `finance-tracker-submission` archive. A live walkthrough of Python and Oracle is still valuable if the instructor explicitly requires screen-recorded software execution.
+
+[Narrated video](docs/demo/Finance_Tracker_Narrated_Project_Demonstration.mp4) · [Presentation transcript](docs/demo/Finance_Tracker_Narrated_Demonstration_Transcript.md).
 
 No real financial data, credentials or access tokens are included.
 ### Reconciliation freshness and strict checks

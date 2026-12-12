@@ -38,6 +38,8 @@ with ZipFile(DEST) as archive:
         "Finance-Tracker-Project/powerbi/Personal_Expense_Tracker.pbix",
         "Finance-Tracker-Project/powerbi/PBIP/Personal_Expense_Tracker.pbip",
         "Finance-Tracker-Project/open_powerbi.bat",
+        "Finance-Tracker-Project/docs/demo/Finance_Tracker_Narrated_Project_Demonstration.mp4",
+        "Finance-Tracker-Project/docs/demo/Finance_Tracker_Narrated_Demonstration_Transcript.md",
     ):
         assert required in names, f"Missing required file: {required}"
 print(f"Packaged {count} files → {DEST} ({DEST.stat().st_size:,} bytes)")
