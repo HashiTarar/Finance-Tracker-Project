@@ -52,14 +52,19 @@ try:
   pg.click(994,77);time.sleep(1);pg.click(376,527);time.sleep(1)
   snap("02_distractions_dismissed")
   # Trigger Power BI Desktop's refresh button on top warning strip.
-  pg.click(579,177);log("Clicked refresh first warning strip");time.sleep(35)\n  pg.click(579,177);log("Clicked remaining incomplete-data refresh strip");time.sleep(45)
+  pg.click(579,177);log("Clicked refresh first warning strip");time.sleep(35)
+  pg.click(579,177);log("Clicked remaining incomplete-data refresh strip");time.sleep(45)
   snap("03_after_refresh")
   # Native Save as is under File backstage.
   pg.click(35,50);time.sleep(4)
   snap("04_file_backstage")
   clicked=find_and_click([r"^Save as$",r"Save As"],role=("Button","MenuItem","Text","ListItem","Hyperlink","TabItem"))
   if not clicked:
-    log("Save As not identified via UIA; clicking visible backstage menu at 80,234")\n    pg.click(80,234);time.sleep(1)\n    log("Fallback attempted")\n    # A keyboard accelerator can leave backstage unexpectedly; prefer coordinates.\n    #
+    log("Save As not identified via UIA; clicking visible backstage menu at 80,234")
+    pg.click(80,234);time.sleep(1)
+    log("Fallback attempted")
+    # A keyboard accelerator can leave backstage unexpectedly; prefer coordinates.
+    #
     # pg.press("esc")
     # pg.hotkey("alt","f")
     time.sleep(1)
