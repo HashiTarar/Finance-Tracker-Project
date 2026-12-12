@@ -24,7 +24,8 @@
 - [x] Independent actual live Power BI Desktop DAX KPI and 12-month query executed via ADOMD.NET on the loaded native PBIX (run 49016833916).
 - [x] Python vs Oracle vs actual Power BI DAX: **12/12 months PASS, maximum variance INR 0.00**.
 - [x] Genuine Power BI Desktop Financial Overview screenshot checked into `docs/screenshots/` (run 49011391925).
-- [ ] Final recorded walkthrough including native Power BI.
+- [x] Actual **three-page native Power BI Desktop** direct screen recording (`docs/demo/PowerBI_Desktop_Three_Page_Demo.mp4`, original run 49017231522).
+- [x] Separate **5-minute-29-second narrated** complete-project presentation with authentic Desktop screenshots, provided in the final submission ZIP.
 - [ ] Enter student identification details on project report cover.
 
 **Live DAX and three-way reconciliation are fully verified.** Remaining student-specific tasks (if any) are listed separately and should not be represented as automatic machine tests. The HTML dashboard remains a supplementary interactive preview. The separate **authentic Power BI `.pbix`** now exists and was produced by Power BI Desktop.

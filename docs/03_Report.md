@@ -3,8 +3,8 @@
 **Project No.:** 9  
 **Institution:** ABES Engineering College  
 **Programme:** B.Tech — Computer Science and Engineering  
-**Student:** [Enter name], **Roll No.:** [Enter roll number]  
-**Academic year:** [Enter academic year]  
+**Student:** Hashi Tarar  
+**Academic session:** 2026–2027  
 **Domain:** Banking and Finance  
 **Reporting period:** January–December 2026  
 **Data:** Deterministic, synthetic; INR  
