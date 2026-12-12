@@ -1,0 +1,2 @@
+transaction_id,transaction_date,description,category,amount,payment_method,transaction_type,merchant
+1001,2026-06-01,Invalid,Food,-50,Cash,Expense,Unknown
