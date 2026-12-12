@@ -35,6 +35,20 @@ python src/05_reconcile_totals.py
 
 The generator uses a fixed seed. It creates duplicate and invalid rows intentionally; the cleaning stage quarantines or removes them, then produces exactly 1,000 valid transactions. `reports/reconciliation_report.csv` records observed source-to-clean adjustments, and marks missing Oracle/Power BI totals **NOT RUN**.
 
+## Run the interactive three-page dashboard
+
+A working **standalone browser dashboard** is included alongside the Power BI project instructions. On Windows, double-click `start_dashboard.bat` after cloning the repository. Alternatively run:
+
+```powershell
+python -m http.server 8000
+```
+
+Then open `http://localhost:8000/dashboard/index.html`. It has live month/category/payment filters, Financial Overview, Expense Analysis (transaction drill-down) and Budget Monitoring pages. This browser application is **not** a native Power BI `.pbix` file. [Dashboard instructions](dashboard/README.md).
+
+## GitHub validation and submission bundle
+
+GitHub Actions runs the Python pipeline, unit tests and a browser-dashboard JavaScript/data smoke check, and publishes a clean ZIP as the `finance-tracker-submission` workflow artifact. A separate Oracle integration workflow attempts a real Oracle Free container execution; inspect its status before claiming the PL/SQL portion has passed. The native PBIX remains a Power BI Desktop task.
+
 ## Preview of project charts
 
 ![Monthly net spending](reports/charts/monthly_net.svg)
