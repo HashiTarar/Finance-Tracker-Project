@@ -1,0 +1,5 @@
+test,environment,status
+Python unit tests,local execution on earlier baseline,2 passed
+Oracle database integration,unavailable,NOT RUN
+Power BI report integration,unavailable,NOT RUN
+Cross-platform reconciliation,unavailable,NOT RUN
