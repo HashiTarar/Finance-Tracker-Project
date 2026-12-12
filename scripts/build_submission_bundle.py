@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / "dist" / "Finance_Tracker_Submission.zip"
 EXCLUDED_DIRS = {".git", ".venv", "venv", "__pycache__", ".pytest_cache", ".ipynb_checkpoints", "dist"}
 EXCLUDED_FILES = {".env", ".DS_Store"}
-INCLUDED_DIRS = {"data", "src", "sql", "notebooks", "powerbi", "docs", "reports", "tests", "dashboard", "scripts", ".github"}
+INCLUDED_DIRS = {"data", "src", "sql", "notebooks", "powerbi", "docs", "reports", "tests", "dashboard", "scripts", "tools", ".github"}
 INCLUDED_ROOT = {"README.md", "requirements.txt", ".env.example", ".gitignore", "start_dashboard.bat"}
 DEST.parent.mkdir(parents=True, exist_ok=True)
 count = 0
