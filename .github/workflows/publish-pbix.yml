@@ -4,6 +4,11 @@ on:
     workflows: ["Native Power BI Desktop Save As PBIX"]
     types: [completed]
   workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: 'Successful native Power BI Desktop export workflow run ID'
+        required: true
+        type: string
 jobs:
   publish:
     if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
@@ -20,12 +25,15 @@ jobs:
         shell: bash
         env:
           RUN_HEAD: ${{ github.event.workflow_run.head_sha }}
+          RUN_ID: ${{ github.event.workflow_run.id || inputs.source_run_id }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           if [ -z "$RUN_HEAD" ]; then
-            echo "Automatic publication requires a verified source workflow_run head SHA"
-            exit 1
+            if [ -z "$RUN_ID" ]; then echo "A source run ID is required"; exit 1; fi
+            RUN_HEAD="$(gh run view "$RUN_ID" --repo "${{ github.repository }}" --json headSha --jq .headSha)"
           fi
+          echo "source_head=$RUN_HEAD" >> "$GITHUB_OUTPUT"
           git fetch --no-tags --depth=1 origin "$RUN_HEAD"
           if git diff --quiet "$RUN_HEAD" HEAD -- powerbi/PBIP; then
             echo "current=true" >> "$GITHUB_OUTPUT"
@@ -39,7 +47,7 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          RUN_ID: ${{ github.event.workflow_run.id }}
+          RUN_ID: ${{ github.event.workflow_run.id || inputs.source_run_id }}
         run: |
           mkdir -p /tmp/pbix_export
           if [ -z "$RUN_ID" ]; then
@@ -75,6 +83,15 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add powerbi/Personal_Expense_Tracker.pbix
+          if git diff --cached --quiet; then
+            echo "The repository already has the exact validated native PBIX."
+            exit 0
+          fi
           git commit -m "Publish actual validated Power BI Desktop PBIX report"
           git pull --rebase origin main
+          git fetch --no-tags --depth=1 origin "${{ steps.freshness.outputs.source_head }}"
+          if ! git diff --quiet "${{ steps.freshness.outputs.source_head }}" HEAD -- powerbi/PBIP; then
+            echo "PBIP was updated during publishing; refusing to publish an older PBIX."
+            exit 1
+          fi
           git push origin HEAD:main
