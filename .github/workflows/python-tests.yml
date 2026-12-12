@@ -20,3 +20,5 @@ jobs:
         run: python src/05_reconcile_totals.py
       - name: Execute pytest
         run: python -m pytest -q
+      - name: Verify standalone dashboard syntax and totals
+        run: node scripts/smoke_dashboard.cjs
