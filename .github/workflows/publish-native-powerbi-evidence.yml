@@ -1,0 +1,65 @@
+name: Publish verified Power BI pages and real demo
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/publish-native-powerbi-evidence.yml'
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  publish-evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download successful Windows Power BI Desktop evidence
+        uses: actions/download-artifact@v4
+        with:
+          name: native-pbix-export-attempt
+          run-id: 49017231522
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: extracted-evidence
+      - name: Copy only authentic three-page screenshots and video
+        run: |
+          set -euo pipefail
+          src=extracted-evidence/reports/powerbi_desktop_ci
+          mkdir -p docs/screenshots
+          for page in Financial_Overview Expense_Analysis Budget_Monitoring; do
+            test -s "$src/native_${page}.png"
+            cp "$src/native_${page}.png" "docs/screenshots/native_${page}.png"
+          done
+          test -s "$src/native_powerbi_three_page_demo.mp4"
+          cp "$src/native_powerbi_three_page_demo.mp4" docs/screenshots/native_powerbi_three_page_demo.mp4
+          cat > docs/screenshots/NATIVE_POWERBI_EVIDENCE.md <<'EOF'
+          # Actual Power BI Desktop screenshots and demonstration
+
+          These three page screenshots and short screen recording were captured by **actual Power BI Desktop** on a Windows GitHub Actions runner, not by the HTML alternative dashboard. The downloaded source comes from this successfully completed [Windows report-run workflow](https://github.com/HashiTarar/Finance-Tracker-Project/actions/runs/49017231522).
+
+          - [Financial Overview](native_Financial_Overview.png)
+          - [Expense Analysis](native_Expense_Analysis.png)
+          - [Budget Monitoring](native_Budget_Monitoring.png)
+          - [Desktop demonstration video](native_powerbi_three_page_demo.mp4)
+
+          The independent **live Power BI Desktop DAX** run also passed all 12 monthly comparisons against Python and Oracle: [successful verification](https://github.com/HashiTarar/Finance-Tracker-Project/actions/runs/49016833916).
+
+          Note: Video is an automated brief tour of the three page tabs, not a narrated student presentation.
+          EOF
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          for f in Path('docs/screenshots').glob('native_*.png'):
+              with Image.open(f) as im:
+                  assert im.width >= 900 and im.height >= 600, f
+                  print(f, im.size)
+          assert Path('docs/screenshots/native_powerbi_three_page_demo.mp4').stat().st_size > 30000
+          PY
+      - name: Commit native Power BI evidence
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/screenshots/native_*.png docs/screenshots/native_powerbi_three_page_demo.mp4 docs/screenshots/NATIVE_POWERBI_EVIDENCE.md
+          git diff --cached --quiet || git commit -m 'Publish authentic three-page Power BI Desktop screenshots and video'
+          git push origin HEAD:main
