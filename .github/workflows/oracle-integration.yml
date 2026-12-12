@@ -1,0 +1,56 @@
+name: Oracle integration verification
+
+on:
+  push:
+    paths:
+      - 'sql/**'
+      - 'src/**'
+      - 'scripts/oracle_ci_verify.py'
+      - '.github/workflows/oracle-integration.yml'
+  workflow_dispatch:
+
+jobs:
+  oracle-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install project dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Generate synthetic financial records
+        run: |
+          python src/01_generate_data.py
+          python src/02_clean_data.py
+      - name: Create masked, ephemeral Oracle schema password
+        shell: bash
+        run: |
+          CI_PASSWORD="$(openssl rand -hex 18)"
+          echo "::add-mask::$CI_PASSWORD"
+          echo "ORACLE_CI_PASSWORD=$CI_PASSWORD" >> "$GITHUB_ENV"
+      - name: Start isolated Oracle Database Free
+        uses: gvenzl/setup-oracle-free@v1
+        with:
+          tag: 23-slim-faststart
+          container-runtime: docker
+          app-user: expense_ci
+          app-user-password: ${{ env.ORACLE_CI_PASSWORD }}
+      - name: Execute schema, loader, SQL and PL/SQL tests
+        env:
+          ORACLE_USER: expense_ci
+          ORACLE_PASSWORD: ${{ env.ORACLE_CI_PASSWORD }}
+          ORACLE_DSN: localhost:1521/FREEPDB1
+        run: |
+          python scripts/oracle_ci_verify.py
+          python src/05_reconcile_totals.py
+      - name: Archive verified Oracle outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: oracle-integration-results
+          path: |
+            reports/sql_results/
+            reports/reconciliation_report.csv
+          if-no-files-found: warn
