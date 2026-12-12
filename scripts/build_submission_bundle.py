@@ -1,0 +1,40 @@
+"""Create a clean, reproducible submission archive of the repository.
+
+Does not silently include credentials, virtual environments, local cache files,
+or simulated Oracle/Power BI evidence.
+"""
+from pathlib import Path
+from zipfile import ZipFile, ZIP_DEFLATED
+
+ROOT = Path(__file__).resolve().parents[1]
+DEST = ROOT / "dist" / "Finance_Tracker_Submission.zip"
+EXCLUDED_DIRS = {".git", ".venv", "venv", "__pycache__", ".pytest_cache", ".ipynb_checkpoints", "dist"}
+EXCLUDED_FILES = {".env", ".DS_Store"}
+INCLUDED_DIRS = {"data", "src", "sql", "notebooks", "powerbi", "docs", "reports", "tests", "dashboard", "scripts", ".github"}
+INCLUDED_ROOT = {"README.md", "requirements.txt", ".env.example", ".gitignore", "start_dashboard.bat"}
+DEST.parent.mkdir(parents=True, exist_ok=True)
+count = 0
+with ZipFile(DEST, "w", ZIP_DEFLATED, compresslevel=7) as archive:
+    for path in sorted(ROOT.rglob("*")):
+        if not path.is_file():
+            continue
+        rel = path.relative_to(ROOT)
+        if any(part in EXCLUDED_DIRS for part in rel.parts):
+            continue
+        if path.name in EXCLUDED_FILES or path.suffix == ".pyc":
+            continue
+        if rel.parts[0] not in INCLUDED_DIRS and str(rel) not in INCLUDED_ROOT:
+            continue
+        archive.write(path, arcname=Path("Finance-Tracker-Project") / rel)
+        count += 1
+with ZipFile(DEST) as archive:
+    names = archive.namelist()
+    for required in (
+        "Finance-Tracker-Project/dashboard/index.html",
+        "Finance-Tracker-Project/data/clean/expenses_clean.csv",
+        "Finance-Tracker-Project/src/01_generate_data.py",
+        "Finance-Tracker-Project/docs/03_Report.md",
+        "Finance-Tracker-Project/sql/budget_check.sql",
+    ):
+        assert required in names, f"Missing required file: {required}"
+print(f"Packaged {count} files → {DEST} ({DEST.stat().st_size:,} bytes)")
