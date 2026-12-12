@@ -41,9 +41,36 @@ async function run() {
     await delay(5000);
     await page.selectOption('#month', '2026-05');
     await delay(1000);
+    // Assert the actual browser changed the transaction rows to the selected month.
+    const filteredRows = await page.locator('#transactions tr').allTextContents();
+    if (!filteredRows.length || filteredRows.some(row => !row.startsWith('2026-05'))) {
+      throw new Error('Month slicer failed to restrict transaction drill-down');
+    }
     await page.screenshot({ path: path.join(out, 'expense_analysis_filtered.png'), fullPage: true });
     await delay(5000);
 
+    // Budgets apply to all payment methods; cross-grain comparisons must not
+    // falsely claim the full budget is comparable with payment-filtered spend.
+    await page.selectOption('#payment', 'UPI');
+    await page.click('button[data-page="overview"]');
+    const overviewRemaining = await page.locator('#kpis .stat .value').last().textContent();
+    if (overviewRemaining.trim() !== 'N/A' ||
+        !(await page.locator('#comparison').textContent()).includes('unavailable')) {
+      throw new Error('Overview incorrectly compares payment-filtered expenses to full budgets');
+    }
+
+    await page.click('button[data-page="budgets"]');
+    const budgetBefore = await page.locator('#budgetkpis').textContent();
+    await page.selectOption('#payment', 'Cash');
+    const budgetAfter = await page.locator('#budgetkpis').textContent();
+    if (budgetBefore !== budgetAfter) {
+      throw new Error('Budget monitoring must ignore payment filters');
+    }
+    if ((await page.locator('#budgettable tr').count()) !== 11) {
+      throw new Error('May 2026 budget table must contain all 11 categories');
+    }
+    await page.selectOption('#payment', '');
+    await delay(700);
     await page.click('button[data-page="budgets"]');
     await delay(700);
     await page.screenshot({ path: path.join(out, 'budget_monitoring.png'), fullPage: true });
