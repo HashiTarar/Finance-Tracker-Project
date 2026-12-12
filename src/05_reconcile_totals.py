@@ -50,7 +50,7 @@ def main():
     clean = pd.read_csv(ROOT / "data/clean/expenses_clean.csv")
     raw = pd.read_csv(ROOT / "data/raw/expenses.csv")
     raw["transaction_date"] = pd.to_datetime(raw["transaction_date"], errors="coerce")
-    raw["month_start"] = raw["transaction_date"].dt.to_period("M").dt.strftime("%Y-%m-%d")
+    raw["month_start"] = raw["transaction_date"].dt.to_period("M").dt.to_timestamp().dt.strftime("%Y-%m-%d")
     raw["amount"] = pd.to_numeric(raw["amount"], errors="coerce")
     raw["net"] = raw["amount"].where(raw["transaction_type"].eq("Expense"), -raw["amount"])
 
