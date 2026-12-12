@@ -29,6 +29,9 @@ jobs:
       - name: Run live DAX against Power BI Desktop imported model
         shell: powershell
         run: ./scripts/query_native_pbix.ps1
+      - name: Check live DAX time-intelligence evidence exists
+        run: |
+          python -c "import json; r=json.load(open('reports/powerbi_live_mom.json')); assert len(r)==12; print('Live previous-month DAX query: 12 months returned')"
       - name: Cross-check independently computed monthly totals
         run: |
           python src/05_reconcile_totals.py --strict
@@ -41,6 +44,7 @@ jobs:
           path: |
             reports/powerbi_monthly.csv
             reports/powerbi_live_kpis.json
+            reports/powerbi_live_mom.json
             reports/reconciliation_report.csv
             reports/powerbi_live_query/**
           if-no-files-found: warn

@@ -21,6 +21,21 @@ jobs:
         run: python -m pip install 'pbixray>=0.4' pandas
       - name: Reconcile data actually saved INSIDE native PBIX
         run: python scripts/verify_pbix_embedded_data.py
+      - name: Verify completeness of the extracted twelve-month evidence
+        run: |
+          python - <<'PY'
+          import json, pandas as pd
+          from pathlib import Path
+          root=Path('reports')
+          rows=pd.read_csv(root/'powerbi_embedded_monthly_reconciliation.csv')
+          detail=json.loads((root/'powerbi_embedded_validation.json').read_text())
+          assert len(rows)==12 and rows.month_start.is_unique
+          assert rows.status.eq('PASS').all()
+          assert rows.max_variance.le(0.01).all()
+          assert detail['transactions']==1000 and detail['budgets']==132
+          assert detail['monthly_reconciliation_passed']==12
+          print('Verified all twelve imported PBIX months and source row counts')
+          PY
       - name: Preserve independently verified figures
         if: always()
         uses: actions/upload-artifact@v4

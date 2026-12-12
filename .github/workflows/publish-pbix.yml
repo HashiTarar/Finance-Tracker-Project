@@ -14,7 +14,7 @@ jobs:
     if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     permissions:
-      actions: read
+      actions: write
       contents: write
     steps:
       - uses: actions/checkout@v4
@@ -95,3 +95,15 @@ jobs:
             exit 1
           fi
           git push origin HEAD:main
+      - name: Verify newly published PBIX using independent model and live DAX checks
+        if: steps.freshness.outputs.current == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # GITHUB_TOKEN-triggered pushes do not trigger regular push workflows.
+          # Explicit workflow_dispatch is permitted and verifies the newly
+          # published binary rather than trusting the export success alone.
+          gh workflow run pbix-embedded-validation.yml --ref main
+          gh workflow run powerbi-dax-reconcile.yml --ref main
+          echo "Triggered embedded-model and live-DAX verification for published PBIX."
