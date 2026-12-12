@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/save-pbix-windows.yml'
       - 'scripts/windows_powerbi_export.py'
+      - 'scripts/capture_native_powerbi_pages.py'
 jobs:
   export:
     runs-on: windows-2022
@@ -22,7 +23,7 @@ jobs:
           if (-not $pbi) {throw "PBIDesktop.exe not found"}
           echo "POWERBI_EXE=$pbi" >> $env:GITHUB_ENV
       - name: Install UI automation libraries
-        run: python -m pip install pywinauto pillow pyautogui
+        run: python -m pip install pywinauto pillow pyautogui imageio imageio-ffmpeg numpy
       - name: Refresh Power BI report and Save As PBIX
         run: python scripts/windows_powerbi_export.py
       - name: Verify actual PBIX structure
@@ -32,6 +33,9 @@ jobs:
             throw "Power BI Desktop did not create PBIX. Inspect UI screenshots and action logs."
           }
           python -c "import zipfile; p='powerbi/Personal_Expense_Tracker.pbix'; assert zipfile.is_zipfile(p), 'not a PBIX ZIP'; z=zipfile.ZipFile(p); print(z.namelist()); assert 'Metadata' in z.namelist()"
+      - name: Capture all 3 actual Power BI pages and native screen demonstration
+        if: success()
+        run: python scripts/capture_native_powerbi_pages.py
       - name: Save PBIX and automation evidence
         if: always()
         uses: actions/upload-artifact@v4
