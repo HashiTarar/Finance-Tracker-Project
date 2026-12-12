@@ -54,11 +54,11 @@ table FACT_EXPENSES
 		summarizeBy: none
 		sourceColumn: net_amount
 
-	measure 'Gross Expenses' = CALCULATE(SUM(FACT_EXPENSES[amount]), FACT_EXPENSES[transaction_type] = "Expense")
+	measure 'Gross Expenses' = CALCULATE(SUM(FACT_EXPENSES[amount]), KEEPFILTERS(FACT_EXPENSES[transaction_type] = "Expense"))
 		formatString: ₹#,##0.00
 		displayFolder: KPIs
 
-	measure 'Total Refunds' = CALCULATE(SUM(FACT_EXPENSES[amount]), FACT_EXPENSES[transaction_type] = "Refund")
+	measure 'Total Refunds' = CALCULATE(SUM(FACT_EXPENSES[amount]), KEEPFILTERS(FACT_EXPENSES[transaction_type] = "Refund"))
 		formatString: ₹#,##0.00
 		displayFolder: KPIs
 

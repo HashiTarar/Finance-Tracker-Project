@@ -84,3 +84,28 @@ def test_monthly_export_requires_unique_and_complete_months(tmp_path):
     out.write_text('month_start,net\n2026-01-01,1.00\n2026-02-01,3.00\n')
     result=validate(out,'powerbi',{'2026-01-01','2026-02-01'})
     assert list(result)==[1.0,3.0]
+
+
+def test_every_inferred_category_has_row_level_audit():
+    cleaned=pd.read_csv(ROOT/'data/clean/expenses_clean.csv')
+    source=pd.read_csv(ROOT/'data/raw/expenses.csv')
+    corrected=pd.read_csv(ROOT/'reports/category_corrections.csv')
+    logs=pd.read_csv(ROOT/'reports/data_quality_log.csv').set_index('issue')
+    assert len(corrected)==logs.loc['Category','rows_affected']
+    assert corrected.transaction_id.is_unique
+    assert set(corrected.transaction_id).issubset(set(cleaned.transaction_id))
+    result=cleaned.set_index('transaction_id').loc[corrected.transaction_id,'category']
+    assert result.tolist()==corrected.inferred_category.tolist()
+    original=source.drop_duplicates('transaction_id').set_index('transaction_id')
+    assert (original.loc[corrected.transaction_id,'category'].fillna('').tolist()
+            ==corrected.original_category.fillna('').tolist())
+
+
+def test_budget_month_starts_and_cleaned_expense_months():
+    a=pd.read_csv(ROOT/'data/clean/expenses_clean.csv')
+    b=pd.read_csv(ROOT/'data/clean/monthly_budgets_clean.csv')
+    assert set(pd.to_datetime(b.month_start).dt.strftime('%Y-%m-%d'))==set(
+        pd.date_range('2026-01-01',periods=12,freq='MS').strftime('%Y-%m-%d')
+    )
+    assert (pd.to_datetime(a.transaction_date).dt.to_period('M').dt.strftime('%Y-%m-01')
+            ==a.month_start).all()

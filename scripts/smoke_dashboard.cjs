@@ -23,3 +23,22 @@ assert.equal(Number(gross.toFixed(2)),k.gross_expenses);
 const bud=fs.readFileSync(path.join(root,'data/clean/monthly_budgets_clean.csv'),'utf8').trim().split(/\r?\n/);
 assert.equal(bud.length-1,132);
 console.log('Dashboard JavaScript syntax, data references, 3 pages, KPIs and 132 allocations: PASS');
+
+
+// Execute pure rendering helpers rather than testing syntax alone.
+const script=blocks[0][1].replace(/\bmain\(\);\s*$/, '');
+const ctx=vm.createContext({Intl, console});
+vm.runInContext(script,ctx);
+assert.equal(vm.runInContext('budgetStatus(1,0)[0]',ctx),'Over Budget');
+assert.equal(vm.runInContext('budgetStatus(90,100)[0]',ctx),'Approaching Limit');
+assert.equal(vm.runInContext('budgetStatus(101,100)[0]',ctx),'Over Budget');
+assert.equal(vm.runInContext('budgetStatus(1,null)[0]',ctx),'No Budget Assigned');
+const line=vm.runInContext("lineChart(new Map([['2026-01',-90],['2026-02',100]]))",ctx);
+assert.match(line,/<svg/);
+assert.ok(!line.includes('NaN') && !line.includes('height="-'),'Line chart must support negative month values');
+const bars=vm.runInContext("barChart([['Refund-heavy',-90],['Regular',100]])",ctx);
+assert.ok(bars.includes('#ff738e') && !bars.includes('width="-'),'Bar chart must visibly support negative net values');
+const comparison=vm.runInContext("comparisonChart(new Map([['2026-01',-80]]),new Map([['2026-01',100]]))",ctx);
+assert.ok(!comparison.includes('height="-'),'Budget comparison must support negative net months');
+assert.equal(vm.runInContext("parseCSV('id,description\n1,\"merchant, cafe\"\n2,\"new \"\"quote\"\"\"')[1].description",ctx),'new "quote"');
+console.log('Dashboard pure-function edge cases: PASS');

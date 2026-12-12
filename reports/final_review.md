@@ -2,7 +2,7 @@
 
 ## Completed and independently verified
 - [x] Generated 1,002 raw synthetic rows and 1,000 accepted expense rows.
-- [x] Dataset cleaning, categorisation, month boundaries and refunds.
+- [x] Dataset cleaning, categorisation, month boundaries and refunds, including row-level duplicate, invalid, and category-correction audits.
 - [x] Python analysis, metrics and plots.
 - [x] GitHub Actions Python unit and dashboard smoke tests passed.
 - [x] Oracle Database Free actual integration passed using an ephemeral CI schema.

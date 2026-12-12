@@ -3,14 +3,14 @@ FACT_EXPENSES,transaction_id,NUMBER,Unique transaction identifier
 FACT_EXPENSES,transaction_date,DATE,Calendar date of payment
 FACT_EXPENSES,description,VARCHAR2,Expense text for categorisation
 FACT_EXPENSES,category,VARCHAR2,Expense classification foreign key
-FACT_EXPENSES,amount,NUMBER(12 2),Positive absolute transaction amount in INR
+FACT_EXPENSES,amount,"NUMBER(12,2)",Positive absolute transaction amount in INR
 FACT_EXPENSES,payment_method,VARCHAR2,Payment instrument foreign key
 FACT_EXPENSES,transaction_type,VARCHAR2,Expense or Refund
 FACT_EXPENSES,merchant,VARCHAR2,Synthetic transaction merchant
 FACT_MONTHLY_BUDGETS,budget_id,NUMBER,Unique budget allocation
 FACT_MONTHLY_BUDGETS,month_start,DATE,First day of budget month
 FACT_MONTHLY_BUDGETS,category,VARCHAR2,Category of allocation
-FACT_MONTHLY_BUDGETS,budget_amount,NUMBER(12 2),Monthly allocated INR
+FACT_MONTHLY_BUDGETS,budget_amount,"NUMBER(12,2)",Monthly allocated INR
 DIM_DATE,date_key,DATE,Unique day
 DIM_DATE,month_start,DATE,Month start
 DIM_DATE,year,NUMBER,Calendar year
