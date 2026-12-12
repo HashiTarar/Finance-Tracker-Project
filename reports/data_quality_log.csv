@@ -1,0 +1,4 @@
+issue,rule_applied,rows_affected
+Duplicate,Remove exact duplicates,1
+Invalid,Quarantine,1
+Category,Infer from description or Uncategorised,77
