@@ -69,7 +69,8 @@ The historical native PBIX, screenshots and reconciled DAX exports exist in the 
 
 - [ ] Open the latest `powerbi/Personal_Expense_Tracker.pbix` in Microsoft Power BI Desktop, confirm all three pages render and that the committed binary was refreshed from the latest PBIP model version.
 - [ ] Confirm any fresh Power BI live DAX/PBIX validation workflows after the last report publication still show **PASS** with 12 monthly records.
-- [ ] Add a **4–6 minute narrated project demonstration** if the instructor requires it; the repository includes an 18-second authentic Power BI screen recording and a five-minute presentation script, **not a finished full-length recording in its standard submission ZIP**.
+- [x] A **5-minute-39-second computer-narrated project presentation** and transcript are included in the standard submission ZIP. The presentation combines explanatory original slides with authentic Power BI Desktop screenshots; it is not an uninterrupted live software capture.
+- [ ] If the instructor explicitly requires a real-time screen recording of Python and Oracle execution, record that additional walkthrough. The existing native Power BI Desktop capture is an authentic 18-second recording.
 - [ ] Add student roll number and any college-specific identification/signature fields to the submission report.
 - [ ] If demonstrating on the student's PC, confirm Python, Oracle Database/SQL Developer and Power BI Desktop are installed locally and that the Power BI public synthetic web-CSV source refresh succeeds. A Windows CI success cannot test the student's specific local installation.
 - [ ] Review screenshots for presentation legibility (the CI Desktop captures use small report-page zoom).
