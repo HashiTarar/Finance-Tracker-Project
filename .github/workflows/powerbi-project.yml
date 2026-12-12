@@ -6,6 +6,9 @@ on:
     paths:
       - '.github/workflows/powerbi-project.yml'
 
+permissions:
+  contents: write
+
 jobs:
   scaffold:
     runs-on: ubuntu-latest
@@ -31,3 +34,10 @@ jobs:
           path: powerbi/PBIP/
           include-hidden-files: true
           if-no-files-found: warn
+      - name: Commit validated Power BI project shell
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add powerbi/PBIP/
+          git commit -m "Add Microsoft-validated Power BI project scaffold" || true
+          git push origin HEAD:main
