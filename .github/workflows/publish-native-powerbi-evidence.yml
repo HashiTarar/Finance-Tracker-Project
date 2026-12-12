@@ -49,11 +49,13 @@ jobs:
           EOF
           python - <<'PY'
           from pathlib import Path
-          from PIL import Image
+          import struct
           for f in Path('docs/screenshots').glob('native_*.png'):
-              with Image.open(f) as im:
-                  assert im.width >= 900 and im.height >= 600, f
-                  print(f, im.size)
+              data=f.read_bytes()[:24]
+              assert data.startswith(b'\x89PNG\r\n\x1a\n'), f
+              width, height=struct.unpack('>II',data[16:24])
+              assert width >= 900 and height >= 600, f
+              print(f, (width, height))
           assert Path('docs/screenshots/native_powerbi_three_page_demo.mp4').stat().st_size > 30000
           PY
       - name: Commit native Power BI evidence
