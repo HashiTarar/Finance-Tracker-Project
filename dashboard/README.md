@@ -20,4 +20,4 @@ The dashboard loads the clean CSVs via relative HTTP paths. Opening `index.html`
 Run `node scripts/smoke_dashboard.cjs` from the repository root. The script checks JavaScript syntax and validates source totals. GitHub Actions runs this check automatically.
 
 ### Native Power BI submission
-The college requirement for a `.pbix` file still requires Power BI Desktop. Use `powerbi/Dashboard_Setup.md` and `powerbi/DAX_Measures.md` to recreate the same pages in that environment.
+The college's native `.pbix` deliverable is already stored at `powerbi/Personal_Expense_Tracker.pbix` and was generated in a Windows Power BI Desktop CI session. The editable native project and its source model are under `powerbi/PBIP/`. This HTML dashboard remains a supplementary preview; do not use it in place of the real `.pbix`.

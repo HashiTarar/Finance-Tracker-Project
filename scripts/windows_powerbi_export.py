@@ -8,6 +8,13 @@ OUT=ROOT/"reports"/"powerbi_desktop_ci"
 OUT.mkdir(parents=True,exist_ok=True)
 PG=ROOT/"powerbi"/"PBIP"/"Personal_Expense_Tracker.pbip"
 PBIX=ROOT/"powerbi"/"Personal_Expense_Tracker.pbix"
+# The checkout already contains an older published PBIX. Remove it before
+# opening Power BI Desktop so a failed refresh/Save As cannot masquerade as a
+# successful new native export.
+if PBIX.exists():
+  if not PBIX.is_file():
+    raise RuntimeError(f"Expected a file at {PBIX}, found something else")
+  PBIX.unlink()
 pg.FAILSAFE=False
 pg.PAUSE=.35
 LOG=[]
