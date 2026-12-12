@@ -1,0 +1,23 @@
+relationship c693d9f0-0cfa-4465-a93f-800000000000
+	fromColumn: FACT_EXPENSES.transaction_date
+	toColumn: DIM_DATE.date_key
+
+relationship c693d9f0-0cfa-4465-a93f-800000000001
+	fromColumn: FACT_EXPENSES.category
+	toColumn: DIM_CATEGORY.category
+
+relationship c693d9f0-0cfa-4465-a93f-800000000002
+	fromColumn: FACT_MONTHLY_BUDGETS.category
+	toColumn: DIM_CATEGORY.category
+
+relationship c693d9f0-0cfa-4465-a93f-800000000003
+	fromColumn: FACT_EXPENSES.payment_method
+	toColumn: DIM_PAYMENT_METHOD.payment_method
+
+relationship c693d9f0-0cfa-4465-a93f-800000000004
+	fromColumn: FACT_EXPENSES.month_start
+	toColumn: DIM_MONTH.month_start
+
+relationship c693d9f0-0cfa-4465-a93f-800000000005
+	fromColumn: FACT_MONTHLY_BUDGETS.month_start
+	toColumn: DIM_MONTH.month_start

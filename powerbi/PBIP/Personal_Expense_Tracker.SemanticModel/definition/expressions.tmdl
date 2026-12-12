@@ -1,0 +1,72 @@
+expression GitHubRawBaseUrl = "https://raw.githubusercontent.com/HashiTarar/Finance-Tracker-Project/main/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+	annotation PBI_ResultType = Text
+
+expression FACT_EXPENSES_SOURCE = ```
+		let
+			Source = Csv.Document(Web.Contents(GitHubRawBaseUrl, [RelativePath = "data/clean/expenses_clean.csv"]), [Delimiter = ",", Columns = 10, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+			Typed = Table.TransformColumnTypes(Headers, {{"transaction_id", Int64.Type}, {"transaction_date", type date}, {"description", type text}, {"category", type text}, {"amount", type number}, {"payment_method", type text}, {"transaction_type", type text}, {"merchant", type text}, {"month_start", type date}, {"net_amount", type number}}, "en-US")
+		in
+			Typed
+		```
+
+	annotation PBI_ResultType = Table
+
+expression FACT_MONTHLY_BUDGETS_SOURCE = ```
+		let
+			Source = Csv.Document(Web.Contents(GitHubRawBaseUrl, [RelativePath = "data/clean/monthly_budgets_clean.csv"]), [Delimiter = ",", Columns = 4, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+			Typed = Table.TransformColumnTypes(Headers, {{"budget_id", Int64.Type}, {"month_start", type date}, {"category", type text}, {"budget_amount", type number}}, "en-US")
+		in
+			Typed
+		```
+
+	annotation PBI_ResultType = Table
+
+expression DIM_DATE_SOURCE = ```
+		let
+			Source = Csv.Document(Web.Contents(GitHubRawBaseUrl, [RelativePath = "data/clean/dim_date.csv"]), [Delimiter = ",", Columns = 4, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+			Typed = Table.TransformColumnTypes(Headers, {{"date_key", type date}, {"month_start", type date}, {"year", Int64.Type}, {"month_number", Int64.Type}}, "en-US")
+		in
+			Typed
+		```
+
+	annotation PBI_ResultType = Table
+
+expression DIM_CATEGORY_SOURCE = ```
+		let
+			Source = Csv.Document(Web.Contents(GitHubRawBaseUrl, [RelativePath = "data/clean/dim_category.csv"]), [Delimiter = ",", Columns = 1, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+			Typed = Table.TransformColumnTypes(Headers, {{"category", type text}}, "en-US")
+		in
+			Typed
+		```
+
+	annotation PBI_ResultType = Table
+
+expression DIM_PAYMENT_METHOD_SOURCE = ```
+		let
+			Source = Csv.Document(Web.Contents(GitHubRawBaseUrl, [RelativePath = "data/clean/dim_payment_method.csv"]), [Delimiter = ",", Columns = 1, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+			Typed = Table.TransformColumnTypes(Headers, {{"payment_method", type text}}, "en-US")
+		in
+			Typed
+		```
+
+	annotation PBI_ResultType = Table
+
+expression DIM_MONTH_SOURCE = ```
+		let
+			Dates = List.Transform({0..11}, each Date.AddMonths(#date(2026,1,1), _)),
+			Base = Table.FromList(Dates, Splitter.SplitByNothing(), {"month_start"}),
+			Typed = Table.TransformColumnTypes(Base, {{"month_start", type date}}),
+			WithYear = Table.AddColumn(Typed, "year", each Date.Year([month_start]), Int64.Type),
+			WithMonth = Table.AddColumn(WithYear, "month_number", each Date.Month([month_start]), Int64.Type),
+			WithLabel = Table.AddColumn(WithMonth, "year_month", each Date.ToText([month_start], "yyyy-MM"), type text)
+		in
+			WithLabel
+		```
+
+	annotation PBI_ResultType = Table

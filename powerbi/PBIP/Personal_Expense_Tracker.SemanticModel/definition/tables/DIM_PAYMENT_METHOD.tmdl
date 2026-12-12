@@ -1,0 +1,12 @@
+table DIM_PAYMENT_METHOD
+
+	column payment_method
+		dataType: string
+		summarizeBy: none
+		sourceColumn: payment_method
+
+	partition DIM_PAYMENT_METHOD = m
+		mode: import
+		source = DIM_PAYMENT_METHOD_SOURCE
+
+	annotation PBI_ResultType = Table

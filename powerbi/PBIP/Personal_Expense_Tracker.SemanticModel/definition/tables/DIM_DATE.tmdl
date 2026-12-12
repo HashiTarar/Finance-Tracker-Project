@@ -1,0 +1,29 @@
+table DIM_DATE
+
+	column date_key
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column month_start
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: month_start
+
+	column year
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: year
+
+	column month_number
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: month_number
+
+	partition DIM_DATE = m
+		mode: import
+		source = DIM_DATE_SOURCE
+
+	annotation PBI_ResultType = Table

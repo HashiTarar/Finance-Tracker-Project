@@ -1,0 +1,29 @@
+table FACT_MONTHLY_BUDGETS
+
+	column budget_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: budget_id
+
+	column month_start
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: month_start
+
+	column category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: category
+
+	column budget_amount
+		dataType: decimal
+		formatString: #,##0.00
+		summarizeBy: none
+		sourceColumn: budget_amount
+
+	partition FACT_MONTHLY_BUDGETS = m
+		mode: import
+		source = FACT_MONTHLY_BUDGETS_SOURCE
+
+	annotation PBI_ResultType = Table

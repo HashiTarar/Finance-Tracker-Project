@@ -1,0 +1,12 @@
+table DIM_CATEGORY
+
+	column category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: category
+
+	partition DIM_CATEGORY = m
+		mode: import
+		source = DIM_CATEGORY_SOURCE
+
+	annotation PBI_ResultType = Table

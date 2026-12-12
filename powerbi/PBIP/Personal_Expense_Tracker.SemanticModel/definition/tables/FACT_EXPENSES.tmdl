@@ -1,0 +1,112 @@
+table FACT_EXPENSES
+
+	column transaction_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: transaction_id
+
+	column transaction_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: transaction_date
+
+	column description
+		dataType: string
+		summarizeBy: none
+		sourceColumn: description
+
+	column category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: category
+
+	column amount
+		dataType: decimal
+		formatString: #,##0.00
+		summarizeBy: none
+		sourceColumn: amount
+
+	column payment_method
+		dataType: string
+		summarizeBy: none
+		sourceColumn: payment_method
+
+	column transaction_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: transaction_type
+
+	column merchant
+		dataType: string
+		summarizeBy: none
+		sourceColumn: merchant
+
+	column month_start
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: month_start
+
+	column net_amount
+		dataType: decimal
+		formatString: #,##0.00
+		summarizeBy: none
+		sourceColumn: net_amount
+
+	measure 'Gross Expenses' = CALCULATE(SUM(FACT_EXPENSES[amount]), FACT_EXPENSES[transaction_type] = "Expense")
+		formatString: ₹#,##0.00
+		displayFolder: KPIs
+
+	measure 'Total Refunds' = CALCULATE(SUM(FACT_EXPENSES[amount]), FACT_EXPENSES[transaction_type] = "Refund")
+		formatString: ₹#,##0.00
+		displayFolder: KPIs
+
+	measure 'Net Expenses' = COALESCE([Gross Expenses], 0) - COALESCE([Total Refunds], 0)
+		formatString: ₹#,##0.00
+		displayFolder: KPIs
+
+	measure 'Total Budget' = SUM(FACT_MONTHLY_BUDGETS[budget_amount])
+		formatString: ₹#,##0.00
+		displayFolder: KPIs
+
+	measure 'Remaining Budget' = [Total Budget] - [Net Expenses]
+		formatString: ₹#,##0.00
+		displayFolder: KPIs
+
+	measure 'Budget Variance' = [Net Expenses] - [Total Budget]
+		formatString: ₹#,##0.00
+		displayFolder: KPIs
+
+	measure 'Budget Utilisation %' = DIVIDE([Net Expenses], [Total Budget])
+		formatString: 0.00%
+		displayFolder: KPIs
+
+	measure 'Transaction Count' = COUNTROWS(FACT_EXPENSES)
+		formatString: #,##0
+		displayFolder: KPIs
+
+	measure 'Uncategorised Transactions' = CALCULATE([Transaction Count], DIM_CATEGORY[category] = "Uncategorised")
+		formatString: #,##0
+		displayFolder: KPIs
+
+	measure 'Average Monthly Spending' = AVERAGEX(VALUES(DIM_MONTH[month_start]),[Net Expenses])
+		formatString: ₹#,##0.00
+		displayFolder: KPIs
+
+	measure 'Previous Month Spending' = CALCULATE([Net Expenses], DATEADD(DIM_MONTH[month_start],-1,MONTH))
+		formatString: ₹#,##0.00
+		displayFolder: KPIs
+
+	measure 'MoM Growth %' = DIVIDE([Net Expenses]-[Previous Month Spending],[Previous Month Spending])
+		formatString: 0.00%
+		displayFolder: KPIs
+
+	measure 'Budget Status' = SWITCH(TRUE(), ISBLANK([Total Budget]), "No Budget Assigned", [Net Expenses] > [Total Budget], "Over Budget", [Total Budget] > 0 && [Net Expenses] >= 0.8 * [Total Budget], "Approaching Limit", "Within Budget")
+		displayFolder: KPIs
+
+	partition FACT_EXPENSES = m
+		mode: import
+		source = FACT_EXPENSES_SOURCE
+
+	annotation PBI_ResultType = Table
