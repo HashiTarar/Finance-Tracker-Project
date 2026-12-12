@@ -1,0 +1,13 @@
+{
+  "gross_expenses": 437139.49,
+  "refunds": 25891.15,
+  "net_expenses": 411248.34,
+  "total_budget": 300000,
+  "transaction_count": 1000,
+  "average_monthly_spending": 34270.7,
+  "highest_gross_category": "Uncategorised",
+  "uncategorised_count": 98,
+  "remaining_budget": -111248.34,
+  "budget_utilisation_pct": 137.08,
+  "budget_variance": 111248.34
+}
