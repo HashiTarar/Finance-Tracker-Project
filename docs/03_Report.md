@@ -118,13 +118,13 @@ Net spending is ₹4,11,248.34, or 137.08% of the annual synthetic allocation. O
 
 ## 11. Testing and verification
 
-The original local baseline was executed, and two pytest tests passed: one covers cleaned data validity and one checks month-end/refund calculations. A GitHub Actions workflow is configured to execute the Python pipeline and tests on pushes. The status of the latest CI run should be inspected independently. Oracle and Power BI cannot be represented as tested until actual corresponding exports exist.
+The original local baseline was executed, and two pytest tests passed: one covers cleaned data validity and one checks month-end/refund calculations. A GitHub Actions workflow is configured to execute the Python pipeline and tests on pushes. The status of the latest CI run should be inspected independently. Oracle Free integration has now been executed successfully in GitHub Actions. The resulting monthly SQL export is archived and the annual Oracle net of INR 411,248.34 matches Python exactly. Power BI Desktop has not been executed.
 
 The reconciliation script compares monthly values from Python with `reports/sql_results/monthly.csv` and `reports/powerbi_monthly.csv`. When either external export is absent, its result is **NOT RUN**, not PASS. Where all three exist, tolerance is ±₹0.01.
 
 ## 12. Limitations and planned extensions
 
-The dataset is entirely synthetic, and so patterns do not generalise to real consumers. Categorisation is rule-based rather than ML-based. Oracle and Power BI require separately installed software and cannot be tested in this environment. The actual PBIX file, final screenshots and a screen-recorded demo are not included. An extensible future version could offer better merchant categorisation, secure bank integration, fiscal year support and automated Power BI exports.
+The dataset is entirely synthetic, and so patterns do not generalise to real consumers. Categorisation is rule-based rather than ML-based. Oracle Database Free integration is verified in an ephemeral GitHub Actions environment, but no Power BI Desktop environment is available. The actual PBIX file and native Power BI demonstration are not included; a separate interactive HTML dashboard and automated browser preview workflow are provided. An extensible future version could offer better merchant categorisation, secure bank integration, fiscal year support and automated Power BI exports.
 
 ## 13. Reproducibility and deliverables
 
@@ -132,6 +132,6 @@ Clone the repository, install requirements, run `src/01_generate_data.py`, `src/
 
 ## 14. Conclusion
 
-The repository provides the Python foundation, generated synthetic financial data, Oracle modelling/query code, PL/SQL budget logic, Power BI implementation design, quality checks and documentation for a complete student analytics workflow. Its conclusions about synthetic spending are reproducible. Claims of full Oracle and Power BI completion must remain conditional until those platforms have actually been executed and reconciled.
+The repository provides the Python foundation, generated synthetic financial data, Oracle modelling/query code, PL/SQL budget logic, Power BI implementation design, quality checks and documentation for a complete student analytics workflow. Its conclusions about synthetic spending are reproducible. Oracle integration was actually executed and verified in GitHub Actions. Full Power BI completion and three-platform reconciliation remain conditional until a native report and export are produced.
 
 **AI assistance disclosure:** Generative AI assisted with project scaffolding, code, documentation and explanation. Final student review, execution and demonstration remain necessary.
