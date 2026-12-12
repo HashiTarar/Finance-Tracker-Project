@@ -23,6 +23,8 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Record running browser dashboard
         run: node scripts/capture_dashboard.cjs
+      - name: Install FFmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
       - name: Convert preview video to MP4
         run: |
           ffmpeg -y -i screenshots/dashboard_demo.webm -c:v libx264 -pix_fmt yuv420p -movflags +faststart screenshots/dashboard_demo.mp4
