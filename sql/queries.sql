@@ -1,0 +1,11 @@
+SELECT COUNT(*) FROM fact_expenses;
+SELECT COUNT(*) FROM fact_monthly_budgets;
+SELECT * FROM monthly_spending ORDER BY month_start;
+SELECT category,SUM(net) net FROM category_spending GROUP BY category;
+SELECT * FROM budget_actual ORDER BY month_start,category;
+SELECT * FROM budget_actual WHERE net>budget_amount;
+SELECT payment_method,SUM(CASE WHEN transaction_type='Expense' THEN amount ELSE -amount END) net FROM fact_expenses GROUP BY payment_method;
+SELECT month_start,net,LAG(net) OVER(ORDER BY month_start) previous_net FROM monthly_spending;
+SELECT merchant,SUM(amount) gross FROM fact_expenses WHERE transaction_type='Expense' GROUP BY merchant ORDER BY gross DESC FETCH FIRST 5 ROWS ONLY;
+SELECT * FROM fact_expenses WHERE category='Uncategorised';
+SELECT month_start,refunds FROM monthly_spending;
