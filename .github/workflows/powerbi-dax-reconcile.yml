@@ -38,4 +38,5 @@ jobs:
             reports/powerbi_monthly.csv
             reports/powerbi_live_kpis.json
             reports/reconciliation_report.csv
+            reports/powerbi_live_query/**
           if-no-files-found: warn
