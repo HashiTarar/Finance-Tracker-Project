@@ -1,0 +1,69 @@
+name: Build and publish narrated finance project demonstration
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/build_narrated_demo.py'
+      - '.github/workflows/narrated-demo.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: finance-narrated-demo
+  cancel-in-progress: true
+
+jobs:
+  build-demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install presentation dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg espeak-ng fonts-dejavu-core
+          python -m pip install pillow
+      - name: Generate original synthetic-narration project presentation
+        run: python scripts/build_narrated_demo.py
+      - name: Verify the generated file has real video and audio
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json,subprocess
+          p=Path('docs/demo/Finance_Tracker_Narrated_Project_Demonstration.mp4')
+          assert p.is_file() and p.stat().st_size>100_000
+          result=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(p)],text=True))
+          streams={x['codec_type'] for x in result['streams']}
+          duration=float(result['format']['duration'])
+          assert {'audio','video'}.issubset(streams),streams
+          assert 240<=duration<=360,duration
+          assert Path('docs/demo/Finance_Tracker_Narrated_Demonstration_Transcript.md').stat().st_size>2000
+          print('NARRATED SUBMISSION PRESENTATION: VERIFIED',duration,'seconds')
+          PY
+      - name: Commit narrated project demonstration and transcript to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/demo/Finance_Tracker_Narrated_Project_Demonstration.mp4 docs/demo/Finance_Tracker_Narrated_Demonstration_Transcript.md
+          if git diff --cached --quiet; then
+            echo "The narrated video and transcript are already current."
+          else
+            git commit -m "Publish complete narrated project presentation with authentic Power BI screenshots"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: narrated-finance-project-demonstration
+          path: |
+            docs/demo/Finance_Tracker_Narrated_Project_Demonstration.mp4
+            docs/demo/Finance_Tracker_Narrated_Demonstration_Transcript.md
+          retention-days: 30
