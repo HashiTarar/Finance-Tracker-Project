@@ -1,0 +1,32 @@
+name: Verify native PBIX embedded data vs Oracle/Python
+
+on:
+  push:
+    paths:
+      - 'powerbi/*.pbix'
+      - 'scripts/verify_pbix_embedded_data.py'
+      - '.github/workflows/pbix-embedded-validation.yml'
+  workflow_dispatch:
+
+jobs:
+  verify-embedded-model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install offline Power BI model decoder
+        run: python -m pip install 'pbixray>=0.4' pandas
+      - name: Reconcile data actually saved INSIDE native PBIX
+        run: python scripts/verify_pbix_embedded_data.py
+      - name: Preserve independently verified figures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: actual-pbix-vertipaq-12-month-reconciliation
+          path: |
+            reports/powerbi_embedded_monthly_reconciliation.csv
+            reports/powerbi_embedded_validation.json
+          if-no-files-found: warn
