@@ -91,7 +91,7 @@ try:
   time.sleep(5)
   snap("05_save_as")
   # Save As page may expose a Browse button.
-  find_and_click([r"^Browse$",r"^This PC$",r"Browse this computer"])
+  find_and_click([r"^Browse$",r"^This PC$",r"Browse this computer",r"Browse this device"],role=("Button","TabItem","Text","ListItem"))
   time.sleep(4)
   snap("06_after_browse")
   # Detect Windows Save As common dialog and populate its File name and file type.
@@ -102,6 +102,7 @@ try:
     log("Save window controls",arr[:55])
   dlg=next((w for w in Desktop(backend="uia").windows() if "save as" in w.window_text().lower()),None)
   if dlg is not None:
+    log("Found native Save As dialog",dlg.window_text())
     combos=[c for c in dlg.descendants() if c.element_info.control_type=="ComboBox"]
     for c in combos:
       try:
@@ -114,7 +115,7 @@ try:
     for field in fields:
       try:
         log("Edit field",field.window_text(),field.element_info.automation_id)
-        if "file name" in field.element_info.automation_id.lower() or len(fields)==1:
+        if "file name" in field.element_info.automation_id.lower() or field.element_info.automation_id in ("1001", "FileNameControlHost") or len(fields)==1:
           field.set_edit_text(str(PBIX));log("Set save path",PBIX);break
       except Exception as e:log("Edit failed",e)
     buttons=[c for c in dlg.descendants() if c.element_info.control_type=="Button"]
