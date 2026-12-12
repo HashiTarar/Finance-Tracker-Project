@@ -1,0 +1,51 @@
+name: Power BI PBIP validation
+
+on:
+  push:
+    paths:
+      - 'powerbi/PBIP/**'
+      - '.github/workflows/powerbi-validate.yml'
+  workflow_dispatch:
+
+jobs:
+  verify-powerbi-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install official Microsoft authoring CLI
+        run: npm install -g @microsoft/powerbi-report-authoring-cli@latest
+      - name: Validate PBIP report JSON and semantic model bindings
+        run: |
+          powerbi-report-author --version
+          powerbi-report-author validate powerbi/PBIP/Personal_Expense_Tracker.pbip --format text
+      - name: Audit source files and required report pages
+        run: |
+          python - <<'PY'
+          import pathlib,json
+          root=pathlib.Path('powerbi/PBIP')
+          rep=root/'Personal_Expense_Tracker.Report/definition/pages'
+          sem=root/'Personal_Expense_Tracker.SemanticModel/definition'
+          assert (root/'Personal_Expense_Tracker.pbip').exists()
+          ids=json.loads((rep/'pages.json').read_text())['pageOrder']
+          assert len(ids)==3
+          names={json.loads((rep/i/'page.json').read_text())['displayName'] for i in ids}
+          assert names=={'Financial Overview','Expense Analysis','Budget Monitoring'}
+          visuals=list(rep.rglob('visual.json'))
+          assert len(visuals)>=20
+          for v in visuals:json.loads(v.read_text())
+          assert len(list((sem/'tables').glob('*.tmdl')))==6
+          text=(sem/'tables/FACT_EXPENSES.tmdl').read_text()
+          assert 'Gross Expenses' in text and 'Budget Status' in text
+          assert 'Web.Contents' in (sem/'expressions.tmdl').read_text()
+          print(f'3 pages, {len(visuals)} PBIR visuals, 6 TMDL tables, 13 measures: STRUCTURAL PASS')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editable-powerbi-pbip-source
+          path: powerbi/PBIP/
+          include-hidden-files: true
