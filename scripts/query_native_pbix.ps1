@@ -112,6 +112,54 @@ try {
   }
   $reader.Close()
   if($rows.Count -ne 12) {throw "Expected 12 live DAX months; received $($rows.Count)"}
+  # Verify the newly patched sparse-month DAX time intelligence against the
+  # independently exported monthly net values. This is a live AS engine query.
+  $cmd.CommandText = @'
+EVALUATE
+SUMMARIZECOLUMNS(
+    DIM_MONTH[year_month],
+    "Net", [Net Expenses],
+    "Prior", [Previous Month Spending],
+    "Growth", [MoM Growth %]
+)
+ORDER BY DIM_MONTH[year_month]
+'@
+  $reader = $cmd.ExecuteReader()
+  $timeline = New-Object 'System.Collections.Generic.List[object]'
+  while($reader.Read()) {
+    $name = [string]$reader.GetValue(0)
+    $current = [decimal]$reader.GetValue(1)
+    $prior = if($reader.IsDBNull(2)) { $null } else { [decimal]$reader.GetValue(2) }
+    $growth = if($reader.IsDBNull(3)) { $null } else { [decimal]$reader.GetValue(3) }
+    $timeline.Add([pscustomobject]@{month=$name;net=$current;prior=$prior;growth=$growth})
+  }
+  $reader.Close()
+  if($timeline.Count -ne 12){throw "Time-intelligence DAX returned $($timeline.Count), not 12 months"}
+  for($i=0; $i -lt 12; $i++) {
+    $record = $timeline[$i]
+    $expectedMonth = ([datetime]"2026-01-01").AddMonths($i).ToString("yyyy-MM")
+    if($record.month -ne $expectedMonth) { throw "Unexpected DAX month: $($record.month)" }
+    if([math]::Abs([double]($record.net - $rows[$i].net)) -gt 0.01) {
+      throw "Live monthly DAX KPI mismatch for $expectedMonth"
+    }
+    if($i -eq 0) {
+      if($null -ne $record.prior) { throw "January 2026 must not have a previous month in the imported model" }
+    } else {
+      $expectedPrior = [decimal]$rows[$i-1].net
+      if($null -eq $record.prior -or [math]::Abs([double]($record.prior - $expectedPrior)) -gt 0.01) {
+        throw "Previous Month Spending DAX incorrect for $expectedMonth; expected $expectedPrior"
+      }
+      if($expectedPrior -ne 0) {
+        $expectedGrowth = ($record.net - $expectedPrior) / $expectedPrior
+        if($null -eq $record.growth -or [math]::Abs([double]($record.growth - $expectedGrowth)) -gt 0.000001) {
+          throw "MoM Growth DAX incorrect for $expectedMonth"
+        }
+      }
+    }
+  }
+  $timeline | ConvertTo-Json | Set-Content (Join-Path $root 'reports\powerbi_live_mom.json')
+  Write-Host "Live DAX previous-month and month-over-month measures PASS for all 12 months"
+
   $dest = Join-Path $root 'reports\powerbi_monthly.csv'
   $rows | Export-Csv -Path $dest -NoTypeInformation -Encoding UTF8
   $metrics | ConvertTo-Json | Set-Content (Join-Path $root 'reports\powerbi_live_kpis.json')
