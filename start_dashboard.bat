@@ -1,15 +1,18 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-where python >nul 2>&1
-if errorlevel 1 (
-  echo Python is not available on PATH. Install Python and retry.
-  pause
-  exit /b 1
+where py >nul 2>&1
+if not errorlevel 1 (
+  start "Finance Tracker Dashboard Server" cmd /k "py -3 scripts\start_dashboard.py"
+  exit /b 0
 )
-start "Finance Dashboard Server" cmd /k "python -m http.server 8000"
-timeout /t 3 /nobreak >nul
-start "" "http://localhost:8000/dashboard/index.html"
-echo The dashboard server is running in a separate command window.
-echo Close that server window to stop serving the project.
-exit /b 0
+where python >nul 2>&1
+if not errorlevel 1 (
+  start "Finance Tracker Dashboard Server" cmd /k "python scripts\start_dashboard.py"
+  exit /b 0
+)
+echo ERROR: Python was not found.
+echo Install Python 3 from https://www.python.org/downloads/windows/
+echo During installation enable "Add Python to PATH".
+pause
+exit /b 1
