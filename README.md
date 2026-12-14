@@ -1,12 +1,14 @@
 # Personal Expense Tracker and Budget Dashboard
 
+**Public dashboard:** https://hashitarar.github.io/Finance-Tracker-Project/ — static read-only synthetic-data preview; private editing requires the local backend.
+
 ## New: live, editable dashboard with persistent SQLite storage
 
 The existing three-page browser dashboard now includes a **Live Expense Manager** for adding, editing, deleting, searching and exporting real entries, and editing category/month budgets. Every change recalculates charts and KPIs and appears in other tabs after an approximately 3.5-second poll. The first launch seeds the database with the 1,000 synthetic demo transactions, but subsequent entries are stored privately **outside the source ZIP**. No database server installation, pip install or Git clone is needed for the live dashboard.
 
 **Windows ZIP quick start:** Download [the current complete ZIP](https://github.com/HashiTarar/Finance-Tracker-Project/archive/refs/heads/main.zip), extract every file, and double-click **start_dashboard.bat** with Python 3 installed. Look for the green **LIVE** badge and the Live Expense Manager panel. Do not open HTML via file://; the app needs its local Python server. Use Export CSV for backups.
 
-**Hosting:** A free public read-only GitHub Pages preview workflow and an optional private writable Render Blueprint have been prepared, but hosting is NOT automatically activated. Render requires connecting a provider account and may incur charges. The single-user API requires a secret token when exposed remotely. The original native Power BI PBIX and Oracle demo remain a distinct, independently tested sample baseline; they **do not automatically sync** to SQLite. See [complete live setup, API, Power BI refresh and hosting guide](docs/LIVE_DASHBOARD_SETUP.md).
+**Hosting:** A free public read-only GitHub Pages preview workflow and an optional private writable Render Blueprint have been prepared, but the public Pages preview has been deployed; private Render hosting is not activated. Render requires connecting a provider account and may incur charges. The single-user API requires a secret token when exposed remotely. The original native Power BI PBIX and Oracle demo remain a distinct, independently tested sample baseline; they **do not automatically sync** to SQLite. See [complete live setup, API, Power BI refresh and hosting guide](docs/LIVE_DASHBOARD_SETUP.md).
 
 
 **ABES Engineering College · B.Tech CSE · Data Analyst Project 9 · Banking and Finance**
