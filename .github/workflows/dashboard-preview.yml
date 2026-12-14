@@ -5,6 +5,9 @@ on:
     paths:
       - 'dashboard/**'
       - 'scripts/capture_dashboard.cjs'
+      - 'scripts/test_live_browser.cjs'
+      - 'scripts/start_dashboard.py'
+      - 'scripts/live_api.py'
       - '.github/workflows/dashboard-preview.yml'
   workflow_dispatch:
 
@@ -21,6 +24,8 @@ jobs:
         run: |
           npm install --no-save playwright
           npx playwright install --with-deps chromium
+      - name: Execute real SQLite-backed browser CRUD and auto-sync tests
+        run: node scripts/test_live_browser.cjs
       - name: Record running browser dashboard
         run: node scripts/capture_dashboard.cjs
       - name: Install FFmpeg
