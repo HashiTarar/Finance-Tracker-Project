@@ -279,7 +279,7 @@ def main():
         try:
             for relative in REQUIRED:
                 with urllib.request.urlopen(f"http://127.0.0.1:{port}/{relative}", timeout=5) as response:
-                    assert response.status == 200 and response.read(10)
+                    assert response.status == 200 and bool(response.read())
             with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/health", timeout=5) as response:
                 assert json.load(response)["ok"]
             req = urllib.request.Request(f"http://127.0.0.1:{port}/api/snapshot",
