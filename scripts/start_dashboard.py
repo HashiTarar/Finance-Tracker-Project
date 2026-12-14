@@ -25,6 +25,7 @@ import live_api
 ROOT = Path(__file__).resolve().parents[1]
 STATIC = frozenset({
     "/dashboard/index.html",
+    "/dashboard/live.js",
     "/data/clean/expenses_clean.csv",
     "/data/clean/monthly_budgets_clean.csv",
 })
