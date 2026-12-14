@@ -1,6 +1,6 @@
 # Interactive Finance Dashboard
 
-This is a working **standalone browser dashboard** based on synthetic checked-in transaction and budget CSV files. It complements the Power BI implementation instructions, but **is not a native Power BI PBIX**.
+This is an interactive, persistent SQLite-backed browser expense dashboard, initially seeded from 1,000 synthetic expenses and 132 monthly budget rows. It provides live editing, refunds, budget changes, search, CSV exports and near-real-time synchronization between tabs. The browser app remains separate from the independently validated Power BI PBIX and Oracle baseline.
 
 ## Windows quick launch
 
@@ -34,3 +34,9 @@ Run `node scripts/smoke_dashboard.cjs` from the repository root. The script chec
 
 ### Native Power BI submission
 The college's native `.pbix` deliverable is already stored at `powerbi/Personal_Expense_Tracker.pbix` and was generated in a Windows Power BI Desktop CI session. The editable native project and its source model are under `powerbi/PBIP/`. This HTML dashboard remains a supplementary preview; do not use it in place of the real `.pbix`.
+
+### Live editing and private storage
+
+The new **Live Expense Manager** above the charts lets you Add, Edit or Delete expenses and refunds, update monthly budgets and export CSV backups. The green **LIVE** badge means database persistence is active. Data is saved outside the extracted ZIP under your Windows LOCALAPPDATA FinanceTracker folder. Refreshing or reopening the dashboard does not lose edits.
+
+A static HTTP server or GitHub Pages shows only the original synthetic read-only sample; use start_dashboard.bat for the actual writable app. For hosted writable service use the documented authentication and persistent hosting Blueprint. More information: [Complete live setup and deployment](../docs/LIVE_DASHBOARD_SETUP.md).

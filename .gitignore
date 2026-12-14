@@ -10,3 +10,14 @@ dist/
 .DS_Store
 playwright-report/
 test-results/
+
+# Private live database files and user exports
+.local/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+private/
