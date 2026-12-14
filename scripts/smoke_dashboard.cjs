@@ -7,7 +7,7 @@ const root = path.resolve(__dirname, '..');
 const html = fs.readFileSync(path.join(root,'dashboard/index.html'),'utf8');
 const blocks = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].filter(x=>x[1].trim());
 assert.equal(blocks.length,1,'One embedded dashboard script expected');
-assert.match(html, /<script src="\/dashboard\/live\.js" defer><\/script>/, 'Live editor script must load');
+assert.match(html, /<script src="live\.js" defer><\/script>/, 'Live editor script must load');
 new vm.Script(fs.readFileSync(path.join(root,'dashboard/live.js'),'utf8'),{filename:'dashboard/live.js'});
 new vm.Script(blocks[0][1],{filename:'dashboard.js'});
 for (const part of ['overview','analysis','budgets']) assert(html.includes('id="'+part+'"'));
