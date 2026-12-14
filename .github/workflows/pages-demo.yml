@@ -1,6 +1,8 @@
 name: Deploy public read-only Finance Tracker demo
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -19,7 +21,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Build public static demo (synthetic sample CSVs only)
         run: |
           mkdir -p _site/dashboard _site/data/clean
@@ -27,7 +29,7 @@ jobs:
           cp data/clean/expenses_clean.csv data/clean/monthly_budgets_clean.csv _site/data/clean/
           printf '<!doctype html><meta http-equiv="refresh" content="0;url=dashboard/index.html">' > _site/index.html
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
       - name: Deploy Pages
