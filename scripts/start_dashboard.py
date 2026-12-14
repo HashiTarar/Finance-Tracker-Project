@@ -141,8 +141,11 @@ class LiveDashboardHandler(SimpleHTTPRequestHandler):
                     "month_start", "net_amount"]
             data = rows["expenses"]
         else:
-            keys = ["month_start", "category", "budget_amount"]
-            data = rows["budgets"]
+            keys = ["budget_id", "month_start", "category", "budget_amount"]
+            data = [
+                {"budget_id": index, **row}
+                for index, row in enumerate(rows["budgets"], start=1)
+            ]
         buff = io.StringIO(newline="")
         out = csv.DictWriter(buff, fieldnames=keys, lineterminator="\r\n")
         out.writeheader()
