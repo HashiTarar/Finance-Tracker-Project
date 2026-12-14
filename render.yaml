@@ -1,0 +1,20 @@
+# Optional hosted deployment. Charges may apply for starter plan and disk.
+services:
+  - type: web
+    name: finance-tracker-live
+    runtime: python
+    plan: starter
+    buildCommand: python -m compileall -q scripts
+    startCommand: python scripts/start_dashboard.py --host 0.0.0.0 --no-browser
+    healthCheckPath: /api/health
+    disk:
+      name: finance-tracker-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: FINANCE_DB_PATH
+        value: /var/data/finance_live.sqlite3
+      - key: FINANCE_API_TOKEN
+        generateValue: true
+      - key: FINANCE_QUIET_HTTP
+        value: "1"

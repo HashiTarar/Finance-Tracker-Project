@@ -1,0 +1,35 @@
+name: Deploy public read-only Finance Tracker demo
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: finance-public-demo-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build public static demo (synthetic sample CSVs only)
+        run: |
+          mkdir -p _site/dashboard _site/data/clean
+          cp dashboard/index.html dashboard/live.js _site/dashboard/
+          cp data/clean/expenses_clean.csv data/clean/monthly_budgets_clean.csv _site/data/clean/
+          printf '<!doctype html><meta http-equiv="refresh" content="0;url=dashboard/index.html">' > _site/index.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
